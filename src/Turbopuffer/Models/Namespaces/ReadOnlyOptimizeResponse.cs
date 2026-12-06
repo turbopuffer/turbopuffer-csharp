@@ -18,6 +18,19 @@ namespace Turbopuffer.Models.Namespaces;
 public sealed record class ReadOnlyOptimizeResponse : JsonModel
 {
     /// <summary>
+    /// The billing information for a write request.
+    /// </summary>
+    public required WriteBilling Billing
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<WriteBilling>("billing");
+        }
+        init { this._rawData.Set("billing", value); }
+    }
+
+    /// <summary>
     /// `OK` if the namespace is optimized for a read-only workload, or `ACCEPTED`
     /// if the optimization is in progress.
     /// </summary>
@@ -31,27 +44,6 @@ public sealed record class ReadOnlyOptimizeResponse : JsonModel
             );
         }
         init { this._rawData.Set("status", value); }
-    }
-
-    /// <summary>
-    /// The billing information for a write request.
-    /// </summary>
-    public WriteBilling? Billing
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<WriteBilling>("billing");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("billing", value);
-        }
     }
 
     public string? Message
@@ -75,8 +67,8 @@ public sealed record class ReadOnlyOptimizeResponse : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        this.Billing.Validate();
         this.Status.Validate();
-        this.Billing?.Validate();
         _ = this.Message;
     }
 
@@ -107,13 +99,6 @@ public sealed record class ReadOnlyOptimizeResponse : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public ReadOnlyOptimizeResponse(ApiEnum<string, ReadOnlyOptimizeResponseStatus> status)
-        : this()
-    {
-        this.Status = status;
     }
 }
 

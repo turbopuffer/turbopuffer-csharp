@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.12.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.11.0...v0.12.0) (2026-10-20)
+
+
+### Features
+
+* Listen via request observer and send client telemetry ([8a3f0ff](https://github.com/turbopuffer/turbopuffer-csharp/commit/8a3f0ff336882236f66cd44eb580723a6dac9ee8))
+* OpenAPI: Add missing descriptions to prettify docblocks in output SDKs ([748a5e9](https://github.com/turbopuffer/turbopuffer-csharp/commit/748a5e927fba4c542f27202fd06bde5d24414618))
+* OpenAPI: More unsigned ints for Rust to make `u64` ([22b38eb](https://github.com/turbopuffer/turbopuffer-csharp/commit/22b38eb6ce193f5d33ac592538b309d88c6da721))
+
+## [0.11.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.10.0...v0.11.0) (2026-10-13)
+
+
+### Features
+
+* rerank: support reranking with a model ([f91fc8f](https://github.com/turbopuffer/turbopuffer-csharp/commit/f91fc8f10b1a94930d581110e939ef64b2e09fd3))
+
+## [0.10.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.9.0...v0.10.0) (2026-10-08)
+
+
+### Features
+
+* embedding: openapi embedding stats ([7f56fd7](https://github.com/turbopuffer/turbopuffer-csharp/commit/7f56fd778dfdd6d9cb39b20844609317dc809f3f))
+* metadata: expose unindexed_rows in index status ([08988b9](https://github.com/turbopuffer/turbopuffer-csharp/commit/08988b9d58b81bbe3583b00edf299c21a8069344))
+
 ## [0.9.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.8.0...v0.9.0) (2026-10-07)
 
 

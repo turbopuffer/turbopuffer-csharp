@@ -12,26 +12,26 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     {
         var model = new ReadOnlyOptimizeResponse
         {
-            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Billing = new()
             {
                 BillableLogicalBytesWritten = 0,
                 Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
             },
+            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Message = "message",
         };
 
-        ApiEnum<string, ReadOnlyOptimizeResponseStatus> expectedStatus =
-            ReadOnlyOptimizeResponseStatus.Ok;
         WriteBilling expectedBilling = new()
         {
             BillableLogicalBytesWritten = 0,
             Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
         };
+        ApiEnum<string, ReadOnlyOptimizeResponseStatus> expectedStatus =
+            ReadOnlyOptimizeResponseStatus.Ok;
         string expectedMessage = "message";
 
-        Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedBilling, model.Billing);
+        Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedMessage, model.Message);
     }
 
@@ -40,12 +40,12 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     {
         var model = new ReadOnlyOptimizeResponse
         {
-            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Billing = new()
             {
                 BillableLogicalBytesWritten = 0,
                 Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
             },
+            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Message = "message",
         };
 
@@ -63,12 +63,12 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     {
         var model = new ReadOnlyOptimizeResponse
         {
-            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Billing = new()
             {
                 BillableLogicalBytesWritten = 0,
                 Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
             },
+            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Message = "message",
         };
 
@@ -79,17 +79,17 @@ public class ReadOnlyOptimizeResponseTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, ReadOnlyOptimizeResponseStatus> expectedStatus =
-            ReadOnlyOptimizeResponseStatus.Ok;
         WriteBilling expectedBilling = new()
         {
             BillableLogicalBytesWritten = 0,
             Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
         };
+        ApiEnum<string, ReadOnlyOptimizeResponseStatus> expectedStatus =
+            ReadOnlyOptimizeResponseStatus.Ok;
         string expectedMessage = "message";
 
-        Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedBilling, deserialized.Billing);
+        Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedMessage, deserialized.Message);
     }
 
@@ -98,12 +98,12 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     {
         var model = new ReadOnlyOptimizeResponse
         {
-            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Billing = new()
             {
                 BillableLogicalBytesWritten = 0,
                 Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
             },
+            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Message = "message",
         };
 
@@ -113,10 +113,16 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ReadOnlyOptimizeResponse { Status = ReadOnlyOptimizeResponseStatus.Ok };
+        var model = new ReadOnlyOptimizeResponse
+        {
+            Billing = new()
+            {
+                BillableLogicalBytesWritten = 0,
+                Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
+            },
+            Status = ReadOnlyOptimizeResponseStatus.Ok,
+        };
 
-        Assert.Null(model.Billing);
-        Assert.False(model.RawData.ContainsKey("billing"));
         Assert.Null(model.Message);
         Assert.False(model.RawData.ContainsKey("message"));
     }
@@ -124,7 +130,15 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ReadOnlyOptimizeResponse { Status = ReadOnlyOptimizeResponseStatus.Ok };
+        var model = new ReadOnlyOptimizeResponse
+        {
+            Billing = new()
+            {
+                BillableLogicalBytesWritten = 0,
+                Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
+            },
+            Status = ReadOnlyOptimizeResponseStatus.Ok,
+        };
 
         model.Validate();
     }
@@ -134,15 +148,17 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     {
         var model = new ReadOnlyOptimizeResponse
         {
+            Billing = new()
+            {
+                BillableLogicalBytesWritten = 0,
+                Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
+            },
             Status = ReadOnlyOptimizeResponseStatus.Ok,
 
             // Null should be interpreted as omitted for these properties
-            Billing = null,
             Message = null,
         };
 
-        Assert.Null(model.Billing);
-        Assert.False(model.RawData.ContainsKey("billing"));
         Assert.Null(model.Message);
         Assert.False(model.RawData.ContainsKey("message"));
     }
@@ -152,10 +168,14 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     {
         var model = new ReadOnlyOptimizeResponse
         {
+            Billing = new()
+            {
+                BillableLogicalBytesWritten = 0,
+                Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
+            },
             Status = ReadOnlyOptimizeResponseStatus.Ok,
 
             // Null should be interpreted as omitted for these properties
-            Billing = null,
             Message = null,
         };
 
@@ -167,12 +187,12 @@ public class ReadOnlyOptimizeResponseTest : TestBase
     {
         var model = new ReadOnlyOptimizeResponse
         {
-            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Billing = new()
             {
                 BillableLogicalBytesWritten = 0,
                 Query = new() { BillableLogicalBytesQueried = 0, BillableLogicalBytesReturned = 0 },
             },
+            Status = ReadOnlyOptimizeResponseStatus.Ok,
             Message = "message",
         };
 

@@ -19,29 +19,29 @@ public class NamespaceMultiQueryParamsTest : TestBase
             [
                 new()
                 {
-                    AggregateBy = new Dictionary<string, AggregateBy>()
+                    AggregateBy = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
-                    ComputeAttributes = new Dictionary<string, Expr>()
+                    ComputeAttributes = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     DistanceMetric = DistanceMetric.CosineDistance,
                     ExcludeAttributes = ["string"],
-                    Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-                    GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+                    Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
                     IncludeAttributes = true,
                     Limit = 0,
                     Offset = 0,
-                    RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+                    RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                     TopK = 0,
                 },
             ],
-            Consistency = new() { Level = NamespaceMultiQueryParamsConsistencyLevel.Strong },
+            Consistency = new NamespaceMultiQueryParamsConsistencyStrong(),
             Limit = 0,
             Offset = 0,
-            RerankBy = new RerankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+            RerankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             VectorEncoding = VectorEncoding.Float,
         };
 
@@ -50,29 +50,27 @@ public class NamespaceMultiQueryParamsTest : TestBase
         [
             new()
             {
-                AggregateBy = new Dictionary<string, AggregateBy>()
+                AggregateBy = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                    { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
-                ComputeAttributes = new Dictionary<string, Expr>()
+                ComputeAttributes = new Dictionary<string, JsonElement>()
                 {
-                    { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                    { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
                 DistanceMetric = DistanceMetric.CosineDistance,
                 ExcludeAttributes = ["string"],
-                Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-                GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+                Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+                GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
                 IncludeAttributes = true,
                 Limit = 0,
                 Offset = 0,
-                RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+                RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                 TopK = 0,
             },
         ];
-        NamespaceMultiQueryParamsConsistency expectedConsistency = new()
-        {
-            Level = NamespaceMultiQueryParamsConsistencyLevel.Strong,
-        };
+        NamespaceMultiQueryParamsConsistency expectedConsistency =
+            new NamespaceMultiQueryParamsConsistencyStrong();
         NamespaceMultiQueryParamsLimit expectedLimit = 0;
         long expectedOffset = 0;
         JsonElement expectedRerankBy = JsonSerializer.Deserialize<JsonElement>("{}");
@@ -88,10 +86,7 @@ public class NamespaceMultiQueryParamsTest : TestBase
         Assert.Equal(expectedLimit, parameters.Limit);
         Assert.Equal(expectedOffset, parameters.Offset);
         Assert.NotNull(parameters.RerankBy);
-        Assert.IsType<RerankByRaw>(parameters.RerankBy);
-        Assert.True(
-            JsonElement.DeepEquals(expectedRerankBy, ((RerankByRaw)parameters.RerankBy).Value)
-        );
+        Assert.True(JsonElement.DeepEquals(expectedRerankBy, parameters.RerankBy.Value));
         Assert.Equal(expectedVectorEncoding, parameters.VectorEncoding);
     }
 
@@ -105,22 +100,22 @@ public class NamespaceMultiQueryParamsTest : TestBase
             [
                 new()
                 {
-                    AggregateBy = new Dictionary<string, AggregateBy>()
+                    AggregateBy = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
-                    ComputeAttributes = new Dictionary<string, Expr>()
+                    ComputeAttributes = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     DistanceMetric = DistanceMetric.CosineDistance,
                     ExcludeAttributes = ["string"],
-                    Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-                    GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+                    Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
                     IncludeAttributes = true,
                     Limit = 0,
                     Offset = 0,
-                    RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+                    RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                     TopK = 0,
                 },
             ],
@@ -148,22 +143,22 @@ public class NamespaceMultiQueryParamsTest : TestBase
             [
                 new()
                 {
-                    AggregateBy = new Dictionary<string, AggregateBy>()
+                    AggregateBy = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
-                    ComputeAttributes = new Dictionary<string, Expr>()
+                    ComputeAttributes = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     DistanceMetric = DistanceMetric.CosineDistance,
                     ExcludeAttributes = ["string"],
-                    Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-                    GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+                    Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
                     IncludeAttributes = true,
                     Limit = 0,
                     Offset = 0,
-                    RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+                    RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                     TopK = 0,
                 },
             ],
@@ -198,22 +193,22 @@ public class NamespaceMultiQueryParamsTest : TestBase
             [
                 new()
                 {
-                    AggregateBy = new Dictionary<string, AggregateBy>()
+                    AggregateBy = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
-                    ComputeAttributes = new Dictionary<string, Expr>()
+                    ComputeAttributes = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     DistanceMetric = DistanceMetric.CosineDistance,
                     ExcludeAttributes = ["string"],
-                    Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-                    GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+                    Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
                     IncludeAttributes = true,
                     Limit = 0,
                     Offset = 0,
-                    RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+                    RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                     TopK = 0,
                 },
             ],
@@ -241,29 +236,29 @@ public class NamespaceMultiQueryParamsTest : TestBase
             [
                 new()
                 {
-                    AggregateBy = new Dictionary<string, AggregateBy>()
+                    AggregateBy = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
-                    ComputeAttributes = new Dictionary<string, Expr>()
+                    ComputeAttributes = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     DistanceMetric = DistanceMetric.CosineDistance,
                     ExcludeAttributes = ["string"],
-                    Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-                    GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+                    Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
                     IncludeAttributes = true,
                     Limit = 0,
                     Offset = 0,
-                    RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+                    RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                     TopK = 0,
                 },
             ],
-            Consistency = new() { Level = NamespaceMultiQueryParamsConsistencyLevel.Strong },
+            Consistency = new NamespaceMultiQueryParamsConsistencyStrong(),
             Limit = 0,
             Offset = 0,
-            RerankBy = new RerankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+            RerankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             VectorEncoding = VectorEncoding.Float,
         };
 
@@ -280,32 +275,32 @@ public class QueryTest : TestBase
     {
         var model = new Query
         {
-            AggregateBy = new Dictionary<string, AggregateBy>()
+            AggregateBy = new Dictionary<string, JsonElement>()
             {
-                { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
-            ComputeAttributes = new Dictionary<string, Expr>()
+            ComputeAttributes = new Dictionary<string, JsonElement>()
             {
-                { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             DistanceMetric = DistanceMetric.CosineDistance,
             ExcludeAttributes = ["string"],
-            Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-            GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+            Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+            GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
             IncludeAttributes = true,
             Limit = 0,
             Offset = 0,
-            RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+            RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
         };
 
-        Dictionary<string, AggregateBy> expectedAggregateBy = new()
+        Dictionary<string, JsonElement> expectedAggregateBy = new()
         {
-            { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
-        Dictionary<string, Expr> expectedComputeAttributes = new()
+        Dictionary<string, JsonElement> expectedComputeAttributes = new()
         {
-            { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         ApiEnum<string, DistanceMetric> expectedDistanceMetric = DistanceMetric.CosineDistance;
         List<string> expectedExcludeAttributes = ["string"];
@@ -323,12 +318,7 @@ public class QueryTest : TestBase
         {
             Assert.True(model.AggregateBy.TryGetValue(item.Key, out var value));
 
-            Assert.True(
-                JsonElement.DeepEquals(
-                    ((AggregateByRaw)item.Value).Value,
-                    ((AggregateByRaw)model.AggregateBy[item.Key]).Value
-                )
-            );
+            Assert.True(JsonElement.DeepEquals(value, model.AggregateBy[item.Key]));
         }
         Assert.NotNull(model.ComputeAttributes);
         Assert.Equal(expectedComputeAttributes.Count, model.ComputeAttributes.Count);
@@ -336,12 +326,7 @@ public class QueryTest : TestBase
         {
             Assert.True(model.ComputeAttributes.TryGetValue(item.Key, out var value));
 
-            Assert.True(
-                JsonElement.DeepEquals(
-                    ((ExprRaw)item.Value).Value,
-                    ((ExprRaw)model.ComputeAttributes[item.Key]).Value
-                )
-            );
+            Assert.True(JsonElement.DeepEquals(value, model.ComputeAttributes[item.Key]));
         }
         Assert.Equal(expectedDistanceMetric, model.DistanceMetric);
         Assert.NotNull(model.ExcludeAttributes);
@@ -351,20 +336,18 @@ public class QueryTest : TestBase
             Assert.Equal(expectedExcludeAttributes[i], model.ExcludeAttributes[i]);
         }
         Assert.NotNull(model.Filters);
-        Assert.True(JsonElement.DeepEquals(expectedFilters, ((FilterRaw)model.Filters).Value));
+        Assert.True(JsonElement.DeepEquals(expectedFilters, model.Filters.Value));
         Assert.NotNull(model.GroupBy);
         Assert.Equal(expectedGroupBy.Count, model.GroupBy.Count);
         for (int i = 0; i < expectedGroupBy.Count; i++)
         {
-            Assert.True(
-                JsonElement.DeepEquals(expectedGroupBy[i], ((GroupByRaw)model.GroupBy[i]).Value)
-            );
+            Assert.True(JsonElement.DeepEquals(expectedGroupBy[i], model.GroupBy[i]));
         }
         Assert.Equal(expectedIncludeAttributes, model.IncludeAttributes);
         Assert.Equal(expectedLimit, model.Limit);
         Assert.Equal(expectedOffset, model.Offset);
         Assert.NotNull(model.RankBy);
-        Assert.True(JsonElement.DeepEquals(expectedRankBy, ((RankByRaw)model.RankBy).Value));
+        Assert.True(JsonElement.DeepEquals(expectedRankBy, model.RankBy.Value));
         Assert.Equal(expectedTopK, model.TopK);
     }
 
@@ -373,22 +356,22 @@ public class QueryTest : TestBase
     {
         var model = new Query
         {
-            AggregateBy = new Dictionary<string, AggregateBy>()
+            AggregateBy = new Dictionary<string, JsonElement>()
             {
-                { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
-            ComputeAttributes = new Dictionary<string, Expr>()
+            ComputeAttributes = new Dictionary<string, JsonElement>()
             {
-                { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             DistanceMetric = DistanceMetric.CosineDistance,
             ExcludeAttributes = ["string"],
-            Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-            GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+            Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+            GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
             IncludeAttributes = true,
             Limit = 0,
             Offset = 0,
-            RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+            RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
         };
 
@@ -403,22 +386,22 @@ public class QueryTest : TestBase
     {
         var model = new Query
         {
-            AggregateBy = new Dictionary<string, AggregateBy>()
+            AggregateBy = new Dictionary<string, JsonElement>()
             {
-                { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
-            ComputeAttributes = new Dictionary<string, Expr>()
+            ComputeAttributes = new Dictionary<string, JsonElement>()
             {
-                { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             DistanceMetric = DistanceMetric.CosineDistance,
             ExcludeAttributes = ["string"],
-            Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-            GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+            Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+            GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
             IncludeAttributes = true,
             Limit = 0,
             Offset = 0,
-            RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+            RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
         };
 
@@ -426,13 +409,13 @@ public class QueryTest : TestBase
         var deserialized = JsonSerializer.Deserialize<Query>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        Dictionary<string, AggregateBy> expectedAggregateBy = new()
+        Dictionary<string, JsonElement> expectedAggregateBy = new()
         {
-            { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
-        Dictionary<string, Expr> expectedComputeAttributes = new()
+        Dictionary<string, JsonElement> expectedComputeAttributes = new()
         {
-            { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+            { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         ApiEnum<string, DistanceMetric> expectedDistanceMetric = DistanceMetric.CosineDistance;
         List<string> expectedExcludeAttributes = ["string"];
@@ -450,12 +433,7 @@ public class QueryTest : TestBase
         {
             Assert.True(deserialized.AggregateBy.TryGetValue(item.Key, out var value));
 
-            Assert.True(
-                JsonElement.DeepEquals(
-                    ((AggregateByRaw)item.Value).Value,
-                    ((AggregateByRaw)deserialized.AggregateBy[item.Key]).Value
-                )
-            );
+            Assert.True(JsonElement.DeepEquals(value, deserialized.AggregateBy[item.Key]));
         }
         Assert.NotNull(deserialized.ComputeAttributes);
         Assert.Equal(expectedComputeAttributes.Count, deserialized.ComputeAttributes.Count);
@@ -463,12 +441,7 @@ public class QueryTest : TestBase
         {
             Assert.True(deserialized.ComputeAttributes.TryGetValue(item.Key, out var value));
 
-            Assert.True(
-                JsonElement.DeepEquals(
-                    ((ExprRaw)item.Value).Value,
-                    ((ExprRaw)deserialized.ComputeAttributes[item.Key]).Value
-                )
-            );
+            Assert.True(JsonElement.DeepEquals(value, deserialized.ComputeAttributes[item.Key]));
         }
         Assert.Equal(expectedDistanceMetric, deserialized.DistanceMetric);
         Assert.NotNull(deserialized.ExcludeAttributes);
@@ -478,25 +451,18 @@ public class QueryTest : TestBase
             Assert.Equal(expectedExcludeAttributes[i], deserialized.ExcludeAttributes[i]);
         }
         Assert.NotNull(deserialized.Filters);
-        Assert.True(
-            JsonElement.DeepEquals(expectedFilters, ((FilterRaw)deserialized.Filters).Value)
-        );
+        Assert.True(JsonElement.DeepEquals(expectedFilters, deserialized.Filters.Value));
         Assert.NotNull(deserialized.GroupBy);
         Assert.Equal(expectedGroupBy.Count, deserialized.GroupBy.Count);
         for (int i = 0; i < expectedGroupBy.Count; i++)
         {
-            Assert.True(
-                JsonElement.DeepEquals(
-                    expectedGroupBy[i],
-                    ((GroupByRaw)deserialized.GroupBy[i]).Value
-                )
-            );
+            Assert.True(JsonElement.DeepEquals(expectedGroupBy[i], deserialized.GroupBy[i]));
         }
         Assert.Equal(expectedIncludeAttributes, deserialized.IncludeAttributes);
         Assert.Equal(expectedLimit, deserialized.Limit);
         Assert.Equal(expectedOffset, deserialized.Offset);
         Assert.NotNull(deserialized.RankBy);
-        Assert.True(JsonElement.DeepEquals(expectedRankBy, ((RankByRaw)deserialized.RankBy).Value));
+        Assert.True(JsonElement.DeepEquals(expectedRankBy, deserialized.RankBy.Value));
         Assert.Equal(expectedTopK, deserialized.TopK);
     }
 
@@ -505,22 +471,22 @@ public class QueryTest : TestBase
     {
         var model = new Query
         {
-            AggregateBy = new Dictionary<string, AggregateBy>()
+            AggregateBy = new Dictionary<string, JsonElement>()
             {
-                { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
-            ComputeAttributes = new Dictionary<string, Expr>()
+            ComputeAttributes = new Dictionary<string, JsonElement>()
             {
-                { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             DistanceMetric = DistanceMetric.CosineDistance,
             ExcludeAttributes = ["string"],
-            Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-            GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+            Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+            GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
             IncludeAttributes = true,
             Limit = 0,
             Offset = 0,
-            RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+            RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
         };
 
@@ -634,22 +600,22 @@ public class QueryTest : TestBase
     {
         var model = new Query
         {
-            AggregateBy = new Dictionary<string, AggregateBy>()
+            AggregateBy = new Dictionary<string, JsonElement>()
             {
-                { "foo", new AggregateByRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
-            ComputeAttributes = new Dictionary<string, Expr>()
+            ComputeAttributes = new Dictionary<string, JsonElement>()
             {
-                { "foo", new ExprRaw(JsonSerializer.SerializeToElement("bar")) },
+                { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             DistanceMetric = DistanceMetric.CosineDistance,
             ExcludeAttributes = ["string"],
-            Filters = new FilterRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
-            GroupBy = [new GroupByRaw(JsonSerializer.Deserialize<JsonElement>("{}"))],
+            Filters = JsonSerializer.Deserialize<JsonElement>("{}"),
+            GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
             IncludeAttributes = true,
             Limit = 0,
             Offset = 0,
-            RankBy = new RankByRaw(JsonSerializer.Deserialize<JsonElement>("{}")),
+            RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
         };
 
@@ -713,29 +679,162 @@ public class QueryLimitTest : TestBase
 public class NamespaceMultiQueryParamsConsistencyTest : TestBase
 {
     [Fact]
+    public void StrongValidationWorks()
+    {
+        NamespaceMultiQueryParamsConsistency value =
+            new NamespaceMultiQueryParamsConsistencyStrong();
+        value.Validate();
+    }
+
+    [Fact]
+    public void EventualValidationWorks()
+    {
+        NamespaceMultiQueryParamsConsistency value =
+            new NamespaceMultiQueryParamsConsistencyEventual() { MaxStalenessSeconds = 1 };
+        value.Validate();
+    }
+
+    [Fact]
+    public void StrongSerializationRoundtripWorks()
+    {
+        NamespaceMultiQueryParamsConsistency value =
+            new NamespaceMultiQueryParamsConsistencyStrong();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistency>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void EventualSerializationRoundtripWorks()
+    {
+        NamespaceMultiQueryParamsConsistency value =
+            new NamespaceMultiQueryParamsConsistencyEventual() { MaxStalenessSeconds = 1 };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistency>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class NamespaceMultiQueryParamsConsistencyStrongTest : TestBase
+{
+    [Fact]
+    public void DefaultValidation_Works()
+    {
+        var constant = new NamespaceMultiQueryParamsConsistencyStrong();
+        constant.Validate();
+    }
+
+    [Fact]
+    public void ValidConstantValidation_Works()
+    {
+        var constant = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyStrong>(
+            JsonSerializer.Deserialize<JsonElement>(
+                """
+                {
+                  "level": "strong"
+                }
+                """
+            ),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(constant);
+        constant.Validate();
+    }
+
+    [Fact]
+    public void InvalidConstantValidationThrows_Works()
+    {
+        var constant = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyStrong>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(constant);
+        Assert.Throws<TurbopufferInvalidDataException>(() => constant.Validate());
+    }
+
+    [Fact]
+    public void DefaultRoundtrip_Works()
+    {
+        var constant = new NamespaceMultiQueryParamsConsistencyStrong();
+        string element = JsonSerializer.Serialize(constant, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyStrong>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(constant, deserialized);
+    }
+
+    [Fact]
+    public void ValidConstantRoundtrip_Works()
+    {
+        var constant = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyStrong>(
+            JsonSerializer.Deserialize<JsonElement>(
+                """
+                {
+                  "level": "strong"
+                }
+                """
+            ),
+            ModelBase.SerializerOptions
+        );
+        string element = JsonSerializer.Serialize(constant, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyStrong>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(constant, deserialized);
+    }
+
+    [Fact]
+    public void InvalidConstantRoundtrip_Works()
+    {
+        var constant = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyStrong>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string element = JsonSerializer.Serialize(constant, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyStrong>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(constant, deserialized);
+    }
+}
+
+public class NamespaceMultiQueryParamsConsistencyEventualTest : TestBase
+{
+    [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency
-        {
-            Level = NamespaceMultiQueryParamsConsistencyLevel.Strong,
-        };
+        var model = new NamespaceMultiQueryParamsConsistencyEventual { MaxStalenessSeconds = 1 };
 
-        ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel> expectedLevel =
-            NamespaceMultiQueryParamsConsistencyLevel.Strong;
+        JsonElement expectedLevel = JsonSerializer.SerializeToElement("eventual");
+        long expectedMaxStalenessSeconds = 1;
 
-        Assert.Equal(expectedLevel, model.Level);
+        Assert.True(JsonElement.DeepEquals(expectedLevel, model.Level));
+        Assert.Equal(expectedMaxStalenessSeconds, model.MaxStalenessSeconds);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency
-        {
-            Level = NamespaceMultiQueryParamsConsistencyLevel.Strong,
-        };
+        var model = new NamespaceMultiQueryParamsConsistencyEventual { MaxStalenessSeconds = 1 };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistency>(
+        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyEventual>(
             json,
             ModelBase.SerializerOptions
         );
@@ -746,31 +845,26 @@ public class NamespaceMultiQueryParamsConsistencyTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency
-        {
-            Level = NamespaceMultiQueryParamsConsistencyLevel.Strong,
-        };
+        var model = new NamespaceMultiQueryParamsConsistencyEventual { MaxStalenessSeconds = 1 };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistency>(
+        var deserialized = JsonSerializer.Deserialize<NamespaceMultiQueryParamsConsistencyEventual>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel> expectedLevel =
-            NamespaceMultiQueryParamsConsistencyLevel.Strong;
+        JsonElement expectedLevel = JsonSerializer.SerializeToElement("eventual");
+        long expectedMaxStalenessSeconds = 1;
 
-        Assert.Equal(expectedLevel, deserialized.Level);
+        Assert.True(JsonElement.DeepEquals(expectedLevel, deserialized.Level));
+        Assert.Equal(expectedMaxStalenessSeconds, deserialized.MaxStalenessSeconds);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency
-        {
-            Level = NamespaceMultiQueryParamsConsistencyLevel.Strong,
-        };
+        var model = new NamespaceMultiQueryParamsConsistencyEventual { MaxStalenessSeconds = 1 };
 
         model.Validate();
     }
@@ -778,16 +872,16 @@ public class NamespaceMultiQueryParamsConsistencyTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency { };
+        var model = new NamespaceMultiQueryParamsConsistencyEventual { };
 
-        Assert.Null(model.Level);
-        Assert.False(model.RawData.ContainsKey("level"));
+        Assert.Null(model.MaxStalenessSeconds);
+        Assert.False(model.RawData.ContainsKey("max_staleness_seconds"));
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency { };
+        var model = new NamespaceMultiQueryParamsConsistencyEventual { };
 
         model.Validate();
     }
@@ -795,23 +889,23 @@ public class NamespaceMultiQueryParamsConsistencyTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency
+        var model = new NamespaceMultiQueryParamsConsistencyEventual
         {
             // Null should be interpreted as omitted for these properties
-            Level = null,
+            MaxStalenessSeconds = null,
         };
 
-        Assert.Null(model.Level);
-        Assert.False(model.RawData.ContainsKey("level"));
+        Assert.Null(model.MaxStalenessSeconds);
+        Assert.False(model.RawData.ContainsKey("max_staleness_seconds"));
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency
+        var model = new NamespaceMultiQueryParamsConsistencyEventual
         {
             // Null should be interpreted as omitted for these properties
-            Level = null,
+            MaxStalenessSeconds = null,
         };
 
         model.Validate();
@@ -820,68 +914,11 @@ public class NamespaceMultiQueryParamsConsistencyTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new NamespaceMultiQueryParamsConsistency
-        {
-            Level = NamespaceMultiQueryParamsConsistencyLevel.Strong,
-        };
+        var model = new NamespaceMultiQueryParamsConsistencyEventual { MaxStalenessSeconds = 1 };
 
-        NamespaceMultiQueryParamsConsistency copied = new(model);
+        NamespaceMultiQueryParamsConsistencyEventual copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class NamespaceMultiQueryParamsConsistencyLevelTest : TestBase
-{
-    [Theory]
-    [InlineData(NamespaceMultiQueryParamsConsistencyLevel.Strong)]
-    [InlineData(NamespaceMultiQueryParamsConsistencyLevel.Eventual)]
-    public void Validation_Works(NamespaceMultiQueryParamsConsistencyLevel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<
-            ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel>
-        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<TurbopufferInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(NamespaceMultiQueryParamsConsistencyLevel.Strong)]
-    [InlineData(NamespaceMultiQueryParamsConsistencyLevel.Eventual)]
-    public void SerializationRoundtrip_Works(NamespaceMultiQueryParamsConsistencyLevel rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel>
-        >(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<
-            ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel>
-        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, NamespaceMultiQueryParamsConsistencyLevel>
-        >(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
     }
 }
 
