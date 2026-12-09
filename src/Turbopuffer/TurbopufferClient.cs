@@ -308,7 +308,7 @@ public sealed class TurbopufferClientWithRawResponse : ITurbopufferClientWithRaw
             catch (Exception e)
             {
                 observation?.AttemptFailed(e);
-                if (++retries > maxRetries || !ShouldRetry(e))
+                if (++retries > maxRetries || !ShouldRetry(e, cancellationToken))
                 {
                     throw;
                 }
@@ -515,8 +515,15 @@ public sealed class TurbopufferClientWithRawResponse : ITurbopufferClientWithRaw
         };
     }
 
-    static bool ShouldRetry(Exception e)
+    static bool ShouldRetry(Exception e, CancellationToken cancellationToken)
     {
+        if (e is OperationCanceledException)
+        {
+            // A request that hits the client's timeout is cancelled through its own token source.
+            // Retry it like other SDKs retry timeouts, but not when the caller cancelled.
+            return !cancellationToken.IsCancellationRequested;
+        }
+
         return e is IOException || e is TurbopufferIOException;
     }
 

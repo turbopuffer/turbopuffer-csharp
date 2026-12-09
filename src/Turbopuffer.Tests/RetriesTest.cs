@@ -356,4 +356,98 @@ public class RetriesTest : TestBase
                 ItExpr.IsAny<CancellationToken>()
             );
     }
+
+    [Fact]
+    public async Task Timeout_IsRetried()
+    {
+        var callCount = 0;
+
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .Returns<HttpRequestMessage, CancellationToken>(
+                async (_, ct) =>
+                {
+                    callCount++;
+                    if (callCount == 1)
+                    {
+                        // Hang until the client's timeout cancels the request.
+                        await Task.Delay(TimeSpan.FromMinutes(1), ct);
+                    }
+
+                    return new HttpResponseMessage()
+                    {
+                        StatusCode = HttpStatusCode.OK,
+                        Content = new StringContent("foo"),
+                    };
+                }
+            );
+
+        var httpClient = new HttpClient(handlerMock.Object);
+
+        TurbopufferClient client = new()
+        {
+            HttpClient = httpClient,
+            MaxRetries = 2,
+            Timeout = TimeSpan.FromMilliseconds(100),
+        };
+
+        var resp = await client.WithRawResponse.Execute(
+            new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+        Assert.Equal(2, callCount);
+    }
+
+    [Fact]
+    public async Task CallerCancellation_IsNotRetried()
+    {
+        var callCount = 0;
+
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .Returns<HttpRequestMessage, CancellationToken>(
+                async (_, ct) =>
+                {
+                    callCount++;
+                    await Task.Delay(TimeSpan.FromMinutes(1), ct);
+
+                    return new HttpResponseMessage()
+                    {
+                        StatusCode = HttpStatusCode.OK,
+                        Content = new StringContent("foo"),
+                    };
+                }
+            );
+
+        var httpClient = new HttpClient(handlerMock.Object);
+
+        TurbopufferClient client = new() { HttpClient = httpClient, MaxRetries = 2 };
+
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(
+            TestContext.Current.CancellationToken
+        );
+        cts.CancelAfter(TimeSpan.FromMilliseconds(100));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            client.WithRawResponse.Execute(
+                new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+                cts.Token
+            )
+        );
+        Assert.Equal(1, callCount);
+    }
 }
