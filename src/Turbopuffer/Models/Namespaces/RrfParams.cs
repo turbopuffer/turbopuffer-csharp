@@ -15,6 +15,34 @@ namespace Turbopuffer.Models.Namespaces;
 public sealed record class RrfParams : JsonModel
 {
     /// <summary>
+    /// Attributes to fuse rows by instead of document `id`. Every subquery must
+    /// include these attributes in `include_attributes`. Each subquery contributes
+    /// at most once per merge key, keeping the row with the highest single-subquery
+    /// RRF contribution. Rows with a `null` value for any `merge_by` attribute fall
+    /// back to merging by their own `id`.
+    /// </summary>
+    public IReadOnlyList<string>? MergeBy
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("merge_by");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "merge_by",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
     /// </summary>
     public long? RankConstant
@@ -64,6 +92,7 @@ public sealed record class RrfParams : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.MergeBy;
         _ = this.RankConstant;
         _ = this.Weights;
     }
