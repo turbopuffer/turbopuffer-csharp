@@ -15,6 +15,34 @@ namespace Turbopuffer.Models.Namespaces;
 public sealed record class RrfParams : JsonModel
 {
     /// <summary>
+    /// Attributes to deduplicate and fuse rows by instead of document `id`. Every
+    /// subquery must include these attributes (via `include_attributes` or `exclude_attributes`).
+    /// Each subquery contributes at most once per key, keeping the row with the
+    /// highest single-subquery RRF contribution. Rows with a `null` value for any
+    /// `dedupe_by` attribute fall back to deduplicating by their own `id`.
+    /// </summary>
+    public IReadOnlyList<string>? DedupeBy
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("dedupe_by");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "dedupe_by",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
     /// </summary>
     public long? RankConstant
@@ -64,6 +92,7 @@ public sealed record class RrfParams : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.DedupeBy;
         _ = this.RankConstant;
         _ = this.Weights;
     }
