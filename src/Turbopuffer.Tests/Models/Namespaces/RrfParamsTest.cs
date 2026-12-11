@@ -12,20 +12,20 @@ public class RrfParamsTest : TestBase
     {
         var model = new RrfParams
         {
-            MergeBy = ["string"],
+            DedupeBy = ["string"],
             RankConstant = 1,
             Weights = [1],
         };
 
-        List<string> expectedMergeBy = ["string"];
+        List<string> expectedDedupeBy = ["string"];
         long expectedRankConstant = 1;
         List<float> expectedWeights = [1];
 
-        Assert.NotNull(model.MergeBy);
-        Assert.Equal(expectedMergeBy.Count, model.MergeBy.Count);
-        for (int i = 0; i < expectedMergeBy.Count; i++)
+        Assert.NotNull(model.DedupeBy);
+        Assert.Equal(expectedDedupeBy.Count, model.DedupeBy.Count);
+        for (int i = 0; i < expectedDedupeBy.Count; i++)
         {
-            Assert.Equal(expectedMergeBy[i], model.MergeBy[i]);
+            Assert.Equal(expectedDedupeBy[i], model.DedupeBy[i]);
         }
         Assert.Equal(expectedRankConstant, model.RankConstant);
         Assert.NotNull(model.Weights);
@@ -41,7 +41,7 @@ public class RrfParamsTest : TestBase
     {
         var model = new RrfParams
         {
-            MergeBy = ["string"],
+            DedupeBy = ["string"],
             RankConstant = 1,
             Weights = [1],
         };
@@ -57,7 +57,7 @@ public class RrfParamsTest : TestBase
     {
         var model = new RrfParams
         {
-            MergeBy = ["string"],
+            DedupeBy = ["string"],
             RankConstant = 1,
             Weights = [1],
         };
@@ -69,15 +69,15 @@ public class RrfParamsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        List<string> expectedMergeBy = ["string"];
+        List<string> expectedDedupeBy = ["string"];
         long expectedRankConstant = 1;
         List<float> expectedWeights = [1];
 
-        Assert.NotNull(deserialized.MergeBy);
-        Assert.Equal(expectedMergeBy.Count, deserialized.MergeBy.Count);
-        for (int i = 0; i < expectedMergeBy.Count; i++)
+        Assert.NotNull(deserialized.DedupeBy);
+        Assert.Equal(expectedDedupeBy.Count, deserialized.DedupeBy.Count);
+        for (int i = 0; i < expectedDedupeBy.Count; i++)
         {
-            Assert.Equal(expectedMergeBy[i], deserialized.MergeBy[i]);
+            Assert.Equal(expectedDedupeBy[i], deserialized.DedupeBy[i]);
         }
         Assert.Equal(expectedRankConstant, deserialized.RankConstant);
         Assert.NotNull(deserialized.Weights);
@@ -93,7 +93,7 @@ public class RrfParamsTest : TestBase
     {
         var model = new RrfParams
         {
-            MergeBy = ["string"],
+            DedupeBy = ["string"],
             RankConstant = 1,
             Weights = [1],
         };
@@ -106,8 +106,8 @@ public class RrfParamsTest : TestBase
     {
         var model = new RrfParams { };
 
-        Assert.Null(model.MergeBy);
-        Assert.False(model.RawData.ContainsKey("merge_by"));
+        Assert.Null(model.DedupeBy);
+        Assert.False(model.RawData.ContainsKey("dedupe_by"));
         Assert.Null(model.RankConstant);
         Assert.False(model.RawData.ContainsKey("rank_constant"));
         Assert.Null(model.Weights);
@@ -128,13 +128,13 @@ public class RrfParamsTest : TestBase
         var model = new RrfParams
         {
             // Null should be interpreted as omitted for these properties
-            MergeBy = null,
+            DedupeBy = null,
             RankConstant = null,
             Weights = null,
         };
 
-        Assert.Null(model.MergeBy);
-        Assert.False(model.RawData.ContainsKey("merge_by"));
+        Assert.Null(model.DedupeBy);
+        Assert.False(model.RawData.ContainsKey("dedupe_by"));
         Assert.Null(model.RankConstant);
         Assert.False(model.RawData.ContainsKey("rank_constant"));
         Assert.Null(model.Weights);
@@ -147,7 +147,7 @@ public class RrfParamsTest : TestBase
         var model = new RrfParams
         {
             // Null should be interpreted as omitted for these properties
-            MergeBy = null,
+            DedupeBy = null,
             RankConstant = null,
             Weights = null,
         };
@@ -160,7 +160,7 @@ public class RrfParamsTest : TestBase
     {
         var model = new RrfParams
         {
-            MergeBy = ["string"],
+            DedupeBy = ["string"],
             RankConstant = 1,
             Weights = [1],
         };
