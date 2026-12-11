@@ -344,6 +344,27 @@ public sealed record class Running : JsonModel
         }
     }
 
+    /// <summary>
+    /// Percentage of work completed. May be absent.
+    /// </summary>
+    public long? ProgressPercent
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("progress_percent");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("progress_percent", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -353,6 +374,7 @@ public sealed record class Running : JsonModel
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
         _ = this.Progress;
+        _ = this.ProgressPercent;
     }
 
     public Running()
