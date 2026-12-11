@@ -10,11 +10,23 @@ public class RrfParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new RrfParams { RankConstant = 1, Weights = [1] };
+        var model = new RrfParams
+        {
+            DedupeBy = ["string"],
+            RankConstant = 1,
+            Weights = [1],
+        };
 
+        List<string> expectedDedupeBy = ["string"];
         long expectedRankConstant = 1;
         List<float> expectedWeights = [1];
 
+        Assert.NotNull(model.DedupeBy);
+        Assert.Equal(expectedDedupeBy.Count, model.DedupeBy.Count);
+        for (int i = 0; i < expectedDedupeBy.Count; i++)
+        {
+            Assert.Equal(expectedDedupeBy[i], model.DedupeBy[i]);
+        }
         Assert.Equal(expectedRankConstant, model.RankConstant);
         Assert.NotNull(model.Weights);
         Assert.Equal(expectedWeights.Count, model.Weights.Count);
@@ -27,7 +39,12 @@ public class RrfParamsTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new RrfParams { RankConstant = 1, Weights = [1] };
+        var model = new RrfParams
+        {
+            DedupeBy = ["string"],
+            RankConstant = 1,
+            Weights = [1],
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<RrfParams>(json, ModelBase.SerializerOptions);
@@ -38,7 +55,12 @@ public class RrfParamsTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new RrfParams { RankConstant = 1, Weights = [1] };
+        var model = new RrfParams
+        {
+            DedupeBy = ["string"],
+            RankConstant = 1,
+            Weights = [1],
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<RrfParams>(
@@ -47,9 +69,16 @@ public class RrfParamsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        List<string> expectedDedupeBy = ["string"];
         long expectedRankConstant = 1;
         List<float> expectedWeights = [1];
 
+        Assert.NotNull(deserialized.DedupeBy);
+        Assert.Equal(expectedDedupeBy.Count, deserialized.DedupeBy.Count);
+        for (int i = 0; i < expectedDedupeBy.Count; i++)
+        {
+            Assert.Equal(expectedDedupeBy[i], deserialized.DedupeBy[i]);
+        }
         Assert.Equal(expectedRankConstant, deserialized.RankConstant);
         Assert.NotNull(deserialized.Weights);
         Assert.Equal(expectedWeights.Count, deserialized.Weights.Count);
@@ -62,7 +91,12 @@ public class RrfParamsTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new RrfParams { RankConstant = 1, Weights = [1] };
+        var model = new RrfParams
+        {
+            DedupeBy = ["string"],
+            RankConstant = 1,
+            Weights = [1],
+        };
 
         model.Validate();
     }
@@ -72,6 +106,8 @@ public class RrfParamsTest : TestBase
     {
         var model = new RrfParams { };
 
+        Assert.Null(model.DedupeBy);
+        Assert.False(model.RawData.ContainsKey("dedupe_by"));
         Assert.Null(model.RankConstant);
         Assert.False(model.RawData.ContainsKey("rank_constant"));
         Assert.Null(model.Weights);
@@ -92,10 +128,13 @@ public class RrfParamsTest : TestBase
         var model = new RrfParams
         {
             // Null should be interpreted as omitted for these properties
+            DedupeBy = null,
             RankConstant = null,
             Weights = null,
         };
 
+        Assert.Null(model.DedupeBy);
+        Assert.False(model.RawData.ContainsKey("dedupe_by"));
         Assert.Null(model.RankConstant);
         Assert.False(model.RawData.ContainsKey("rank_constant"));
         Assert.Null(model.Weights);
@@ -108,6 +147,7 @@ public class RrfParamsTest : TestBase
         var model = new RrfParams
         {
             // Null should be interpreted as omitted for these properties
+            DedupeBy = null,
             RankConstant = null,
             Weights = null,
         };
@@ -118,7 +158,12 @@ public class RrfParamsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new RrfParams { RankConstant = 1, Weights = [1] };
+        var model = new RrfParams
+        {
+            DedupeBy = ["string"],
+            RankConstant = 1,
+            Weights = [1],
+        };
 
         RrfParams copied = new(model);
 
