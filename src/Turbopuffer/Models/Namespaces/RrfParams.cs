@@ -16,10 +16,10 @@ public sealed record class RrfParams : JsonModel
 {
     /// <summary>
     /// Attributes to deduplicate and fuse rows by instead of document `id`. Every
-    /// subquery must include these attributes in `include_attributes`. Each subquery
-    /// contributes at most once per key, keeping the row with the highest single-subquery
-    /// RRF contribution. Rows with a `null` value for any `dedupe_by` attribute fall
-    /// back to deduplicating by their own `id`.
+    /// subquery must include these attributes (via `include_attributes` or `exclude_attributes`).
+    /// Each subquery contributes at most once per key, keeping the row with the
+    /// highest single-subquery RRF contribution. Rows with a `null` value for any
+    /// `dedupe_by` attribute fall back to deduplicating by their own `id`.
     /// </summary>
     public IReadOnlyList<string>? DedupeBy
     {
