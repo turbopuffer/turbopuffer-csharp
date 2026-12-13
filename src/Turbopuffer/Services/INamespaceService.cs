@@ -69,7 +69,7 @@ public interface INamespaceService
 
     /// <summary>
     /// List running and recently finished asynchronous operations in a namespace,
-    /// oldest start time first. Requires an API key with admin permissions. Poll an
+    /// ordered by start time. Requires an API key with admin permissions. Poll an
     /// individual operation by token for progress and results.
     /// </summary>
     Task<NamespaceListOperationsPage> ListOperations(

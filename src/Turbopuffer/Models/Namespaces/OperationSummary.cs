@@ -42,7 +42,7 @@ public sealed record class OperationSummary : JsonModel
     }
 
     /// <summary>
-    /// The last recorded status. Finished operations can have succeeded or failed.
+    /// The last recorded status. Finished operations may have succeeded or failed.
     /// </summary>
     public required ApiEnum<string, OperationSummaryStatus> Status
     {
@@ -136,7 +136,7 @@ class OperationSummaryFromRaw : IFromRawJson<OperationSummary>
 }
 
 /// <summary>
-/// The last recorded status. Finished operations can have succeeded or failed.
+/// The last recorded status. Finished operations may have succeeded or failed.
 /// </summary>
 [JsonConverter(typeof(OperationSummaryStatusConverter))]
 public enum OperationSummaryStatus

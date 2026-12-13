@@ -9,8 +9,8 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// List running and recently finished asynchronous operations in a namespace, oldest
-/// start time first. Requires an API key with admin permissions. Poll an individual
+/// List running and recently finished asynchronous operations in a namespace, ordered
+/// by start time. Requires an API key with admin permissions. Poll an individual
 /// operation by token for progress and results.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
