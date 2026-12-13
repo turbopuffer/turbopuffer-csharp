@@ -68,6 +68,16 @@ public interface INamespaceService
     );
 
     /// <summary>
+    /// List running and recently finished asynchronous operations in a namespace,
+    /// ordered by start time. Requires an API key with admin permissions. Poll an
+    /// individual operation by token for progress and results.
+    /// </summary>
+    Task<NamespaceListOperationsPage> ListOperations(
+        NamespaceListOperationsParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Get metadata about a namespace.
     /// </summary>
     Task<NamespaceMetadata> Metadata(
@@ -212,6 +222,15 @@ public interface INamespaceServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<NamespaceHintCacheWarmResponse>> HintCacheWarm(
         NamespaceHintCacheWarmParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /v1/namespaces/{namespace}/operations</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.ListOperations(NamespaceListOperationsParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<NamespaceListOperationsPage>> ListOperations(
+        NamespaceListOperationsParams parameters,
         CancellationToken cancellationToken = default
     );
 
