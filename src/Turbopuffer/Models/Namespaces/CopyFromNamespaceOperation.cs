@@ -344,6 +344,55 @@ public sealed record class Running : JsonModel
         }
     }
 
+    /// <summary>
+    /// Percentage of work completed. May be absent.
+    /// </summary>
+    public long? ProgressPercent
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("progress_percent");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("progress_percent", value);
+        }
+    }
+
+    /// <summary>
+    /// Maps each stage name to its percentage of work completed. The server emits
+    /// stages in execution order. Some JSON clients may not preserve this order.
+    /// May be present without progress_percent.
+    /// </summary>
+    public IReadOnlyDictionary<string, long>? ProgressStages
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, long>>(
+                "progress_stages"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<FrozenDictionary<string, long>?>(
+                "progress_stages",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -353,6 +402,8 @@ public sealed record class Running : JsonModel
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
         _ = this.Progress;
+        _ = this.ProgressPercent;
+        _ = this.ProgressStages;
     }
 
     public Running()
