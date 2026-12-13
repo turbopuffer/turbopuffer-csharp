@@ -14,6 +14,7 @@ public class CopyFromNamespaceOperationTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
         };
         value.Validate();
     }
@@ -65,6 +66,7 @@ public class CopyFromNamespaceOperationTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceOperation>(
@@ -131,15 +133,18 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
         };
 
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedProgress = "progress";
+        long expectedProgressPercent = 0;
 
         Assert.Equal(expectedStartTime, model.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, model.Status));
         Assert.Equal(expectedProgress, model.Progress);
+        Assert.Equal(expectedProgressPercent, model.ProgressPercent);
     }
 
     [Fact]
@@ -149,6 +154,7 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -164,6 +170,7 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -176,10 +183,12 @@ public class RunningTest : TestBase
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedProgress = "progress";
+        long expectedProgressPercent = 0;
 
         Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, deserialized.Status));
         Assert.Equal(expectedProgress, deserialized.Progress);
+        Assert.Equal(expectedProgressPercent, deserialized.ProgressPercent);
     }
 
     [Fact]
@@ -189,6 +198,7 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
         };
 
         model.Validate();
@@ -201,6 +211,8 @@ public class RunningTest : TestBase
 
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
     }
 
     [Fact]
@@ -220,10 +232,13 @@ public class RunningTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             Progress = null,
+            ProgressPercent = null,
         };
 
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
     }
 
     [Fact]
@@ -235,6 +250,7 @@ public class RunningTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             Progress = null,
+            ProgressPercent = null,
         };
 
         model.Validate();
@@ -247,6 +263,7 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
         };
 
         Running copied = new(model);
