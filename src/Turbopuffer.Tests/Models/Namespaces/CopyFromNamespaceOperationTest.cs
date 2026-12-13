@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.Json;
 using Turbopuffer.Core;
 using Turbopuffer.Models.Namespaces;
@@ -14,6 +15,8 @@ public class CopyFromNamespaceOperationTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
+            ProgressStages = new Dictionary<string, long>() { { "wal", 100 }, { "index", 45 } },
         };
         value.Validate();
     }
@@ -65,6 +68,8 @@ public class CopyFromNamespaceOperationTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
+            ProgressStages = new Dictionary<string, long>() { { "wal", 100 }, { "index", 45 } },
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceOperation>(
@@ -131,15 +136,28 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
+            ProgressStages = new Dictionary<string, long>() { { "wal", 100 }, { "index", 45 } },
         };
 
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedProgress = "progress";
+        long expectedProgressPercent = 0;
+        Dictionary<string, long> expectedProgressStages = new() { { "wal", 100 }, { "index", 45 } };
 
         Assert.Equal(expectedStartTime, model.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, model.Status));
         Assert.Equal(expectedProgress, model.Progress);
+        Assert.Equal(expectedProgressPercent, model.ProgressPercent);
+        Assert.NotNull(model.ProgressStages);
+        Assert.Equal(expectedProgressStages.Count, model.ProgressStages.Count);
+        foreach (var item in expectedProgressStages)
+        {
+            Assert.True(model.ProgressStages.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.ProgressStages[item.Key]);
+        }
     }
 
     [Fact]
@@ -149,6 +167,8 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
+            ProgressStages = new Dictionary<string, long>() { { "wal", 100 }, { "index", 45 } },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -164,6 +184,8 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
+            ProgressStages = new Dictionary<string, long>() { { "wal", 100 }, { "index", 45 } },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -176,10 +198,21 @@ public class RunningTest : TestBase
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedProgress = "progress";
+        long expectedProgressPercent = 0;
+        Dictionary<string, long> expectedProgressStages = new() { { "wal", 100 }, { "index", 45 } };
 
         Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, deserialized.Status));
         Assert.Equal(expectedProgress, deserialized.Progress);
+        Assert.Equal(expectedProgressPercent, deserialized.ProgressPercent);
+        Assert.NotNull(deserialized.ProgressStages);
+        Assert.Equal(expectedProgressStages.Count, deserialized.ProgressStages.Count);
+        foreach (var item in expectedProgressStages)
+        {
+            Assert.True(deserialized.ProgressStages.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.ProgressStages[item.Key]);
+        }
     }
 
     [Fact]
@@ -189,6 +222,8 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
+            ProgressStages = new Dictionary<string, long>() { { "wal", 100 }, { "index", 45 } },
         };
 
         model.Validate();
@@ -201,6 +236,10 @@ public class RunningTest : TestBase
 
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
+        Assert.Null(model.ProgressStages);
+        Assert.False(model.RawData.ContainsKey("progress_stages"));
     }
 
     [Fact]
@@ -220,10 +259,16 @@ public class RunningTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             Progress = null,
+            ProgressPercent = null,
+            ProgressStages = null,
         };
 
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
+        Assert.Null(model.ProgressStages);
+        Assert.False(model.RawData.ContainsKey("progress_stages"));
     }
 
     [Fact]
@@ -235,6 +280,8 @@ public class RunningTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             Progress = null,
+            ProgressPercent = null,
+            ProgressStages = null,
         };
 
         model.Validate();
@@ -247,6 +294,8 @@ public class RunningTest : TestBase
         {
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
+            ProgressStages = new Dictionary<string, long>() { { "wal", 100 }, { "index", 45 } },
         };
 
         Running copied = new(model);
