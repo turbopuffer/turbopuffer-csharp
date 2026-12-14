@@ -10,6 +10,10 @@ jobs:
   publish:
     name: publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Trusted publishing exchanges a GitHub OIDC token for a short-lived NuGet API key.
+      id-token: write
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -30,10 +34,16 @@ jobs:
           --configuration Release
           --output "${{github.workspace}}/artifacts/packages"
 
+      - name: Log in to NuGet with trusted publishing
+        id: nuget-login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: brandur
+
       - name: Publish package to nuget.org
         run: dotnet nuget push
           $(find ${{ github.workspace }}/artifacts/packages/*.nupkg ! -name "*.symbols.nupkg")
           --source https://api.nuget.org/v3/index.json
-          --api-key $NUGET_API_KEY
+          --api-key "$NUGET_API_KEY"
         env:
-          NUGET_API_KEY: ${{ secrets.TURBOPUFFER_NUGET_API_KEY || secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
