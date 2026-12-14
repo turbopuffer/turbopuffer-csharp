@@ -223,7 +223,9 @@ public record class NamespaceExplainQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// Limits the documents returned by a query.
+    /// Limits the documents returned. Either a total, or an object that can also
+    /// limit how many documents share the same attribute values. With a model `rerank_by`,
+    /// sets how many candidates to retrieve before reranking.
     /// </summary>
     public Limit? Limit
     {
@@ -287,7 +289,7 @@ public record class NamespaceExplainQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// The number of results to return.
+    /// Alias for `limit.total`. The number of results to return.
     /// </summary>
     public long? TopK
     {
@@ -308,7 +310,7 @@ public record class NamespaceExplainQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// The encoding to use for vectors in the response.
+    /// The encoding to use for vectors in the response. Defaults to `float`.
     /// </summary>
     public ApiEnum<string, VectorEncoding>? VectorEncoding
     {
@@ -892,7 +894,9 @@ class EventualFromRaw : IFromRawJson<Eventual>
 }
 
 /// <summary>
-/// Limits the documents returned by a query.
+/// Limits the documents returned. Either a total, or an object that can also limit
+/// how many documents share the same attribute values. With a model `rerank_by`,
+/// sets how many candidates to retrieve before reranking.
 /// </summary>
 [JsonConverter(typeof(LimitConverter))]
 public record class Limit : ModelBase

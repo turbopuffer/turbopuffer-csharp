@@ -9,7 +9,7 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// The response to a successful cache warm request.
+/// The response to a successful recall evaluation.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<NamespaceRecallResponse, NamespaceRecallResponseFromRaw>))]
 public sealed record class NamespaceRecallResponse : JsonModel

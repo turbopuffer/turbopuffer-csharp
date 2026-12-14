@@ -12,7 +12,7 @@ namespace Turbopuffer.Models.Namespaces;
 /// <summary>
 /// Start copying all documents from another namespace into this one. Returns an
 /// operation token without waiting for the copy to finish. Use the token to poll
-/// for progress and the result.
+/// for progress and the result. See https://turbopuffer.com/docs/api-overview#asynchronous-requests.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -63,7 +63,8 @@ public record class NamespaceStartCopyFromParams : ParamsBase
     }
 
     /// <summary>
-    /// (Optional) An API key for the organization containing the source namespace
+    /// (Optional) An API key for the organization containing the source namespace.
+    /// Omit to copy from the same organization.
     /// </summary>
     public string? SourceApiKey
     {
@@ -84,7 +85,8 @@ public record class NamespaceStartCopyFromParams : ParamsBase
     }
 
     /// <summary>
-    /// (Optional) The region of the source namespace.
+    /// (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit
+    /// to copy from the same region.
     /// </summary>
     public string? SourceRegion
     {
