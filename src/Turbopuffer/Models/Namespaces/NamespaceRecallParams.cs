@@ -69,7 +69,8 @@ public record class NamespaceRecallParams : ParamsBase
     }
 
     /// <summary>
-    /// The number of searches to run.
+    /// The number of searches to run. Defaults to 25 when `rank_by` is omitted. When
+    /// `rank_by` is set, omit `num` or set it to 1.
     /// </summary>
     public long? Num
     {
