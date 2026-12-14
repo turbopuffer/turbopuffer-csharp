@@ -14,6 +14,10 @@ public class TokenizerTest : TestBase
     [InlineData(Tokenizer.WordV2)]
     [InlineData(Tokenizer.WordV3)]
     [InlineData(Tokenizer.WordV4)]
+    [InlineData(Tokenizer.Whitespace)]
+    [InlineData(Tokenizer.Smartcn)]
+    [InlineData(Tokenizer.Kuromoji)]
+    [InlineData(Tokenizer.Nori)]
     public void Validation_Works(Tokenizer rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -40,6 +44,10 @@ public class TokenizerTest : TestBase
     [InlineData(Tokenizer.WordV2)]
     [InlineData(Tokenizer.WordV3)]
     [InlineData(Tokenizer.WordV4)]
+    [InlineData(Tokenizer.Whitespace)]
+    [InlineData(Tokenizer.Smartcn)]
+    [InlineData(Tokenizer.Kuromoji)]
+    [InlineData(Tokenizer.Nori)]
     public void SerializationRoundtrip_Works(Tokenizer rawValue)
     {
         // force implicit conversion because Theory can't do that for us

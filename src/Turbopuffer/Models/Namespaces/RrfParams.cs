@@ -9,7 +9,7 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Configuration options for RRF.
+/// Configuration options for reciprocal rank fusion (RRF).
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<RrfParams, RrfParamsFromRaw>))]
 public sealed record class RrfParams : JsonModel
