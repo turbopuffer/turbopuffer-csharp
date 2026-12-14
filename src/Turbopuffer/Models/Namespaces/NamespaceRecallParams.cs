@@ -69,7 +69,7 @@ public record class NamespaceRecallParams : ParamsBase
     }
 
     /// <summary>
-    /// The number of searches to run.
+    /// The number of searches to run. Ignored when `rank_by` is set, which runs one search.
     /// </summary>
     public long? Num
     {
