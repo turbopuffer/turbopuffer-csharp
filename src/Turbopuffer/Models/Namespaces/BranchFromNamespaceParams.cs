@@ -10,7 +10,9 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// The namespace to create an instant, copy-on-write clone of.
+/// Creates an instant, copy-on-write clone of another namespace. The destination
+/// namespace must be empty. After branching, writes to either namespace don't affect
+/// the other.
 /// </summary>
 [JsonConverter(typeof(BranchFromNamespaceParamsConverter))]
 public record class BranchFromNamespaceParams : ModelBase
