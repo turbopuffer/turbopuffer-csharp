@@ -12,7 +12,7 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Create, update, or delete documents.
+/// Create, update, or delete documents. See https://turbopuffer.com/docs/write.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -29,7 +29,9 @@ public record class NamespaceWriteParams : ParamsBase
     public string? Namespace { get; init; }
 
     /// <summary>
-    /// The namespace to create an instant, copy-on-write clone of.
+    /// Creates an instant, copy-on-write clone of another namespace. The destination
+    /// namespace must be empty. After branching, writes to either namespace don't
+    /// affect the other.
     /// </summary>
     public BranchFromNamespaceParams? BranchFromNamespace
     {
@@ -52,7 +54,9 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// The namespace to copy documents from.
+    /// Copies all documents from another namespace into this one. The destination
+    /// namespace must be empty. Either the name of a namespace in the same organization
+    /// and region, or a configuration object to copy from another organization or region.
     /// </summary>
     public CopyFromNamespaceParams? CopyFromNamespace
     {
@@ -100,7 +104,9 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// The filter specifying which documents to delete.
+    /// Deletes every document that matches this filter. Uses the same syntax as
+    /// `filters` in a query. Applied before any other write operations in the same
+    /// request. `delete_condition` doesn't apply to it.
     /// </summary>
     public JsonElement? DeleteByFilter
     {
@@ -121,7 +127,11 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// Allow partial completion when filter matches too many documents.
+    /// If `true`, a `delete_by_filter` that matches more than the maximum number
+    /// of documents (see https://turbopuffer.com/docs/limits) deletes up to that
+    /// maximum, and sets `rows_remaining` in the response if more documents may
+    /// match. Repeat the request to delete the rest. If `false`, such a request fails
+    /// and deletes nothing.
     /// </summary>
     public bool? DeleteByFilterAllowPartial
     {
@@ -163,6 +173,9 @@ public record class NamespaceWriteParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// The IDs of documents to delete.
+    /// </summary>
     public IReadOnlyList<ID>? Deletes
     {
         get
@@ -185,7 +198,10 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// Disables write throttling (HTTP 429 responses) during high-volume ingestion.
+    /// Disables write throttling (HTTP 429 responses) when a namespace's unindexed
+    /// data exceeds its limit, such as during initial data loading or bulk updates.
+    /// While over the limit, strongly consistent queries fail, so use eventual consistency
+    /// instead, which searches only part of the unindexed data.
     /// </summary>
     public bool? DisableBackpressure
     {
@@ -250,7 +266,8 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// Sets the attributes in `patch` on every document that matches `filters`.
+    /// Sets the attributes in `patch` on every document that matches `filters`. Applied
+    /// after `delete_by_filter` but before any other write operations in the same request.
     /// </summary>
     public PatchByFilter? PatchByFilter
     {
@@ -271,7 +288,10 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// Allow partial completion when filter matches too many documents.
+    /// If `true`, a `patch_by_filter` that matches more than the maximum number of
+    /// documents (see https://turbopuffer.com/docs/limits) patches up to that maximum,
+    /// and sets `rows_remaining` in the response if more documents may match. Repeat
+    /// the request to patch the rest. If `false`, such a request fails and patches nothing.
     /// </summary>
     public bool? PatchByFilterAllowPartial
     {
@@ -292,8 +312,9 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// A list of documents in columnar format. Each key is a column name, mapped
-    /// to an array of values for that column.
+    /// Documents to patch, in a columnar format. Like `upsert_columns`, but only
+    /// the specified attributes are written. Patches to IDs that don't exist are
+    /// ignored. Vector attributes and embedding sources can't be patched.
     /// </summary>
     public Columns? PatchColumns
     {
@@ -335,6 +356,11 @@ public record class NamespaceWriteParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Documents to patch, in a row-based format. Like `upsert_rows`, but only the
+    /// specified attributes are written. Patches to IDs that don't exist are ignored.
+    /// Vector attributes and embedding sources can't be patched.
+    /// </summary>
     public IReadOnlyList<Row>? PatchRows
     {
         get
@@ -430,8 +456,8 @@ public record class NamespaceWriteParams : ParamsBase
     }
 
     /// <summary>
-    /// A list of documents in columnar format. Each key is a column name, mapped
-    /// to an array of values for that column.
+    /// Documents to upsert, in a columnar format. Existing documents with matching
+    /// IDs are overwritten entirely. Use `patch_columns` to update only specific attributes.
     /// </summary>
     public Columns? UpsertColumns
     {
@@ -473,6 +499,12 @@ public record class NamespaceWriteParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Documents to upsert, in a row-based format. Each row has an `id` and any
+    /// number of other attributes. Existing documents with matching IDs are overwritten
+    /// entirely. Use `patch_rows` to update only specific attributes. If the namespace
+    /// has vector attributes, every document must include all of them.
+    /// </summary>
     public IReadOnlyList<Row>? UpsertRows
     {
         get
@@ -619,7 +651,8 @@ public record class NamespaceWriteParams : ParamsBase
 }
 
 /// <summary>
-/// Sets the attributes in `patch` on every document that matches `filters`.
+/// Sets the attributes in `patch` on every document that matches `filters`. Applied
+/// after `delete_by_filter` but before any other write operations in the same request.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<PatchByFilter, PatchByFilterFromRaw>))]
 public sealed record class PatchByFilter : JsonModel
@@ -637,6 +670,10 @@ public sealed record class PatchByFilter : JsonModel
         init { this._rawData.Set("filters", value); }
     }
 
+    /// <summary>
+    /// The attributes to set on each matching document, mapped to their new values.
+    /// Vector attributes and embedding sources can't be patched.
+    /// </summary>
     public required IReadOnlyDictionary<string, JsonElement> Patch
     {
         get

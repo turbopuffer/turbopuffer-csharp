@@ -11,8 +11,19 @@ namespace Turbopuffer.Models.Namespaces;
 [JsonConverter(typeof(HighlightOffsetUnitsConverter))]
 public enum HighlightOffsetUnits
 {
+    /// <summary>
+    /// Offsets in UTF-8 bytes. Matches strings in Rust and Go.
+    /// </summary>
     Utf8,
+
+    /// <summary>
+    /// Offsets in UTF-16 code units. Matches strings in JavaScript and Java.
+    /// </summary>
     Utf16,
+
+    /// <summary>
+    /// Offsets in Unicode code points. Matches strings in Python.
+    /// </summary>
     Codepoints,
 }
 

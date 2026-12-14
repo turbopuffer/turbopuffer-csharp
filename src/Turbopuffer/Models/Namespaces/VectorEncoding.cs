@@ -6,12 +6,19 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// The encoding to use for vectors in the response.
+/// The encoding to use for vectors in the response. Defaults to `float`.
 /// </summary>
 [JsonConverter(typeof(VectorEncodingConverter))]
 public enum VectorEncoding
 {
+    /// <summary>
+    /// Return vectors as arrays of numbers.
+    /// </summary>
     Float,
+
+    /// <summary>
+    /// Return vectors as base64-encoded strings of the vector serialized as little-endian float32.
+    /// </summary>
     Base64,
 }
 

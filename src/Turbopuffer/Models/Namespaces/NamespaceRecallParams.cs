@@ -10,7 +10,9 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Evaluate recall.
+/// Evaluate recall. Runs a sample of approximate nearest neighbor (ANN) searches
+/// alongside exhaustive searches for the same query vectors, and reports how many
+/// of the true nearest neighbors the ANN searches found. See https://turbopuffer.com/docs/recall.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

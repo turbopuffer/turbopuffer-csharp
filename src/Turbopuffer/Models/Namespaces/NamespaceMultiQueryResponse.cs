@@ -121,6 +121,10 @@ class NamespaceMultiQueryResponseFromRaw : IFromRawJson<NamespaceMultiQueryRespo
 [JsonConverter(typeof(JsonModelConverter<Result, ResultFromRaw>))]
 public sealed record class Result : JsonModel
 {
+    /// <summary>
+    /// One object per group, sorted by group key. Only present when both `aggregate_by`
+    /// and `group_by` are set.
+    /// </summary>
     public IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>? AggregationGroups
     {
         get
@@ -151,6 +155,10 @@ public sealed record class Result : JsonModel
         }
     }
 
+    /// <summary>
+    /// Maps the label of each aggregation in `aggregate_by` to its computed value.
+    /// Only present when `aggregate_by` is set without `group_by`.
+    /// </summary>
     public IReadOnlyDictionary<string, JsonElement>? Aggregations
     {
         get
