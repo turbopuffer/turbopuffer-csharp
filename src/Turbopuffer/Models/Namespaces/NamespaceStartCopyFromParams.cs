@@ -12,7 +12,7 @@ namespace Turbopuffer.Models.Namespaces;
 /// <summary>
 /// Start copying all documents from another namespace into this one. Returns an
 /// operation token without waiting for the copy to finish. Use the token to poll
-/// for progress and the result.
+/// for progress and the result or to request cancellation.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

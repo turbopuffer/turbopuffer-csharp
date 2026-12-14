@@ -36,6 +36,26 @@ public interface INamespaceService
     );
 
     /// <summary>
+    /// Request cancellation of an asynchronous copy. Only `copy_from_namespace`
+    /// supports cancellation. Requires write access to the destination namespace. Poll
+    /// with the same token to check the outcome. A cancelled copy has
+    /// `result.error.status_code` set to 410. The copy can still succeed if it finishes
+    /// before cancellation takes effect. Cancellation does not undo committed writes or
+    /// their charges.
+    /// </summary>
+    Task<CopyFromNamespaceCancellation> CancelCopyFrom(
+        NamespaceCancelCopyFromParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>
+    Task<CopyFromNamespaceCancellation> CancelCopyFrom(
+        string token,
+        NamespaceCancelCopyFromParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Copy all documents from another namespace into this one.
     /// </summary>
     Task<NamespaceCopyFromResponse> CopyFrom(
@@ -125,7 +145,7 @@ public interface INamespaceService
     /// <summary>
     /// Start copying all documents from another namespace into this one. Returns an
     /// operation token without waiting for the copy to finish. Use the token to poll
-    /// for progress and the result.
+    /// for progress and the result or to request cancellation.
     /// </summary>
     Task<NamespaceStartCopyFromResponse> StartCopyFrom(
         NamespaceStartCopyFromParams parameters,
@@ -176,6 +196,22 @@ public interface INamespaceServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<NamespaceBranchFromResponse>> BranchFrom(
         NamespaceBranchFromParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>delete /v1/namespaces/{namespace}/operations/{token}?stainless_overload=cancelCopyFrom</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<CopyFromNamespaceCancellation>> CancelCopyFrom(
+        NamespaceCancelCopyFromParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>
+    Task<HttpResponse<CopyFromNamespaceCancellation>> CancelCopyFrom(
+        string token,
+        NamespaceCancelCopyFromParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
