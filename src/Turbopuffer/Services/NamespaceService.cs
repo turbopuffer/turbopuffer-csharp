@@ -48,6 +48,30 @@ public sealed class NamespaceService : INamespaceService
     }
 
     /// <inheritdoc/>
+    public async Task<CopyFromNamespaceCancellation> CancelCopyFrom(
+        NamespaceCancelCopyFromParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.CancelCopyFrom(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<CopyFromNamespaceCancellation> CancelCopyFrom(
+        string token,
+        NamespaceCancelCopyFromParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.CancelCopyFrom(parameters with { Token = token }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<NamespaceCopyFromResponse> CopyFrom(
         NamespaceCopyFromParams parameters,
         CancellationToken cancellationToken = default
@@ -280,6 +304,60 @@ public sealed class NamespaceServiceWithRawResponse : INamespaceServiceWithRawRe
                 return deserializedResponse;
             }
         );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<CopyFromNamespaceCancellation>> CancelCopyFrom(
+        NamespaceCancelCopyFromParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters = parameters with
+        {
+            Namespace = parameters.Namespace ?? this._client.DefaultNamespace,
+        };
+
+        if (parameters.Namespace == null)
+        {
+            throw new TurbopufferInvalidDataException("'parameters.Namespace' cannot be null");
+        }
+        if (parameters.Token == null)
+        {
+            throw new TurbopufferInvalidDataException("'parameters.Token' cannot be null");
+        }
+
+        HttpRequest<NamespaceCancelCopyFromParams> request = new()
+        {
+            Method = HttpMethod.Delete,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var copyFromNamespaceCancellation = await response
+                    .Deserialize<CopyFromNamespaceCancellation>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    copyFromNamespaceCancellation.Validate();
+                }
+                return copyFromNamespaceCancellation;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<CopyFromNamespaceCancellation>> CancelCopyFrom(
+        string token,
+        NamespaceCancelCopyFromParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.CancelCopyFrom(parameters with { Token = token }, cancellationToken);
     }
 
     /// <inheritdoc/>
