@@ -43,6 +43,10 @@ public sealed partial record class NamespaceQueryResponse : JsonModel
         init { this._rawData.Set("performance", value); }
     }
 
+    /// <summary>
+    /// One object per group, sorted by group key. Only present when both `aggregate_by`
+    /// and `group_by` are set.
+    /// </summary>
     public IReadOnlyList<Row>? AggregationGroups
     {
         get
@@ -64,6 +68,10 @@ public sealed partial record class NamespaceQueryResponse : JsonModel
         }
     }
 
+    /// <summary>
+    /// Maps the label of each aggregation in `aggregate_by` to its computed value.
+    /// Only present when `aggregate_by` is set without `group_by`.
+    /// </summary>
     public IReadOnlyDictionary<string, JsonElement>? Aggregations
     {
         get
