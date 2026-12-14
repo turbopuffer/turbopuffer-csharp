@@ -45,7 +45,11 @@ public class CopyFromNamespaceOperationResultTest : TestBase
     public void ErrorValidationWorks()
     {
         CopyFromNamespaceOperationResult value = new Error(
-            new OperationError() { Detail = new("error"), StatusCode = 0 }
+            new OperationError()
+            {
+                Detail = new() { Error = "error", HelpUrl = "help_url" },
+                StatusCode = 0,
+            }
         );
         value.Validate();
     }
@@ -95,7 +99,11 @@ public class CopyFromNamespaceOperationResultTest : TestBase
     public void ErrorSerializationRoundtripWorks()
     {
         CopyFromNamespaceOperationResult value = new Error(
-            new OperationError() { Detail = new("error"), StatusCode = 0 }
+            new OperationError()
+            {
+                Detail = new() { Error = "error", HelpUrl = "help_url" },
+                StatusCode = 0,
+            }
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceOperationResult>(
@@ -362,10 +370,18 @@ public class ErrorTest : TestBase
     {
         var model = new Error
         {
-            ErrorValue = new() { Detail = new("error"), StatusCode = 0 },
+            ErrorValue = new()
+            {
+                Detail = new() { Error = "error", HelpUrl = "help_url" },
+                StatusCode = 0,
+            },
         };
 
-        OperationError expectedErrorValue = new() { Detail = new("error"), StatusCode = 0 };
+        OperationError expectedErrorValue = new()
+        {
+            Detail = new() { Error = "error", HelpUrl = "help_url" },
+            StatusCode = 0,
+        };
 
         Assert.Equal(expectedErrorValue, model.ErrorValue);
     }
@@ -375,7 +391,11 @@ public class ErrorTest : TestBase
     {
         var model = new Error
         {
-            ErrorValue = new() { Detail = new("error"), StatusCode = 0 },
+            ErrorValue = new()
+            {
+                Detail = new() { Error = "error", HelpUrl = "help_url" },
+                StatusCode = 0,
+            },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -389,14 +409,22 @@ public class ErrorTest : TestBase
     {
         var model = new Error
         {
-            ErrorValue = new() { Detail = new("error"), StatusCode = 0 },
+            ErrorValue = new()
+            {
+                Detail = new() { Error = "error", HelpUrl = "help_url" },
+                StatusCode = 0,
+            },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        OperationError expectedErrorValue = new() { Detail = new("error"), StatusCode = 0 };
+        OperationError expectedErrorValue = new()
+        {
+            Detail = new() { Error = "error", HelpUrl = "help_url" },
+            StatusCode = 0,
+        };
 
         Assert.Equal(expectedErrorValue, deserialized.ErrorValue);
     }
@@ -406,7 +434,11 @@ public class ErrorTest : TestBase
     {
         var model = new Error
         {
-            ErrorValue = new() { Detail = new("error"), StatusCode = 0 },
+            ErrorValue = new()
+            {
+                Detail = new() { Error = "error", HelpUrl = "help_url" },
+                StatusCode = 0,
+            },
         };
 
         model.Validate();
@@ -417,7 +449,11 @@ public class ErrorTest : TestBase
     {
         var model = new Error
         {
-            ErrorValue = new() { Detail = new("error"), StatusCode = 0 },
+            ErrorValue = new()
+            {
+                Detail = new() { Error = "error", HelpUrl = "help_url" },
+                StatusCode = 0,
+            },
         };
 
         Error copied = new(model);
