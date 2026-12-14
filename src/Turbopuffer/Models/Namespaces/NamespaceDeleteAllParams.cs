@@ -9,7 +9,7 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Delete namespace.
+/// Delete a namespace and all of its documents. This can't be undone. See https://turbopuffer.com/docs/delete-namespace.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

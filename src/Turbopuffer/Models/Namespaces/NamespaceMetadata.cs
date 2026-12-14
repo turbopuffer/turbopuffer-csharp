@@ -10,7 +10,7 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Metadata about a namespace.
+/// Metadata about a namespace: its schema, size, timestamps, index status, and configuration.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<NamespaceMetadata, NamespaceMetadataFromRaw>))]
 public sealed record class NamespaceMetadata : JsonModel
