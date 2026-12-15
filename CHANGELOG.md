@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.15.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.14.0...v0.15.0) (2026-12-15)
+
+
+### Features
+
+* add base64 vector helpers to rows ([#65](https://github.com/turbopuffer/turbopuffer-csharp/issues/65)) ([6984597](https://github.com/turbopuffer/turbopuffer-csharp/commit/6984597752ffa8700141dec4d77c94db514ba077))
+* Send client-generated request IDs ([#55](https://github.com/turbopuffer/turbopuffer-csharp/issues/55)) ([1996b72](https://github.com/turbopuffer/turbopuffer-csharp/commit/1996b72c2616102f2830896ca772975d000353de))
+* spec: fill in and fix OpenAPI descriptions, and lint for missing ones ([45f11a4](https://github.com/turbopuffer/turbopuffer-csharp/commit/45f11a441401845d6487031cd96f30d1614ecded))
+
+
+### Performance Improvements
+
+* gzip request bodies at the fastest compression level ([#66](https://github.com/turbopuffer/turbopuffer-csharp/issues/66)) ([10f384f](https://github.com/turbopuffer/turbopuffer-csharp/commit/10f384f5fcf8cbde9594da5137460a8482f615d3))
+* send JSON bodies as UTF-8 bytes without escaping '+' or HTML characters ([c0e270e](https://github.com/turbopuffer/turbopuffer-csharp/commit/c0e270e4df99f23282053d4fdd17bde1e77c4d52))
+
+
+### Styles
+
+* restore CRLF line endings in the copy and branch params ([#67](https://github.com/turbopuffer/turbopuffer-csharp/issues/67)) ([bf9d916](https://github.com/turbopuffer/turbopuffer-csharp/commit/bf9d916d0db65785c6362f8af3c3496cf050761e))
+
 ## [0.14.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.13.0...v0.14.0) (2026-12-14)
 
 
