@@ -96,6 +96,18 @@ public sealed class NamespaceService : INamespaceService
     }
 
     /// <inheritdoc/>
+    public async Task<NamespaceListOperationsPage> ListOperations(
+        NamespaceListOperationsParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.ListOperations(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
     public async Task<NamespaceMetadata> Metadata(
         NamespaceMetadataParams parameters,
         CancellationToken cancellationToken = default
@@ -430,6 +442,44 @@ public sealed class NamespaceServiceWithRawResponse : INamespaceServiceWithRawRe
                     deserializedResponse.Validate();
                 }
                 return deserializedResponse;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<NamespaceListOperationsPage>> ListOperations(
+        NamespaceListOperationsParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters = parameters with
+        {
+            Namespace = parameters.Namespace ?? this._client.DefaultNamespace,
+        };
+
+        if (parameters.Namespace == null)
+        {
+            throw new TurbopufferInvalidDataException("'parameters.Namespace' cannot be null");
+        }
+
+        HttpRequest<NamespaceListOperationsParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var page = await response
+                    .Deserialize<NamespaceListOperationsPageResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    page.Validate();
+                }
+                return new NamespaceListOperationsPage(this, parameters, page);
             }
         );
     }
