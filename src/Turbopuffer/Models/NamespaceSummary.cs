@@ -14,7 +14,7 @@ namespace Turbopuffer.Models;
 public sealed record class NamespaceSummary : JsonModel
 {
     /// <summary>
-    /// The namespace ID.
+    /// The name of the namespace.
     /// </summary>
     public required string ID
     {

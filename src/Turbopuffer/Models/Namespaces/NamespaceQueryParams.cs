@@ -13,7 +13,7 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Query, filter, full-text search and vector search documents.
+/// Query, filter, full-text search and vector search documents. See https://turbopuffer.com/docs/query.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -225,7 +225,9 @@ public record class NamespaceQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// Limits the documents returned by a query.
+    /// Limits the documents returned. Either a total, or an object that can also
+    /// limit how many documents share the same attribute values. With a model `rerank_by`,
+    /// sets how many candidates to retrieve before reranking.
     /// </summary>
     public NamespaceQueryParamsLimit? Limit
     {
@@ -310,7 +312,7 @@ public record class NamespaceQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// The number of results to return.
+    /// Alias for `limit.total`. The number of results to return.
     /// </summary>
     public long? TopK
     {
@@ -331,7 +333,7 @@ public record class NamespaceQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// The encoding to use for vectors in the response.
+    /// The encoding to use for vectors in the response. Defaults to `float`.
     /// </summary>
     public ApiEnum<string, VectorEncoding>? VectorEncoding
     {
@@ -960,7 +962,9 @@ class NamespaceQueryParamsConsistencyEventualFromRaw
 }
 
 /// <summary>
-/// Limits the documents returned by a query.
+/// Limits the documents returned. Either a total, or an object that can also limit
+/// how many documents share the same attribute values. With a model `rerank_by`,
+/// sets how many candidates to retrieve before reranking.
 /// </summary>
 [JsonConverter(typeof(NamespaceQueryParamsLimitConverter))]
 public record class NamespaceQueryParamsLimit : ModelBase

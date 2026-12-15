@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.13.0...v0.14.0) (2026-12-14)
+
+
+### Features
+
+* spec: add last_write_at, defaults, and the delete 404 ([34598c4](https://github.com/turbopuffer/turbopuffer-csharp/commit/34598c40fc055a049a070e6f9b283a122943e2ee))
+
 ## [0.13.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.12.0...v0.13.0) (2026-12-10)
 
 

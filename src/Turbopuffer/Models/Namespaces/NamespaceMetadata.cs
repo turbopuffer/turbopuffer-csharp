@@ -10,7 +10,7 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Metadata about a namespace.
+/// Metadata about a namespace: its schema, size, timestamps, index status, and configuration.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<NamespaceMetadata, NamespaceMetadataFromRaw>))]
 public sealed record class NamespaceMetadata : JsonModel
@@ -104,7 +104,8 @@ public sealed record class NamespaceMetadata : JsonModel
     }
 
     /// <summary>
-    /// The timestamp when the namespace was last modified by a write operation.
+    /// The timestamp of the last write or schema change to the namespace, whichever
+    /// is later.
     /// </summary>
     public required DateTimeOffset UpdatedAt
     {
@@ -114,6 +115,27 @@ public sealed record class NamespaceMetadata : JsonModel
             return this._rawData.GetNotNullStruct<DateTimeOffset>("updated_at");
         }
         init { this._rawData.Set("updated_at", value); }
+    }
+
+    /// <summary>
+    /// The timestamp of the last write to the namespace.
+    /// </summary>
+    public DateTimeOffset? LastWriteAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("last_write_at");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("last_write_at", value);
+        }
     }
 
     /// <summary>
@@ -196,6 +218,7 @@ public sealed record class NamespaceMetadata : JsonModel
             item.Validate();
         }
         _ = this.UpdatedAt;
+        _ = this.LastWriteAt;
         this.Pinning?.Validate();
         _ = this.ReadOnly;
         this.Sharding?.Validate();

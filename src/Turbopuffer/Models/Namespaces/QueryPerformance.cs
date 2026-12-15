@@ -14,7 +14,7 @@ namespace Turbopuffer.Models.Namespaces;
 public sealed record class QueryPerformance : JsonModel
 {
     /// <summary>
-    /// the approximate number of documents in the namespace.
+    /// The approximate number of documents in the namespace.
     /// </summary>
     public required long ApproxNamespaceSize
     {

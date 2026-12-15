@@ -262,6 +262,9 @@ sealed class CopyFromNamespaceOperationResultConverter
     }
 }
 
+/// <summary>
+/// The copy succeeded.
+/// </summary>
 [JsonConverter(typeof(JsonModelConverter<Success, SuccessFromRaw>))]
 public sealed record class Success : JsonModel
 {
@@ -326,6 +329,9 @@ class SuccessFromRaw : IFromRawJson<Success>
         Success.FromRawUnchecked(rawData);
 }
 
+/// <summary>
+/// The copy failed.
+/// </summary>
 [JsonConverter(typeof(JsonModelConverter<Error, ErrorFromRaw>))]
 public sealed record class Error : JsonModel
 {

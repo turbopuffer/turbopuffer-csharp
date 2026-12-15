@@ -9,7 +9,7 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Retrieve the current status of a copy operation.
+/// Retrieve the current status of a copy operation. See https://turbopuffer.com/docs/api-overview#asynchronous-requests.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
