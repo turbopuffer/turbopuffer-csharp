@@ -344,6 +344,10 @@ deserialization). Request and response bodies and API keys are never included. t
 the client to record only a sample of requests. Connection timings are only recorded with the
 default `HttpClient` on .NET, not with a custom one or on .NET Framework.
 
+Each recorded request is also sent with a client-generated ID in the `X-Request-Id` header, which its
+record repeats so that turbopuffer can match the client's timings to its own. Retries reuse the same
+ID. If you set `X-Request-Id` on a request yourself, it's sent unchanged and left out of the record.
+
 ### Proxies
 
 To route requests through a proxy, configure your client with a custom [`HttpClient`](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient?view=net-10.0):
