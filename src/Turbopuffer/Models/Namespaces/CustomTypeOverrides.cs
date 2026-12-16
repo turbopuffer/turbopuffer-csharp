@@ -114,6 +114,49 @@ public sealed record class Columns : JsonModel
     }
 
     /// <summary>
+    /// Sets a vector column (e.g. <c>vector</c>), encoding each vector as a base64
+    /// string of its little-endian f32 bytes (see <see cref="Vectors.Encode"/>),
+    /// which is smaller and faster to serialize than arrays of numbers. A
+    /// <c>null</c> vector is written as JSON <c>null</c>.
+    /// </summary>
+    public Columns SetVectorColumn(string column, IEnumerable<float[]?> vectors) =>
+        this.SetColumn(
+            column,
+            vectors.Select(vector =>
+                vector == null
+                    ? JsonSerializer.SerializeToElement<string?>(null)
+                    : JsonSerializer.SerializeToElement(Vectors.Encode(vector))
+            )
+        );
+
+    /// <summary>
+    /// Gets a vector column (e.g. <c>vector</c>), decoding each value from either a
+    /// base64 string, as returned by queries with
+    /// <c>VectorEncoding = VectorEncoding.Base64</c>, or an array of numbers. JSON
+    /// <c>null</c> values are returned as <c>null</c>.
+    /// </summary>
+    /// <param name="dtype">The type of the vector attribute, which determines how
+    /// base64 strings are decoded.</param>
+    /// <exception cref="KeyNotFoundException">
+    /// Thrown when the column is absent.
+    /// </exception>
+    /// <exception cref="TurbopufferInvalidDataException">
+    /// Thrown when the column isn't an array, or a value isn't a valid vector.
+    /// </exception>
+    public IReadOnlyList<float[]?> GetVectorColumn(
+        string column,
+        VectorDType dtype = VectorDType.F32
+    ) =>
+        [
+            .. this.Get<JsonElement>(column)
+                .Select(element =>
+                    element.ValueKind == JsonValueKind.Null
+                        ? null
+                        : Row.DecodeVector(column, element, dtype)
+                ),
+        ];
+
+    /// <summary>
     /// A raw map of JSON values with no enforced shape, so validation is always
     /// successful.
     /// </summary>
@@ -306,6 +349,61 @@ public sealed record class Row : JsonModel, IEnumerable<KeyValuePair<string, Jso
     {
         this._rawData.Set(key, value);
         return this;
+    }
+
+    /// <summary>
+    /// Sets a vector attribute, encoded as a base64 string of its little-endian f32
+    /// bytes (see <see cref="Vectors.Encode"/>), which is smaller and faster to
+    /// serialize than an array of numbers.
+    /// </summary>
+    public Row SetVector(string key, ReadOnlySpan<float> vector) =>
+        this.Set(key, Vectors.Encode(vector));
+
+    /// <summary>
+    /// Sets the <c>vector</c> attribute. See
+    /// <see cref="SetVector(string, ReadOnlySpan{float})"/>.
+    /// </summary>
+    public Row SetVector(ReadOnlySpan<float> vector) => this.SetVector("vector", vector);
+
+    /// <summary>
+    /// Gets a vector attribute, decoding it from either a base64 string, as returned
+    /// by queries with <c>VectorEncoding = VectorEncoding.Base64</c>, or an array of
+    /// numbers.
+    /// </summary>
+    /// <param name="dtype">The type of the vector attribute, which determines how a
+    /// base64 string is decoded.</param>
+    /// <exception cref="KeyNotFoundException">
+    /// Thrown when the key is absent.
+    /// </exception>
+    /// <exception cref="TurbopufferInvalidDataException">
+    /// Thrown when the value isn't a valid vector.
+    /// </exception>
+    public float[] GetVector(string key, VectorDType dtype = VectorDType.F32)
+    {
+        if (!this.RawData.TryGetValue(key, out var element))
+        {
+            throw new KeyNotFoundException($"'{key}' is not present");
+        }
+        return DecodeVector(key, element, dtype);
+    }
+
+    /// <summary>
+    /// Gets the <c>vector</c> attribute. See
+    /// <see cref="GetVector(string, VectorDType)"/>.
+    /// </summary>
+    public float[] GetVector(VectorDType dtype = VectorDType.F32) =>
+        this.GetVector("vector", dtype);
+
+    internal static float[] DecodeVector(string key, JsonElement element, VectorDType dtype)
+    {
+        try
+        {
+            return Vectors.Decode(element, dtype);
+        }
+        catch (FormatException e)
+        {
+            throw new TurbopufferInvalidDataException($"'{key}' must be a vector: {e.Message}", e);
+        }
     }
 
     /// <summary>
