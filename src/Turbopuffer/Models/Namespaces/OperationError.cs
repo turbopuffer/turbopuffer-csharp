@@ -114,6 +114,27 @@ public sealed record class Detail : JsonModel
         init { this._rawData.Set("status", value); }
     }
 
+    /// <summary>
+    /// A link to the docs page that explains the error. Only present on some errors.
+    /// </summary>
+    public string? HelpUrl
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("help_url");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("help_url", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -122,6 +143,7 @@ public sealed record class Detail : JsonModel
         {
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
+        _ = this.HelpUrl;
     }
 
     public Detail()
