@@ -90,6 +90,16 @@ public interface INamespaceService
     );
 
     /// <summary>
+    /// List running and recently finished asynchronous operations in a namespace,
+    /// ordered by start time. Requires an API key with admin permissions. Poll an
+    /// individual operation by token for its result.
+    /// </summary>
+    Task<NamespaceOperationsPage> Operations(
+        NamespaceOperationsParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Retrieve the current status of a copy operation. See
     /// https://turbopuffer.com/docs/api-overview#asynchronous-requests.
     /// </summary>
@@ -244,6 +254,15 @@ public interface INamespaceServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<NamespaceMultiQueryResponse>> MultiQuery(
         NamespaceMultiQueryParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /v1/namespaces/{namespace}/operations</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.Operations(NamespaceOperationsParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<NamespaceOperationsPage>> Operations(
+        NamespaceOperationsParams parameters,
         CancellationToken cancellationToken = default
     );
 
