@@ -20,25 +20,29 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 {
                     Token = "token",
                     StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Status = OperationSummaryStatus.Running,
+                    Status = OperationStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    Result = new OperationResultSuccess(
+                        JsonSerializer.Deserialize<JsonElement>("{}")
+                    ),
                 },
             ],
         };
 
         string expectedNextCursor = "next_cursor";
-        List<OperationSummary> expectedOperations =
+        List<Operation> expectedOperations =
         [
             new()
             {
                 Token = "token",
                 StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Status = OperationSummaryStatus.Running,
+                Status = OperationStatus.Running,
                 Type = "type",
                 FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Progress = "progress",
+                Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
             },
         ];
 
@@ -62,10 +66,13 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 {
                     Token = "token",
                     StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Status = OperationSummaryStatus.Running,
+                    Status = OperationStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    Result = new OperationResultSuccess(
+                        JsonSerializer.Deserialize<JsonElement>("{}")
+                    ),
                 },
             ],
         };
@@ -91,10 +98,13 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 {
                     Token = "token",
                     StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Status = OperationSummaryStatus.Running,
+                    Status = OperationStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    Result = new OperationResultSuccess(
+                        JsonSerializer.Deserialize<JsonElement>("{}")
+                    ),
                 },
             ],
         };
@@ -107,16 +117,17 @@ public class NamespaceOperationsPageResponseTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedNextCursor = "next_cursor";
-        List<OperationSummary> expectedOperations =
+        List<Operation> expectedOperations =
         [
             new()
             {
                 Token = "token",
                 StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Status = OperationSummaryStatus.Running,
+                Status = OperationStatus.Running,
                 Type = "type",
                 FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Progress = "progress",
+                Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
             },
         ];
 
@@ -140,10 +151,13 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 {
                     Token = "token",
                     StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Status = OperationSummaryStatus.Running,
+                    Status = OperationStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    Result = new OperationResultSuccess(
+                        JsonSerializer.Deserialize<JsonElement>("{}")
+                    ),
                 },
             ],
         };
@@ -163,10 +177,13 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 {
                     Token = "token",
                     StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    Status = OperationSummaryStatus.Running,
+                    Status = OperationStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    Result = new OperationResultSuccess(
+                        JsonSerializer.Deserialize<JsonElement>("{}")
+                    ),
                 },
             ],
         };

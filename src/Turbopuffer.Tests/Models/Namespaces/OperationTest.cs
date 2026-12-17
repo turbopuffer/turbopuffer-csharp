@@ -1,6 +1,7 @@
 using System;
 using System.Text.Json;
 using Turbopuffer.Core;
+using Turbopuffer.Exceptions;
 using Turbopuffer.Models.Namespaces;
 
 namespace Turbopuffer.Tests.Models.Namespaces;
@@ -14,7 +15,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
@@ -23,7 +24,7 @@ public class OperationTest : TestBase
 
         string expectedToken = "token";
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        ApiEnum<string, OperationSummaryStatus> expectedStatus = OperationSummaryStatus.Running;
+        ApiEnum<string, OperationStatus> expectedStatus = OperationStatus.Running;
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedProgress = "progress";
@@ -47,7 +48,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
@@ -67,7 +68,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
@@ -83,7 +84,7 @@ public class OperationTest : TestBase
 
         string expectedToken = "token";
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        ApiEnum<string, OperationSummaryStatus> expectedStatus = OperationSummaryStatus.Running;
+        ApiEnum<string, OperationStatus> expectedStatus = OperationStatus.Running;
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedProgress = "progress";
@@ -107,7 +108,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
@@ -124,7 +125,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
         };
 
@@ -143,7 +144,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
         };
 
@@ -157,7 +158,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
 
             // Null should be interpreted as omitted for these properties
@@ -181,7 +182,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
 
             // Null should be interpreted as omitted for these properties
@@ -200,7 +201,7 @@ public class OperationTest : TestBase
         {
             Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = OperationSummaryStatus.Running,
+            Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
@@ -213,125 +214,60 @@ public class OperationTest : TestBase
     }
 }
 
-public class OperationIntersectionMember1Test : TestBase
+public class OperationStatusTest : TestBase
 {
-    [Fact]
-    public void FieldRoundtrip_Works()
+    [Theory]
+    [InlineData(OperationStatus.Running)]
+    [InlineData(OperationStatus.Finished)]
+    public void Validation_Works(OperationStatus rawValue)
     {
-        var model = new OperationIntersectionMember1
-        {
-            Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
-        };
-
-        OperationResult expectedResult = new OperationResultSuccess(
-            JsonSerializer.Deserialize<JsonElement>("{}")
-        );
-
-        Assert.Equal(expectedResult, model.Result);
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, OperationStatus> value = rawValue;
+        value.Validate();
     }
 
     [Fact]
-    public void SerializationRoundtrip_Works()
+    public void InvalidEnumValidationThrows_Works()
     {
-        var model = new OperationIntersectionMember1
-        {
-            Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
-        };
+        var value = JsonSerializer.Deserialize<ApiEnum<string, OperationStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
 
-        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<OperationIntersectionMember1>(
+        Assert.NotNull(value);
+        Assert.Throws<TurbopufferInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(OperationStatus.Running)]
+    [InlineData(OperationStatus.Finished)]
+    public void SerializationRoundtrip_Works(OperationStatus rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, OperationStatus> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OperationStatus>>(
             json,
             ModelBase.SerializerOptions
         );
 
-        Assert.Equal(model, deserialized);
+        Assert.Equal(value, deserialized);
     }
 
     [Fact]
-    public void FieldRoundtripThroughSerialization_Works()
+    public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var model = new OperationIntersectionMember1
-        {
-            Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<OperationIntersectionMember1>(
-            element,
+        var value = JsonSerializer.Deserialize<ApiEnum<string, OperationStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
-        Assert.NotNull(deserialized);
-
-        OperationResult expectedResult = new OperationResultSuccess(
-            JsonSerializer.Deserialize<JsonElement>("{}")
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OperationStatus>>(
+            json,
+            ModelBase.SerializerOptions
         );
 
-        Assert.Equal(expectedResult, deserialized.Result);
-    }
-
-    [Fact]
-    public void Validation_Works()
-    {
-        var model = new OperationIntersectionMember1
-        {
-            Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new OperationIntersectionMember1 { };
-
-        Assert.Null(model.Result);
-        Assert.False(model.RawData.ContainsKey("result"));
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new OperationIntersectionMember1 { };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new OperationIntersectionMember1
-        {
-            // Null should be interpreted as omitted for these properties
-            Result = null,
-        };
-
-        Assert.Null(model.Result);
-        Assert.False(model.RawData.ContainsKey("result"));
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new OperationIntersectionMember1
-        {
-            // Null should be interpreted as omitted for these properties
-            Result = null,
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void CopyConstructor_Works()
-    {
-        var model = new OperationIntersectionMember1
-        {
-            Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
-        };
-
-        OperationIntersectionMember1 copied = new(model);
-
-        Assert.Equal(model, copied);
+        Assert.Equal(value, deserialized);
     }
 }

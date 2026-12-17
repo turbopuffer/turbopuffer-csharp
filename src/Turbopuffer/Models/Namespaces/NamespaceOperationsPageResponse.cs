@@ -32,16 +32,16 @@ public sealed record class NamespaceOperationsPageResponse : JsonModel
     /// <summary>
     /// The operations on this page, in ascending order of start time.
     /// </summary>
-    public required IReadOnlyList<OperationSummary> Operations
+    public required IReadOnlyList<Operation> Operations
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<OperationSummary>>("operations");
+            return this._rawData.GetNotNullStruct<ImmutableArray<Operation>>("operations");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<OperationSummary>>(
+            this._rawData.Set<ImmutableArray<Operation>>(
                 "operations",
                 ImmutableArray.ToImmutableArray(value)
             );

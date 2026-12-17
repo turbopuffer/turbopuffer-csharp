@@ -17,10 +17,10 @@ public sealed class NamespaceOperationsPage(
     INamespaceServiceWithRawResponse service,
     NamespaceOperationsParams parameters,
     NamespaceOperationsPageResponse response
-) : IPage<OperationSummary>
+) : IPage<Operation>
 {
     /// <inheritdoc/>
-    public IReadOnlyList<OperationSummary> Items
+    public IReadOnlyList<Operation> Items
     {
         get { return response.Operations; }
     }
@@ -41,9 +41,8 @@ public sealed class NamespaceOperationsPage(
     }
 
     /// <inheritdoc/>
-    async Task<IPage<OperationSummary>> IPage<OperationSummary>.Next(
-        CancellationToken cancellationToken
-    ) => await this.Next(cancellationToken).ConfigureAwait(false);
+    async Task<IPage<Operation>> IPage<Operation>.Next(CancellationToken cancellationToken) =>
+        await this.Next(cancellationToken).ConfigureAwait(false);
 
     /// <inheritdoc cref="IPage{T}.Next"/>
     public async Task<NamespaceOperationsPage> Next(CancellationToken cancellationToken = default)

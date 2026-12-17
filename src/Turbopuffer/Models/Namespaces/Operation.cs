@@ -5,11 +5,12 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Turbopuffer.Core;
+using Turbopuffer.Exceptions;
 
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// The current status of an asynchronous operation and its result once finished.
+/// The current status of an asynchronous operation in a namespace.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<Operation, OperationFromRaw>))]
 public sealed record class Operation : JsonModel
@@ -43,12 +44,12 @@ public sealed record class Operation : JsonModel
     /// <summary>
     /// The last recorded status. Finished operations may have succeeded or failed.
     /// </summary>
-    public required ApiEnum<string, OperationSummaryStatus> Status
+    public required ApiEnum<string, OperationStatus> Status
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, OperationSummaryStatus>>("status");
+            return this._rawData.GetNotNullClass<ApiEnum<string, OperationStatus>>("status");
         }
         init { this._rawData.Set("status", value); }
     }
@@ -110,7 +111,8 @@ public sealed record class Operation : JsonModel
     }
 
     /// <summary>
-    /// The result of a finished asynchronous operation.
+    /// The result of the operation. Only included when polling a finished operation
+    /// by token.
     /// </summary>
     public OperationResult? Result
     {
@@ -129,17 +131,6 @@ public sealed record class Operation : JsonModel
             this._rawData.Set("result", value);
         }
     }
-
-    public static implicit operator OperationSummary(Operation operation) =>
-        new()
-        {
-            Token = operation.Token,
-            StartTime = operation.StartTime,
-            Status = operation.Status,
-            Type = operation.Type,
-            FinishTime = operation.FinishTime,
-            Progress = operation.Progress,
-        };
 
     /// <inheritdoc/>
     public override void Validate()
@@ -188,72 +179,49 @@ class OperationFromRaw : IFromRawJson<Operation>
         Operation.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(
-    typeof(JsonModelConverter<OperationIntersectionMember1, OperationIntersectionMember1FromRaw>)
-)]
-public sealed record class OperationIntersectionMember1 : JsonModel
+/// <summary>
+/// The last recorded status. Finished operations may have succeeded or failed.
+/// </summary>
+[JsonConverter(typeof(OperationStatusConverter))]
+public enum OperationStatus
 {
-    /// <summary>
-    /// The result of the operation. Present only when the status is finished.
-    /// </summary>
-    public OperationResult? Result
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<OperationResult>("result");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("result", value);
-        }
-    }
-
-    /// <inheritdoc/>
-    public override void Validate()
-    {
-        this.Result?.Validate();
-    }
-
-    public OperationIntersectionMember1() { }
-
-#pragma warning disable CS8618
-    [SetsRequiredMembers]
-    public OperationIntersectionMember1(OperationIntersectionMember1 operationIntersectionMember1)
-        : base(operationIntersectionMember1) { }
-#pragma warning restore CS8618
-
-    public OperationIntersectionMember1(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-
-#pragma warning disable CS8618
-    [SetsRequiredMembers]
-    OperationIntersectionMember1(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
-
-    /// <inheritdoc cref="OperationIntersectionMember1FromRaw.FromRawUnchecked"/>
-    public static OperationIntersectionMember1 FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
+    Running,
+    Finished,
 }
 
-class OperationIntersectionMember1FromRaw : IFromRawJson<OperationIntersectionMember1>
+sealed class OperationStatusConverter : JsonConverter<OperationStatus>
 {
-    /// <inheritdoc/>
-    public OperationIntersectionMember1 FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    ) => OperationIntersectionMember1.FromRawUnchecked(rawData);
+    public override OperationStatus Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "running" => OperationStatus.Running,
+            "finished" => OperationStatus.Finished,
+            _ => (OperationStatus)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        OperationStatus value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                OperationStatus.Running => "running",
+                OperationStatus.Finished => "finished",
+                _ => throw new TurbopufferInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }

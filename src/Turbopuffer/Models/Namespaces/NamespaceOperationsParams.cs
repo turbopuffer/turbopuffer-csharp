@@ -10,8 +10,9 @@ namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
 /// List running and recently finished asynchronous operations in a namespace, ordered
-/// by start time. Requires an API key with admin permissions. Poll an individual
-/// operation by token for its result.
+/// by start time. Requires an API key with admin permissions. The list omits the
+/// `result` field, even for finished operations. Poll an individual operation by
+/// token for its result.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
