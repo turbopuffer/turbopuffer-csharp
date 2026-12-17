@@ -3,14 +3,14 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using Turbopuffer.Core;
 
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Copy all documents from another namespace into this one.
+/// Copy all documents from another namespace into this one. See https://turbopuffer.com/docs/write#param-copy_from_namespace.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -61,7 +61,8 @@ public record class NamespaceCopyFromParams : ParamsBase
     }
 
     /// <summary>
-    /// (Optional) An API key for the organization containing the source namespace
+    /// (Optional) An API key for the organization containing the source namespace.
+    /// Omit to copy from the same organization.
     /// </summary>
     public string? SourceApiKey
     {
@@ -82,7 +83,8 @@ public record class NamespaceCopyFromParams : ParamsBase
     }
 
     /// <summary>
-    /// (Optional) The region of the source namespace.
+    /// (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit
+    /// to copy from the same region.
     /// </summary>
     public string? SourceRegion
     {
@@ -212,11 +214,15 @@ public record class NamespaceCopyFromParams : ParamsBase
         {
             ["copy_from_namespace"] = this.RawBodyData,
         };
-        return new StringContent(
-            JsonSerializer.Serialize(wrapped, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        );
+        return new ByteArrayContent(
+            JsonSerializer.SerializeToUtf8Bytes(wrapped, ModelBase.SerializerOptions)
+        )
+        {
+            Headers =
+            {
+                ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" },
+            },
+        };
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)

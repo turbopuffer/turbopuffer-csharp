@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Turbopuffer.Core;
@@ -223,7 +223,9 @@ public record class NamespaceExplainQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// Limits the documents returned by a query.
+    /// Limits the documents returned. Either a total, or an object that can also
+    /// limit how many documents share the same attribute values. With a model `rerank_by`,
+    /// sets how many candidates to retrieve before reranking.
     /// </summary>
     public Limit? Limit
     {
@@ -287,7 +289,7 @@ public record class NamespaceExplainQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// The number of results to return.
+    /// Alias for `limit.total`. The number of results to return.
     /// </summary>
     public long? TopK
     {
@@ -308,7 +310,7 @@ public record class NamespaceExplainQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// The encoding to use for vectors in the response.
+    /// The encoding to use for vectors in the response. Defaults to `float`.
     /// </summary>
     public ApiEnum<string, VectorEncoding>? VectorEncoding
     {
@@ -432,11 +434,15 @@ public record class NamespaceExplainQueryParams : ParamsBase
 
     internal override HttpContent? BodyContent()
     {
-        return new StringContent(
-            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        );
+        return new ByteArrayContent(
+            JsonSerializer.SerializeToUtf8Bytes(this.RawBodyData, ModelBase.SerializerOptions)
+        )
+        {
+            Headers =
+            {
+                ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" },
+            },
+        };
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
@@ -892,7 +898,9 @@ class EventualFromRaw : IFromRawJson<Eventual>
 }
 
 /// <summary>
-/// Limits the documents returned by a query.
+/// Limits the documents returned. Either a total, or an object that can also limit
+/// how many documents share the same attribute values. With a model `rerank_by`,
+/// sets how many candidates to retrieve before reranking.
 /// </summary>
 [JsonConverter(typeof(LimitConverter))]
 public record class Limit : ModelBase

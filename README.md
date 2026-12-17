@@ -115,6 +115,35 @@ To send a request to the turbopuffer API, build an instance of some `Params` cla
 
 For example, `client.Namespace("ns").Write` should be called with an instance of `NamespaceWriteParams`, and it will return an instance of `Task<NamespaceWriteResponse>`.
 
+### Base64 vectors
+
+Dense vectors can be sent and received as base64 strings instead of arrays of JSON numbers, which are much smaller and faster to serialize and parse. `Row.SetVector` and `Columns.SetVectorColumn` encode vectors as base64 little-endian f32 bytes for writes. Set `VectorEncoding = VectorEncoding.Base64` on a query to get vectors back as base64, and decode them with `Row.GetVector` (or `Columns.GetVectorColumn`), passing the vector attribute's type (`VectorDType.F32`, `F16` or `I8`):
+
+```csharp
+var ns = client.Namespace("products");
+
+await ns.Write(
+    new NamespaceWriteParams
+    {
+        UpsertRows = [new Row().Set("id", 1).SetVector([0.1f, 0.2f, 0.3f])],
+        DistanceMetric = DistanceMetric.CosineDistance,
+    }
+);
+
+var response = await ns.Query(
+    new NamespaceQueryParams
+    {
+        RankBy = RankBy.Ann("vector", [0.1f, 0.2f, 0.3f]),
+        TopK = 10,
+        IncludeAttributes = true,
+        VectorEncoding = VectorEncoding.Base64,
+    }
+);
+float[] vector = response.GetRows()[0].GetVector(VectorDType.F32);
+```
+
+`GetVector` also accepts vectors returned as arrays of numbers. `Vectors.Encode` and `Vectors.Decode` work with base64 vectors directly.
+
 ## Raw responses
 
 The SDK defines methods that deserialize responses into instances of C# classes. However, these methods don't provide access to the response headers, status code, or the raw response body.
@@ -314,6 +343,10 @@ free connection, connecting, sending, waiting for the response, reading the resp
 deserialization). Request and response bodies and API keys are never included. turbopuffer may ask
 the client to record only a sample of requests. Connection timings are only recorded with the
 default `HttpClient` on .NET, not with a custom one or on .NET Framework.
+
+Each recorded request is also sent with a client-generated ID in the `X-Request-Id` header, which its
+record repeats so that turbopuffer can match the client's timings to its own. Retries reuse the same
+ID. If you set `X-Request-Id` on a request yourself, it's sent unchanged and left out of the record.
 
 ### Proxies
 

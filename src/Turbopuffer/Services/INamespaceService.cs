@@ -28,7 +28,8 @@ public interface INamespaceService
     INamespaceService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Creates an instant, copy-on-write clone of a namespace.
+    /// Create an instant, copy-on-write clone of a namespace. See
+    /// https://turbopuffer.com/docs/branching.
     /// </summary>
     Task<NamespaceBranchFromResponse> BranchFrom(
         NamespaceBranchFromParams parameters,
@@ -36,7 +37,8 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Copy all documents from another namespace into this one.
+    /// Copy all documents from another namespace into this one. See
+    /// https://turbopuffer.com/docs/write#param-copy_from_namespace.
     /// </summary>
     Task<NamespaceCopyFromResponse> CopyFrom(
         NamespaceCopyFromParams parameters,
@@ -44,7 +46,8 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Delete namespace.
+    /// Delete a namespace and all of its documents. This can't be undone. See
+    /// https://turbopuffer.com/docs/delete-namespace.
     /// </summary>
     Task<NamespaceDeleteAllResponse> DeleteAll(
         NamespaceDeleteAllParams parameters,
@@ -60,7 +63,8 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Signal turbopuffer to prepare for low-latency requests.
+    /// Signal turbopuffer to prepare for low-latency requests. See
+    /// https://turbopuffer.com/docs/warm-cache.
     /// </summary>
     Task<NamespaceHintCacheWarmResponse> HintCacheWarm(
         NamespaceHintCacheWarmParams parameters,
@@ -68,7 +72,7 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Get metadata about a namespace.
+    /// Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
     /// </summary>
     Task<NamespaceMetadata> Metadata(
         NamespaceMetadataParams parameters,
@@ -76,7 +80,9 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Issue multiple concurrent queries filter or search documents.
+    /// Run multiple queries against a namespace concurrently, such as for a hybrid
+    /// search. Returns each query's results separately, or a single combined list when
+    /// `rerank_by` is set. See https://turbopuffer.com/docs/query#multi-queries.
     /// </summary>
     Task<NamespaceMultiQueryResponse> MultiQuery(
         NamespaceMultiQueryParams parameters,
@@ -84,7 +90,8 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Retrieve the current status of a copy operation.
+    /// Retrieve the current status of a copy operation. See
+    /// https://turbopuffer.com/docs/api-overview#asynchronous-requests.
     /// </summary>
     Task<CopyFromNamespaceOperation> PollCopyFrom(
         NamespacePollCopyFromParams parameters,
@@ -99,7 +106,8 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Query, filter, full-text search and vector search documents.
+    /// Query, filter, full-text search and vector search documents. See
+    /// https://turbopuffer.com/docs/query.
     /// </summary>
     Task<NamespaceQueryResponse> Query(
         NamespaceQueryParams parameters,
@@ -107,7 +115,10 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Evaluate recall.
+    /// Evaluate recall. Runs a sample of approximate nearest neighbor (ANN) searches
+    /// alongside exhaustive searches for the same query vectors, and reports how many
+    /// of the true nearest neighbors the ANN searches found. See
+    /// https://turbopuffer.com/docs/recall.
     /// </summary>
     Task<NamespaceRecallResponse> Recall(
         NamespaceRecallParams parameters,
@@ -115,7 +126,7 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Get namespace schema.
+    /// Get namespace schema. See https://turbopuffer.com/docs/schema.
     /// </summary>
     Task<Dictionary<string, AttributeSchemaConfig>> Schema(
         NamespaceSchemaParams parameters,
@@ -125,7 +136,8 @@ public interface INamespaceService
     /// <summary>
     /// Start copying all documents from another namespace into this one. Returns an
     /// operation token without waiting for the copy to finish. Use the token to poll
-    /// for progress and the result.
+    /// for progress and the result. See
+    /// https://turbopuffer.com/docs/api-overview#asynchronous-requests.
     /// </summary>
     Task<NamespaceStartCopyFromResponse> StartCopyFrom(
         NamespaceStartCopyFromParams parameters,
@@ -133,7 +145,8 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Update metadata configuration for a namespace.
+    /// Update metadata configuration for a namespace. See
+    /// https://turbopuffer.com/docs/metadata#change-metadata.
     /// </summary>
     Task<NamespaceMetadata> UpdateMetadata(
         NamespaceUpdateMetadataParams parameters,
@@ -141,7 +154,8 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Update namespace schema.
+    /// Update namespace schema. See
+    /// https://turbopuffer.com/docs/schema#change-the-schema.
     /// </summary>
     Task<Dictionary<string, AttributeSchemaConfig>> UpdateSchema(
         NamespaceUpdateSchemaParams parameters,
@@ -149,7 +163,7 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// Create, update, or delete documents.
+    /// Create, update, or delete documents. See https://turbopuffer.com/docs/write.
     /// </summary>
     Task<NamespaceWriteResponse> Write(
         NamespaceWriteParams parameters,

@@ -3,14 +3,14 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using Turbopuffer.Core;
 
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Update namespace schema.
+/// Update namespace schema. See https://turbopuffer.com/docs/schema#change-the-schema.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -138,11 +138,15 @@ public record class NamespaceUpdateSchemaParams : ParamsBase
 
     internal override HttpContent? BodyContent()
     {
-        return new StringContent(
-            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        );
+        return new ByteArrayContent(
+            JsonSerializer.SerializeToUtf8Bytes(this.RawBodyData, ModelBase.SerializerOptions)
+        )
+        {
+            Headers =
+            {
+                ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" },
+            },
+        };
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)

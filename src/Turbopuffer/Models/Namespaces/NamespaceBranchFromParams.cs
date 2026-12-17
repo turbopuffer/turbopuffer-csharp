@@ -3,14 +3,14 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using Turbopuffer.Core;
 
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Creates an instant, copy-on-write clone of a namespace.
+/// Create an instant, copy-on-write clone of a namespace. See https://turbopuffer.com/docs/branching.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -149,11 +149,15 @@ public record class NamespaceBranchFromParams : ParamsBase
         {
             ["branch_from_namespace"] = this.RawBodyData,
         };
-        return new StringContent(
-            JsonSerializer.Serialize(wrapped, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        );
+        return new ByteArrayContent(
+            JsonSerializer.SerializeToUtf8Bytes(wrapped, ModelBase.SerializerOptions)
+        )
+        {
+            Headers =
+            {
+                ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" },
+            },
+        };
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)

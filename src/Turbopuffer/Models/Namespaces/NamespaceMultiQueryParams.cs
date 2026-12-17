@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Turbopuffer.Core;
@@ -13,7 +13,9 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Issue multiple concurrent queries filter or search documents.
+/// Run multiple queries against a namespace concurrently, such as for a hybrid search.
+/// Returns each query's results separately, or a single combined list when `rerank_by`
+/// is set. See https://turbopuffer.com/docs/query#multi-queries.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -29,6 +31,9 @@ public record class NamespaceMultiQueryParams : ParamsBase
 
     public string? Namespace { get; init; }
 
+    /// <summary>
+    /// The queries to run. Each query has the same parameters as a single query.
+    /// </summary>
     public required IReadOnlyList<Query> Queries
     {
         get
@@ -133,7 +138,7 @@ public record class NamespaceMultiQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// The encoding to use for vectors in the response.
+    /// The encoding to use for vectors in the response. Defaults to `float`.
     /// </summary>
     public ApiEnum<string, VectorEncoding>? VectorEncoding
     {
@@ -261,11 +266,15 @@ public record class NamespaceMultiQueryParams : ParamsBase
 
     internal override HttpContent? BodyContent()
     {
-        return new StringContent(
-            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        );
+        return new ByteArrayContent(
+            JsonSerializer.SerializeToUtf8Bytes(this.RawBodyData, ModelBase.SerializerOptions)
+        )
+        {
+            Headers =
+            {
+                ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" },
+            },
+        };
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
@@ -460,7 +469,9 @@ public sealed record class Query : JsonModel
     }
 
     /// <summary>
-    /// Limits the documents returned by a query.
+    /// Limits the documents returned. Either a total, or an object that can also
+    /// limit how many documents share the same attribute values. With a model `rerank_by`,
+    /// sets how many candidates to retrieve before reranking.
     /// </summary>
     public QueryLimit? Limit
     {
@@ -524,7 +535,7 @@ public sealed record class Query : JsonModel
     }
 
     /// <summary>
-    /// The number of results to return.
+    /// Alias for `limit.total`. The number of results to return.
     /// </summary>
     public long? TopK
     {
@@ -596,7 +607,9 @@ class QueryFromRaw : IFromRawJson<Query>
 }
 
 /// <summary>
-/// Limits the documents returned by a query.
+/// Limits the documents returned. Either a total, or an object that can also limit
+/// how many documents share the same attribute values. With a model `rerank_by`,
+/// sets how many candidates to retrieve before reranking.
 /// </summary>
 [JsonConverter(typeof(QueryLimitConverter))]
 public record class QueryLimit : ModelBase

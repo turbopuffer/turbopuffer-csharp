@@ -10,7 +10,9 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// The namespace to copy documents from.
+/// Copies all documents from another namespace into this one. The destination namespace
+/// must be empty. Either the name of a namespace in the same organization and region,
+/// or a configuration object to copy from another organization or region.
 /// </summary>
 [JsonConverter(typeof(CopyFromNamespaceParamsConverter))]
 public record class CopyFromNamespaceParams : ModelBase
@@ -284,7 +286,8 @@ public sealed record class CopyFromNamespaceConfig : JsonModel
     }
 
     /// <summary>
-    /// (Optional) An API key for the organization containing the source namespace
+    /// (Optional) An API key for the organization containing the source namespace.
+    /// Omit to copy from the same organization.
     /// </summary>
     public string? SourceApiKey
     {
@@ -305,7 +308,8 @@ public sealed record class CopyFromNamespaceConfig : JsonModel
     }
 
     /// <summary>
-    /// (Optional) The region of the source namespace.
+    /// (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit
+    /// to copy from the same region.
     /// </summary>
     public string? SourceRegion
     {
