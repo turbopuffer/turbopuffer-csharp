@@ -463,19 +463,6 @@ class RunningFromRaw : IFromRawJson<Running>
 public sealed record class Finished : JsonModel
 {
     /// <summary>
-    /// The token to use when polling the operation.
-    /// </summary>
-    public required string Token
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("token");
-        }
-        init { this._rawData.Set("token", value); }
-    }
-
-    /// <summary>
     /// The time at which the operation finished.
     /// </summary>
     public required DateTimeOffset FinishTime
@@ -525,22 +512,50 @@ public sealed record class Finished : JsonModel
     }
 
     /// <summary>
-    /// The kind of operation identified by the token.
+    /// The token to use when polling the operation.
     /// </summary>
-    public required string Type
+    public string? Token
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("type");
+            return this._rawData.GetNullableClass<string>("token");
         }
-        init { this._rawData.Set("type", value); }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("token", value);
+        }
+    }
+
+    /// <summary>
+    /// The kind of operation identified by the token.
+    /// </summary>
+    public string? Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("type");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("type", value);
+        }
     }
 
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.Token;
         _ = this.FinishTime;
         this.Result.Validate();
         _ = this.StartTime;
@@ -548,6 +563,7 @@ public sealed record class Finished : JsonModel
         {
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
+        _ = this.Token;
         _ = this.Type;
     }
 

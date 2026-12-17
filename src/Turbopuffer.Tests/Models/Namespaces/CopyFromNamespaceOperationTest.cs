@@ -25,7 +25,6 @@ public class CopyFromNamespaceOperationTest : TestBase
     {
         CopyFromNamespaceOperation value = new Finished()
         {
-            Token = "token",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
                 new WriteResult()
@@ -57,6 +56,7 @@ public class CopyFromNamespaceOperationTest : TestBase
                 }
             ),
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Token = "token",
             Type = "type",
         };
         value.Validate();
@@ -86,7 +86,6 @@ public class CopyFromNamespaceOperationTest : TestBase
     {
         CopyFromNamespaceOperation value = new Finished()
         {
-            Token = "token",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
                 new WriteResult()
@@ -118,6 +117,7 @@ public class CopyFromNamespaceOperationTest : TestBase
                 }
             ),
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Token = "token",
             Type = "type",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -300,7 +300,6 @@ public class FinishedTest : TestBase
     {
         var model = new Finished
         {
-            Token = "token",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
                 new WriteResult()
@@ -332,10 +331,10 @@ public class FinishedTest : TestBase
                 }
             ),
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Token = "token",
             Type = "type",
         };
 
-        string expectedToken = "token";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         CopyFromNamespaceOperationResult expectedResult = new Success(
             new WriteResult()
@@ -368,13 +367,14 @@ public class FinishedTest : TestBase
         );
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("finished");
+        string expectedToken = "token";
         string expectedType = "type";
 
-        Assert.Equal(expectedToken, model.Token);
         Assert.Equal(expectedFinishTime, model.FinishTime);
         Assert.Equal(expectedResult, model.Result);
         Assert.Equal(expectedStartTime, model.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, model.Status));
+        Assert.Equal(expectedToken, model.Token);
         Assert.Equal(expectedType, model.Type);
     }
 
@@ -383,7 +383,6 @@ public class FinishedTest : TestBase
     {
         var model = new Finished
         {
-            Token = "token",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
                 new WriteResult()
@@ -415,6 +414,7 @@ public class FinishedTest : TestBase
                 }
             ),
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Token = "token",
             Type = "type",
         };
 
@@ -429,7 +429,6 @@ public class FinishedTest : TestBase
     {
         var model = new Finished
         {
-            Token = "token",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
                 new WriteResult()
@@ -461,6 +460,7 @@ public class FinishedTest : TestBase
                 }
             ),
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Token = "token",
             Type = "type",
         };
 
@@ -471,7 +471,6 @@ public class FinishedTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedToken = "token";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         CopyFromNamespaceOperationResult expectedResult = new Success(
             new WriteResult()
@@ -504,13 +503,14 @@ public class FinishedTest : TestBase
         );
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("finished");
+        string expectedToken = "token";
         string expectedType = "type";
 
-        Assert.Equal(expectedToken, deserialized.Token);
         Assert.Equal(expectedFinishTime, deserialized.FinishTime);
         Assert.Equal(expectedResult, deserialized.Result);
         Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, deserialized.Status));
+        Assert.Equal(expectedToken, deserialized.Token);
         Assert.Equal(expectedType, deserialized.Type);
     }
 
@@ -519,7 +519,6 @@ public class FinishedTest : TestBase
     {
         var model = new Finished
         {
-            Token = "token",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
                 new WriteResult()
@@ -551,7 +550,186 @@ public class FinishedTest : TestBase
                 }
             ),
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Token = "token",
             Type = "type",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Finished
+        {
+            FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Result = new Success(
+                new WriteResult()
+                {
+                    Billing = new()
+                    {
+                        BillableLogicalBytesWritten = 0,
+                        Query = new()
+                        {
+                            BillableLogicalBytesQueried = 0,
+                            BillableLogicalBytesReturned = 0,
+                        },
+                    },
+                    Message = "message",
+                    RowsAffected = 0,
+                    DeletedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    PatchedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    Performance = new()
+                    {
+                        ServerTotalMs = 0,
+                        EmbeddingMs = 0,
+                        EmbeddingTokens = 0,
+                    },
+                    RowsDeleted = 0,
+                    RowsPatched = 0,
+                    RowsRemaining = true,
+                    RowsUpserted = 0,
+                    UpsertedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                }
+            ),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        Assert.Null(model.Token);
+        Assert.False(model.RawData.ContainsKey("token"));
+        Assert.Null(model.Type);
+        Assert.False(model.RawData.ContainsKey("type"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Finished
+        {
+            FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Result = new Success(
+                new WriteResult()
+                {
+                    Billing = new()
+                    {
+                        BillableLogicalBytesWritten = 0,
+                        Query = new()
+                        {
+                            BillableLogicalBytesQueried = 0,
+                            BillableLogicalBytesReturned = 0,
+                        },
+                    },
+                    Message = "message",
+                    RowsAffected = 0,
+                    DeletedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    PatchedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    Performance = new()
+                    {
+                        ServerTotalMs = 0,
+                        EmbeddingMs = 0,
+                        EmbeddingTokens = 0,
+                    },
+                    RowsDeleted = 0,
+                    RowsPatched = 0,
+                    RowsRemaining = true,
+                    RowsUpserted = 0,
+                    UpsertedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                }
+            ),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Finished
+        {
+            FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Result = new Success(
+                new WriteResult()
+                {
+                    Billing = new()
+                    {
+                        BillableLogicalBytesWritten = 0,
+                        Query = new()
+                        {
+                            BillableLogicalBytesQueried = 0,
+                            BillableLogicalBytesReturned = 0,
+                        },
+                    },
+                    Message = "message",
+                    RowsAffected = 0,
+                    DeletedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    PatchedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    Performance = new()
+                    {
+                        ServerTotalMs = 0,
+                        EmbeddingMs = 0,
+                        EmbeddingTokens = 0,
+                    },
+                    RowsDeleted = 0,
+                    RowsPatched = 0,
+                    RowsRemaining = true,
+                    RowsUpserted = 0,
+                    UpsertedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                }
+            ),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+
+            // Null should be interpreted as omitted for these properties
+            Token = null,
+            Type = null,
+        };
+
+        Assert.Null(model.Token);
+        Assert.False(model.RawData.ContainsKey("token"));
+        Assert.Null(model.Type);
+        Assert.False(model.RawData.ContainsKey("type"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Finished
+        {
+            FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Result = new Success(
+                new WriteResult()
+                {
+                    Billing = new()
+                    {
+                        BillableLogicalBytesWritten = 0,
+                        Query = new()
+                        {
+                            BillableLogicalBytesQueried = 0,
+                            BillableLogicalBytesReturned = 0,
+                        },
+                    },
+                    Message = "message",
+                    RowsAffected = 0,
+                    DeletedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    PatchedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                    Performance = new()
+                    {
+                        ServerTotalMs = 0,
+                        EmbeddingMs = 0,
+                        EmbeddingTokens = 0,
+                    },
+                    RowsDeleted = 0,
+                    RowsPatched = 0,
+                    RowsRemaining = true,
+                    RowsUpserted = 0,
+                    UpsertedIds = ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+                }
+            ),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+
+            // Null should be interpreted as omitted for these properties
+            Token = null,
+            Type = null,
         };
 
         model.Validate();
@@ -562,7 +740,6 @@ public class FinishedTest : TestBase
     {
         var model = new Finished
         {
-            Token = "token",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
                 new WriteResult()
@@ -594,6 +771,7 @@ public class FinishedTest : TestBase
                 }
             ),
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Token = "token",
             Type = "type",
         };
 
