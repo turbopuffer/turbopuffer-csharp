@@ -90,6 +90,22 @@ public interface INamespaceService
     );
 
     /// <summary>
+    /// Retrieve the current status of an asynchronous operation and its result once it
+    /// finishes. See https://turbopuffer.com/docs/operations.
+    /// </summary>
+    Task<Operation> Operation(
+        NamespaceOperationParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Operation(NamespaceOperationParams, CancellationToken)"/>
+    Task<Operation> Operation(
+        string token,
+        NamespaceOperationParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// List running and recently finished asynchronous operations in a namespace,
     /// ordered by start time. Requires an API key with admin permissions. Poll an
     /// individual operation by token for its result.
@@ -254,6 +270,22 @@ public interface INamespaceServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<NamespaceMultiQueryResponse>> MultiQuery(
         NamespaceMultiQueryParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /v1/namespaces/{namespace}/operations/{token}</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.Operation(NamespaceOperationParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Operation>> Operation(
+        NamespaceOperationParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Operation(NamespaceOperationParams, CancellationToken)"/>
+    Task<HttpResponse<Operation>> Operation(
+        string token,
+        NamespaceOperationParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

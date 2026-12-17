@@ -104,6 +104,17 @@ public class NamespaceServiceTest : TestBase
     }
 
     [Fact(Skip = "Mock server tests are disabled")]
+    public async Task Operation_Works()
+    {
+        var operation = await this.client.Namespaces1.Operation(
+            "token",
+            new() { Namespace = "namespace" },
+            TestContext.Current.CancellationToken
+        );
+        operation.Validate();
+    }
+
+    [Fact(Skip = "Mock server tests are disabled")]
     public async Task Operations_Works()
     {
         var page = await this.client.Namespaces1.Operations(
