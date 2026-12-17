@@ -23,6 +23,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Status = OperationSummaryStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Progress = "progress",
                 },
             ],
         };
@@ -37,6 +38,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 Status = OperationSummaryStatus.Running,
                 Type = "type",
                 FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Progress = "progress",
             },
         ];
 
@@ -63,6 +65,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Status = OperationSummaryStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Progress = "progress",
                 },
             ],
         };
@@ -91,6 +94,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Status = OperationSummaryStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Progress = "progress",
                 },
             ],
         };
@@ -112,6 +116,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 Status = OperationSummaryStatus.Running,
                 Type = "type",
                 FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Progress = "progress",
             },
         ];
 
@@ -138,6 +143,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Status = OperationSummaryStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Progress = "progress",
                 },
             ],
         };
@@ -160,6 +166,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Status = OperationSummaryStatus.Running,
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Progress = "progress",
                 },
             ],
         };

@@ -18,6 +18,7 @@ public class OperationSummaryTest : TestBase
             Status = OperationSummaryStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Progress = "progress",
         };
 
         string expectedToken = "token";
@@ -25,12 +26,14 @@ public class OperationSummaryTest : TestBase
         ApiEnum<string, OperationSummaryStatus> expectedStatus = OperationSummaryStatus.Running;
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedProgress = "progress";
 
         Assert.Equal(expectedToken, model.Token);
         Assert.Equal(expectedStartTime, model.StartTime);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedType, model.Type);
         Assert.Equal(expectedFinishTime, model.FinishTime);
+        Assert.Equal(expectedProgress, model.Progress);
     }
 
     [Fact]
@@ -43,6 +46,7 @@ public class OperationSummaryTest : TestBase
             Status = OperationSummaryStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Progress = "progress",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -64,6 +68,7 @@ public class OperationSummaryTest : TestBase
             Status = OperationSummaryStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Progress = "progress",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -78,12 +83,14 @@ public class OperationSummaryTest : TestBase
         ApiEnum<string, OperationSummaryStatus> expectedStatus = OperationSummaryStatus.Running;
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedProgress = "progress";
 
         Assert.Equal(expectedToken, deserialized.Token);
         Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedType, deserialized.Type);
         Assert.Equal(expectedFinishTime, deserialized.FinishTime);
+        Assert.Equal(expectedProgress, deserialized.Progress);
     }
 
     [Fact]
@@ -96,6 +103,7 @@ public class OperationSummaryTest : TestBase
             Status = OperationSummaryStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Progress = "progress",
         };
 
         model.Validate();
@@ -114,6 +122,8 @@ public class OperationSummaryTest : TestBase
 
         Assert.Null(model.FinishTime);
         Assert.False(model.RawData.ContainsKey("finish_time"));
+        Assert.Null(model.Progress);
+        Assert.False(model.RawData.ContainsKey("progress"));
     }
 
     [Fact]
@@ -142,10 +152,13 @@ public class OperationSummaryTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             FinishTime = null,
+            Progress = null,
         };
 
         Assert.Null(model.FinishTime);
         Assert.False(model.RawData.ContainsKey("finish_time"));
+        Assert.Null(model.Progress);
+        Assert.False(model.RawData.ContainsKey("progress"));
     }
 
     [Fact]
@@ -160,6 +173,7 @@ public class OperationSummaryTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             FinishTime = null,
+            Progress = null,
         };
 
         model.Validate();
@@ -175,6 +189,7 @@ public class OperationSummaryTest : TestBase
             Status = OperationSummaryStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Progress = "progress",
         };
 
         OperationSummary copied = new(model);

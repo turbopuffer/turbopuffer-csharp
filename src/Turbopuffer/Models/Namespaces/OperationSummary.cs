@@ -88,6 +88,28 @@ public sealed record class OperationSummary : JsonModel
         }
     }
 
+    /// <summary>
+    /// A freeform description of the operation's progress. Only running operations
+    /// may include this field, and its format may change.
+    /// </summary>
+    public string? Progress
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("progress");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("progress", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -96,6 +118,7 @@ public sealed record class OperationSummary : JsonModel
         this.Status.Validate();
         _ = this.Type;
         _ = this.FinishTime;
+        _ = this.Progress;
     }
 
     public OperationSummary() { }
