@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Security.Authentication;
 using System.Threading;
 using System.Threading.Tasks;
@@ -576,12 +577,53 @@ sealed class DefaultHttpClient
             {
                 HttpMessageHandler handler = observed
                     ? ConnectionObserver.CreateHandler(decompression)
-                    : new HttpClientHandler() { AutomaticDecompression = decompression };
+                    : CreateHandler(decompression);
                 this.Observed = observed;
                 Volatile.Write(ref _client, new(handler) { Timeout = Timeout.InfiniteTimeSpan });
             }
             return _client!;
         }
+    }
+
+    /// <summary>
+    /// Returns the handler of the SDK's default HTTP client where connections aren't observed.
+    /// </summary>
+    internal static HttpClientHandler CreateHandler(Net::DecompressionMethods decompression)
+    {
+        HttpClientHandler handler = new() { AutomaticDecompression = decompression };
+#if !NET
+        // .NET Framework allows a handler only ServicePointManager.DefaultConnectionLimit
+        // connections per server, which is 2 outside ASP.NET, so concurrent requests queue
+        // behind them. .NET Core allows unlimited connections.
+        if (
+            RuntimeInformation.FrameworkDescription.StartsWith(
+                ".NET Framework",
+                StringComparison.Ordinal
+            )
+        )
+        {
+            // .NET Framework's default limit outside ASP.NET. Any other value was set on
+            // purpose, by the app or its host, so it's left as is.
+            const int frameworkDefaultConnectionLimit = 2;
+            // Connections per server to allow when the limit is the default.
+            const int connectionsPerServer = 256;
+            try
+            {
+                if (
+                    Net::ServicePointManager.DefaultConnectionLimit
+                    == frameworkDefaultConnectionLimit
+                )
+                {
+                    handler.MaxConnectionsPerServer = connectionsPerServer;
+                }
+            }
+            catch (PlatformNotSupportedException)
+            {
+                // Versions before 4.7.1 can't set it, leaving the default.
+            }
+        }
+#endif
+        return handler;
     }
 }
 
@@ -623,7 +665,7 @@ static class ConnectionObserver
             );
         }
 #endif
-        return new HttpClientHandler() { AutomaticDecompression = decompression };
+        return DefaultHttpClient.CreateHandler(decompression);
     }
 
 #if NET

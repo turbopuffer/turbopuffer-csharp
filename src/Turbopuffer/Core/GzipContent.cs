@@ -36,7 +36,9 @@ sealed class GzipContent : HttpContent
     internal static async Task<GzipContent> Compress(HttpContent inner)
     {
         MemoryStream compressed = new();
-        using (GZipStream gzip = new(compressed, CompressionMode.Compress, leaveOpen: true))
+        // The fastest level compresses several times faster than the default, for a body only
+        // about 10% larger.
+        using (GZipStream gzip = new(compressed, CompressionLevel.Fastest, leaveOpen: true))
         {
             await inner.CopyToAsync(gzip).ConfigureAwait(false);
         }
