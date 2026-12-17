@@ -30,6 +30,11 @@ public record class CopyFromNamespaceOperation : ModelBase
         }
     }
 
+    public string Token
+    {
+        get { return Match(running: (x) => x.Token, finished: (x) => x.Token); }
+    }
+
     public DateTimeOffset StartTime
     {
         get { return Match(running: (x) => x.StartTime, finished: (x) => x.StartTime); }
@@ -38,6 +43,11 @@ public record class CopyFromNamespaceOperation : ModelBase
     public JsonElement Status
     {
         get { return Match(running: (x) => x.Status, finished: (x) => x.Status); }
+    }
+
+    public string Type
+    {
+        get { return Match(running: (x) => x.Type, finished: (x) => x.Type); }
     }
 
     public CopyFromNamespaceOperation(Running value, JsonElement? element = null)
@@ -300,6 +310,19 @@ sealed class CopyFromNamespaceOperationConverter : JsonConverter<CopyFromNamespa
 public sealed record class Running : JsonModel
 {
     /// <summary>
+    /// The token to use when polling the operation.
+    /// </summary>
+    public required string Token
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("token");
+        }
+        init { this._rawData.Set("token", value); }
+    }
+
+    /// <summary>
     /// The time at which the operation started.
     /// </summary>
     public required DateTimeOffset StartTime
@@ -320,6 +343,19 @@ public sealed record class Running : JsonModel
             return this._rawData.GetNotNullStruct<JsonElement>("status");
         }
         init { this._rawData.Set("status", value); }
+    }
+
+    /// <summary>
+    /// The kind of operation identified by the token.
+    /// </summary>
+    public required string Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("type");
+        }
+        init { this._rawData.Set("type", value); }
     }
 
     /// <summary>
@@ -347,11 +383,13 @@ public sealed record class Running : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.Token;
         _ = this.StartTime;
         if (!JsonElement.DeepEquals(this.Status, JsonSerializer.SerializeToElement("running")))
         {
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
+        _ = this.Type;
         _ = this.Progress;
     }
 
@@ -386,13 +424,6 @@ public sealed record class Running : JsonModel
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
-
-    [SetsRequiredMembers]
-    public Running(DateTimeOffset startTime)
-        : this()
-    {
-        this.StartTime = startTime;
-    }
 }
 
 class RunningFromRaw : IFromRawJson<Running>
@@ -408,6 +439,19 @@ class RunningFromRaw : IFromRawJson<Running>
 [JsonConverter(typeof(JsonModelConverter<Finished, FinishedFromRaw>))]
 public sealed record class Finished : JsonModel
 {
+    /// <summary>
+    /// The token to use when polling the operation.
+    /// </summary>
+    public required string Token
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("token");
+        }
+        init { this._rawData.Set("token", value); }
+    }
+
     /// <summary>
     /// The time at which the operation finished.
     /// </summary>
@@ -457,9 +501,23 @@ public sealed record class Finished : JsonModel
         init { this._rawData.Set("status", value); }
     }
 
+    /// <summary>
+    /// The kind of operation identified by the token.
+    /// </summary>
+    public required string Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.Token;
         _ = this.FinishTime;
         this.Result.Validate();
         _ = this.StartTime;
@@ -467,6 +525,7 @@ public sealed record class Finished : JsonModel
         {
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
+        _ = this.Type;
     }
 
     public Finished()
