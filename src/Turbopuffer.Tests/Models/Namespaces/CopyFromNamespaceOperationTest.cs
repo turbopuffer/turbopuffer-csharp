@@ -139,7 +139,7 @@ public class RunningTest : TestBase
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedProgress = "progress";
-        long expectedProgressPercent = 0;
+        double expectedProgressPercent = 0;
 
         Assert.Equal(expectedStartTime, model.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, model.Status));
@@ -183,7 +183,7 @@ public class RunningTest : TestBase
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedProgress = "progress";
-        long expectedProgressPercent = 0;
+        double expectedProgressPercent = 0;
 
         Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, deserialized.Status));

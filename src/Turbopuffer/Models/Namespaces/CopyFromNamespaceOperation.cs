@@ -347,12 +347,12 @@ public sealed record class Running : JsonModel
     /// <summary>
     /// Percentage of work completed. May be absent.
     /// </summary>
-    public long? ProgressPercent
+    public double? ProgressPercent
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<long>("progress_percent");
+            return this._rawData.GetNullableStruct<double>("progress_percent");
         }
         init
         {
