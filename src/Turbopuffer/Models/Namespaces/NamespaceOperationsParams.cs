@@ -17,7 +17,7 @@ namespace Turbopuffer.Models.Namespaces;
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
 /// </summary>
-public record class NamespaceListOperationsParams : ParamsBase
+public record class NamespaceOperationsParams : ParamsBase
 {
     public string? Namespace { get; init; }
 
@@ -63,20 +63,18 @@ public record class NamespaceListOperationsParams : ParamsBase
         }
     }
 
-    public NamespaceListOperationsParams() { }
+    public NamespaceOperationsParams() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public NamespaceListOperationsParams(
-        NamespaceListOperationsParams namespaceListOperationsParams
-    )
-        : base(namespaceListOperationsParams)
+    public NamespaceOperationsParams(NamespaceOperationsParams namespaceOperationsParams)
+        : base(namespaceOperationsParams)
     {
-        this.Namespace = namespaceListOperationsParams.Namespace;
+        this.Namespace = namespaceOperationsParams.Namespace;
     }
 #pragma warning restore CS8618
 
-    public NamespaceListOperationsParams(
+    public NamespaceOperationsParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
@@ -87,7 +85,7 @@ public record class NamespaceListOperationsParams : ParamsBase
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    NamespaceListOperationsParams(
+    NamespaceOperationsParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         string namespace_
@@ -100,7 +98,7 @@ public record class NamespaceListOperationsParams : ParamsBase
 #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
-    public static NamespaceListOperationsParams FromRawUnchecked(
+    public static NamespaceOperationsParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         string namespace_
@@ -130,7 +128,7 @@ public record class NamespaceListOperationsParams : ParamsBase
             ModelBase.ToStringSerializerOptions
         );
 
-    public virtual bool Equals(NamespaceListOperationsParams? other)
+    public virtual bool Equals(NamespaceOperationsParams? other)
     {
         if (other == null)
         {

@@ -10,11 +10,11 @@ namespace Turbopuffer.Models.Namespaces;
 
 [JsonConverter(
     typeof(JsonModelConverter<
-        NamespaceListOperationsPageResponse,
-        NamespaceListOperationsPageResponseFromRaw
+        NamespaceOperationsPageResponse,
+        NamespaceOperationsPageResponseFromRaw
     >)
 )]
-public sealed record class NamespaceListOperationsPageResponse : JsonModel
+public sealed record class NamespaceOperationsPageResponse : JsonModel
 {
     /// <summary>
     /// The cursor for the next page, or null on the last page.
@@ -58,31 +58,31 @@ public sealed record class NamespaceListOperationsPageResponse : JsonModel
         }
     }
 
-    public NamespaceListOperationsPageResponse() { }
+    public NamespaceOperationsPageResponse() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public NamespaceListOperationsPageResponse(
-        NamespaceListOperationsPageResponse namespaceListOperationsPageResponse
+    public NamespaceOperationsPageResponse(
+        NamespaceOperationsPageResponse namespaceOperationsPageResponse
     )
-        : base(namespaceListOperationsPageResponse) { }
+        : base(namespaceOperationsPageResponse) { }
 #pragma warning restore CS8618
 
-    public NamespaceListOperationsPageResponse(IReadOnlyDictionary<string, JsonElement> rawData)
+    public NamespaceOperationsPageResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    NamespaceListOperationsPageResponse(FrozenDictionary<string, JsonElement> rawData)
+    NamespaceOperationsPageResponse(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="NamespaceListOperationsPageResponseFromRaw.FromRawUnchecked"/>
-    public static NamespaceListOperationsPageResponse FromRawUnchecked(
+    /// <inheritdoc cref="NamespaceOperationsPageResponseFromRaw.FromRawUnchecked"/>
+    public static NamespaceOperationsPageResponse FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -90,10 +90,10 @@ public sealed record class NamespaceListOperationsPageResponse : JsonModel
     }
 }
 
-class NamespaceListOperationsPageResponseFromRaw : IFromRawJson<NamespaceListOperationsPageResponse>
+class NamespaceOperationsPageResponseFromRaw : IFromRawJson<NamespaceOperationsPageResponse>
 {
     /// <inheritdoc/>
-    public NamespaceListOperationsPageResponse FromRawUnchecked(
+    public NamespaceOperationsPageResponse FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => NamespaceListOperationsPageResponse.FromRawUnchecked(rawData);
+    ) => NamespaceOperationsPageResponse.FromRawUnchecked(rawData);
 }

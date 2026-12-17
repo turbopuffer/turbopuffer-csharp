@@ -6,12 +6,12 @@ using Turbopuffer.Models.Namespaces;
 
 namespace Turbopuffer.Tests.Models.Namespaces;
 
-public class NamespaceListOperationsPageResponseTest : TestBase
+public class NamespaceOperationsPageResponseTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new NamespaceListOperationsPageResponse
+        var model = new NamespaceOperationsPageResponse
         {
             NextCursor = "next_cursor",
             Operations =
@@ -51,7 +51,7 @@ public class NamespaceListOperationsPageResponseTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new NamespaceListOperationsPageResponse
+        var model = new NamespaceOperationsPageResponse
         {
             NextCursor = "next_cursor",
             Operations =
@@ -68,7 +68,7 @@ public class NamespaceListOperationsPageResponseTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<NamespaceListOperationsPageResponse>(
+        var deserialized = JsonSerializer.Deserialize<NamespaceOperationsPageResponse>(
             json,
             ModelBase.SerializerOptions
         );
@@ -79,7 +79,7 @@ public class NamespaceListOperationsPageResponseTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new NamespaceListOperationsPageResponse
+        var model = new NamespaceOperationsPageResponse
         {
             NextCursor = "next_cursor",
             Operations =
@@ -96,7 +96,7 @@ public class NamespaceListOperationsPageResponseTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<NamespaceListOperationsPageResponse>(
+        var deserialized = JsonSerializer.Deserialize<NamespaceOperationsPageResponse>(
             element,
             ModelBase.SerializerOptions
         );
@@ -126,7 +126,7 @@ public class NamespaceListOperationsPageResponseTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new NamespaceListOperationsPageResponse
+        var model = new NamespaceOperationsPageResponse
         {
             NextCursor = "next_cursor",
             Operations =
@@ -148,7 +148,7 @@ public class NamespaceListOperationsPageResponseTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new NamespaceListOperationsPageResponse
+        var model = new NamespaceOperationsPageResponse
         {
             NextCursor = "next_cursor",
             Operations =
@@ -164,7 +164,7 @@ public class NamespaceListOperationsPageResponseTest : TestBase
             ],
         };
 
-        NamespaceListOperationsPageResponse copied = new(model);
+        NamespaceOperationsPageResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }

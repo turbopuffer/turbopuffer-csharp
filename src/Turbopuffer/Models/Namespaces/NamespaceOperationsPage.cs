@@ -11,12 +11,12 @@ using Turbopuffer.Services;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// A single page from the paginated endpoint that <see cref="INamespaceService.ListOperations(NamespaceListOperationsParams, CancellationToken)"/> queries.
+/// A single page from the paginated endpoint that <see cref="INamespaceService.Operations(NamespaceOperationsParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class NamespaceListOperationsPage(
+public sealed class NamespaceOperationsPage(
     INamespaceServiceWithRawResponse service,
-    NamespaceListOperationsParams parameters,
-    NamespaceListOperationsPageResponse response
+    NamespaceOperationsParams parameters,
+    NamespaceOperationsPageResponse response
 ) : IPage<OperationSummary>
 {
     /// <inheritdoc/>
@@ -46,14 +46,12 @@ public sealed class NamespaceListOperationsPage(
     ) => await this.Next(cancellationToken).ConfigureAwait(false);
 
     /// <inheritdoc cref="IPage{T}.Next"/>
-    public async Task<NamespaceListOperationsPage> Next(
-        CancellationToken cancellationToken = default
-    )
+    public async Task<NamespaceOperationsPage> Next(CancellationToken cancellationToken = default)
     {
         var nextCursor =
             response.NextCursor ?? throw new InvalidOperationException("Cannot request next page");
         using var nextResponse = await service
-            .ListOperations(parameters with { Cursor = nextCursor }, cancellationToken)
+            .Operations(parameters with { Cursor = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
         return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
@@ -72,7 +70,7 @@ public sealed class NamespaceListOperationsPage(
 
     public override bool Equals(object? obj)
     {
-        if (obj is not NamespaceListOperationsPage other)
+        if (obj is not NamespaceOperationsPage other)
         {
             return false;
         }

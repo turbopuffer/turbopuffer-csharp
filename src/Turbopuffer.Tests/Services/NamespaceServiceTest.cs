@@ -58,16 +58,6 @@ public class NamespaceServiceTest : TestBase
     }
 
     [Fact(Skip = "Mock server tests are disabled")]
-    public async Task ListOperations_Works()
-    {
-        var page = await this.client.Namespaces1.ListOperations(
-            new() { Namespace = "namespace" },
-            TestContext.Current.CancellationToken
-        );
-        page.Validate();
-    }
-
-    [Fact(Skip = "Mock server tests are disabled")]
     public async Task Metadata_Works()
     {
         var namespaceMetadata = await this.client.Namespaces1.Metadata(
@@ -111,6 +101,16 @@ public class NamespaceServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
         response.Validate();
+    }
+
+    [Fact(Skip = "Mock server tests are disabled")]
+    public async Task Operations_Works()
+    {
+        var page = await this.client.Namespaces1.Operations(
+            new() { Namespace = "namespace" },
+            TestContext.Current.CancellationToken
+        );
+        page.Validate();
     }
 
     [Fact(Skip = "Mock server tests are disabled")]

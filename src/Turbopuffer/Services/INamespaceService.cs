@@ -72,16 +72,6 @@ public interface INamespaceService
     );
 
     /// <summary>
-    /// List running and recently finished asynchronous operations in a namespace,
-    /// ordered by start time. Requires an API key with admin permissions. Poll an
-    /// individual operation by token for progress and results.
-    /// </summary>
-    Task<NamespaceListOperationsPage> ListOperations(
-        NamespaceListOperationsParams parameters,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
     /// Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
     /// </summary>
     Task<NamespaceMetadata> Metadata(
@@ -96,6 +86,16 @@ public interface INamespaceService
     /// </summary>
     Task<NamespaceMultiQueryResponse> MultiQuery(
         NamespaceMultiQueryParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// List running and recently finished asynchronous operations in a namespace,
+    /// ordered by start time. Requires an API key with admin permissions. Poll an
+    /// individual operation by token for progress and results.
+    /// </summary>
+    Task<NamespaceOperationsPage> Operations(
+        NamespaceOperationsParams parameters,
         CancellationToken cancellationToken = default
     );
 
@@ -240,15 +240,6 @@ public interface INamespaceServiceWithRawResponse
     );
 
     /// <summary>
-    /// Returns a raw HTTP response for <c>get /v1/namespaces/{namespace}/operations</c>, but is otherwise the
-    /// same as <see cref="INamespaceService.ListOperations(NamespaceListOperationsParams, CancellationToken)"/>.
-    /// </summary>
-    Task<HttpResponse<NamespaceListOperationsPage>> ListOperations(
-        NamespaceListOperationsParams parameters,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
     /// Returns a raw HTTP response for <c>get /v2/namespaces/{namespace}/metadata</c>, but is otherwise the
     /// same as <see cref="INamespaceService.Metadata(NamespaceMetadataParams, CancellationToken)"/>.
     /// </summary>
@@ -263,6 +254,15 @@ public interface INamespaceServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<NamespaceMultiQueryResponse>> MultiQuery(
         NamespaceMultiQueryParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /v1/namespaces/{namespace}/operations</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.Operations(NamespaceOperationsParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<NamespaceOperationsPage>> Operations(
+        NamespaceOperationsParams parameters,
         CancellationToken cancellationToken = default
     );
 

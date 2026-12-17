@@ -3,12 +3,12 @@ using Turbopuffer.Models.Namespaces;
 
 namespace Turbopuffer.Tests.Models.Namespaces;
 
-public class NamespaceListOperationsParamsTest : TestBase
+public class NamespaceOperationsParamsTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var parameters = new NamespaceListOperationsParams
+        var parameters = new NamespaceOperationsParams
         {
             Namespace = "namespace",
             Cursor = "cursor",
@@ -27,7 +27,7 @@ public class NamespaceListOperationsParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new NamespaceListOperationsParams { Namespace = "namespace" };
+        var parameters = new NamespaceOperationsParams { Namespace = "namespace" };
 
         Assert.Null(parameters.Cursor);
         Assert.False(parameters.RawQueryData.ContainsKey("cursor"));
@@ -38,7 +38,7 @@ public class NamespaceListOperationsParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-        var parameters = new NamespaceListOperationsParams
+        var parameters = new NamespaceOperationsParams
         {
             Namespace = "namespace",
 
@@ -56,7 +56,7 @@ public class NamespaceListOperationsParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        NamespaceListOperationsParams parameters = new()
+        NamespaceOperationsParams parameters = new()
         {
             Namespace = "namespace",
             Cursor = "cursor",
@@ -78,14 +78,14 @@ public class NamespaceListOperationsParamsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var parameters = new NamespaceListOperationsParams
+        var parameters = new NamespaceOperationsParams
         {
             Namespace = "namespace",
             Cursor = "cursor",
             PageSize = 1,
         };
 
-        NamespaceListOperationsParams copied = new(parameters);
+        NamespaceOperationsParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
     }
