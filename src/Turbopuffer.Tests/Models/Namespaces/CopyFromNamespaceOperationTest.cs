@@ -12,10 +12,10 @@ public class CopyFromNamespaceOperationTest : TestBase
     {
         CopyFromNamespaceOperation value = new Running()
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
+            Token = "token",
             Progress = "progress",
+            Type = "type",
         };
         value.Validate();
     }
@@ -67,10 +67,10 @@ public class CopyFromNamespaceOperationTest : TestBase
     {
         CopyFromNamespaceOperation value = new Running()
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
+            Token = "token",
             Progress = "progress",
+            Type = "type",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceOperation>(
@@ -137,23 +137,23 @@ public class RunningTest : TestBase
     {
         var model = new Running
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
+            Token = "token",
             Progress = "progress",
+            Type = "type",
         };
 
-        string expectedToken = "token";
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
-        string expectedType = "type";
+        string expectedToken = "token";
         string expectedProgress = "progress";
+        string expectedType = "type";
 
-        Assert.Equal(expectedToken, model.Token);
         Assert.Equal(expectedStartTime, model.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, model.Status));
-        Assert.Equal(expectedType, model.Type);
+        Assert.Equal(expectedToken, model.Token);
         Assert.Equal(expectedProgress, model.Progress);
+        Assert.Equal(expectedType, model.Type);
     }
 
     [Fact]
@@ -161,10 +161,10 @@ public class RunningTest : TestBase
     {
         var model = new Running
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
+            Token = "token",
             Progress = "progress",
+            Type = "type",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -178,10 +178,10 @@ public class RunningTest : TestBase
     {
         var model = new Running
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
+            Token = "token",
             Progress = "progress",
+            Type = "type",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -191,17 +191,17 @@ public class RunningTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedToken = "token";
         DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
-        string expectedType = "type";
+        string expectedToken = "token";
         string expectedProgress = "progress";
+        string expectedType = "type";
 
-        Assert.Equal(expectedToken, deserialized.Token);
         Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, deserialized.Status));
-        Assert.Equal(expectedType, deserialized.Type);
+        Assert.Equal(expectedToken, deserialized.Token);
         Assert.Equal(expectedProgress, deserialized.Progress);
+        Assert.Equal(expectedType, deserialized.Type);
     }
 
     [Fact]
@@ -209,10 +209,10 @@ public class RunningTest : TestBase
     {
         var model = new Running
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
+            Token = "token",
             Progress = "progress",
+            Type = "type",
         };
 
         model.Validate();
@@ -221,26 +221,20 @@ public class RunningTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Running
-        {
-            Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
-        };
+        var model = new Running { StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z") };
 
+        Assert.Null(model.Token);
+        Assert.False(model.RawData.ContainsKey("token"));
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.Type);
+        Assert.False(model.RawData.ContainsKey("type"));
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Running
-        {
-            Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
-        };
+        var model = new Running { StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z") };
 
         model.Validate();
     }
@@ -250,16 +244,20 @@ public class RunningTest : TestBase
     {
         var model = new Running
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
 
             // Null should be interpreted as omitted for these properties
+            Token = null,
             Progress = null,
+            Type = null,
         };
 
+        Assert.Null(model.Token);
+        Assert.False(model.RawData.ContainsKey("token"));
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.Type);
+        Assert.False(model.RawData.ContainsKey("type"));
     }
 
     [Fact]
@@ -267,12 +265,12 @@ public class RunningTest : TestBase
     {
         var model = new Running
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
 
             // Null should be interpreted as omitted for these properties
+            Token = null,
             Progress = null,
+            Type = null,
         };
 
         model.Validate();
@@ -283,10 +281,10 @@ public class RunningTest : TestBase
     {
         var model = new Running
         {
-            Token = "token",
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Type = "type",
+            Token = "token",
             Progress = "progress",
+            Type = "type",
         };
 
         Running copied = new(model);

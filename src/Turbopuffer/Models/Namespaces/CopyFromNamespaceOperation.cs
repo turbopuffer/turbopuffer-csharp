@@ -30,11 +30,6 @@ public record class CopyFromNamespaceOperation : ModelBase
         }
     }
 
-    public string Token
-    {
-        get { return Match(running: (x) => x.Token, finished: (x) => x.Token); }
-    }
-
     public DateTimeOffset StartTime
     {
         get { return Match(running: (x) => x.StartTime, finished: (x) => x.StartTime); }
@@ -45,9 +40,14 @@ public record class CopyFromNamespaceOperation : ModelBase
         get { return Match(running: (x) => x.Status, finished: (x) => x.Status); }
     }
 
-    public string Type
+    public string? Token
     {
-        get { return Match(running: (x) => x.Type, finished: (x) => x.Type); }
+        get { return Match<string?>(running: (x) => x.Token, finished: (x) => x.Token); }
+    }
+
+    public string? Type
+    {
+        get { return Match<string?>(running: (x) => x.Type, finished: (x) => x.Type); }
     }
 
     public CopyFromNamespaceOperation(Running value, JsonElement? element = null)
@@ -310,19 +310,6 @@ sealed class CopyFromNamespaceOperationConverter : JsonConverter<CopyFromNamespa
 public sealed record class Running : JsonModel
 {
     /// <summary>
-    /// The token to use when polling the operation.
-    /// </summary>
-    public required string Token
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("token");
-        }
-        init { this._rawData.Set("token", value); }
-    }
-
-    /// <summary>
     /// The time at which the operation started.
     /// </summary>
     public required DateTimeOffset StartTime
@@ -346,16 +333,24 @@ public sealed record class Running : JsonModel
     }
 
     /// <summary>
-    /// The kind of operation identified by the token.
+    /// The token to use when polling the operation.
     /// </summary>
-    public required string Type
+    public string? Token
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("type");
+            return this._rawData.GetNullableClass<string>("token");
         }
-        init { this._rawData.Set("type", value); }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("token", value);
+        }
     }
 
     /// <summary>
@@ -380,17 +375,38 @@ public sealed record class Running : JsonModel
         }
     }
 
+    /// <summary>
+    /// The kind of operation identified by the token.
+    /// </summary>
+    public string? Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("type");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("type", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.Token;
         _ = this.StartTime;
         if (!JsonElement.DeepEquals(this.Status, JsonSerializer.SerializeToElement("running")))
         {
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
-        _ = this.Type;
+        _ = this.Token;
         _ = this.Progress;
+        _ = this.Type;
     }
 
     public Running()
@@ -423,6 +439,13 @@ public sealed record class Running : JsonModel
     public static Running FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public Running(DateTimeOffset startTime)
+        : this()
+    {
+        this.StartTime = startTime;
     }
 }
 
