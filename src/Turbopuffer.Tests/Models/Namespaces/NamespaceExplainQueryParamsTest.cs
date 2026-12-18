@@ -30,6 +30,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
             GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
             IncludeAttributes = true,
             Limit = 0,
+            MaxDistance = 0,
             Offset = 0,
             RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
@@ -52,6 +53,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
         List<JsonElement> expectedGroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")];
         IncludeAttributes expectedIncludeAttributes = true;
         Limit expectedLimit = 0;
+        double expectedMaxDistance = 0;
         long expectedOffset = 0;
         JsonElement expectedRankBy = JsonSerializer.Deserialize<JsonElement>("{}");
         long expectedTopK = 0;
@@ -92,6 +94,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
         }
         Assert.Equal(expectedIncludeAttributes, parameters.IncludeAttributes);
         Assert.Equal(expectedLimit, parameters.Limit);
+        Assert.Equal(expectedMaxDistance, parameters.MaxDistance);
         Assert.Equal(expectedOffset, parameters.Offset);
         Assert.NotNull(parameters.RankBy);
         Assert.True(JsonElement.DeepEquals(expectedRankBy, parameters.RankBy.Value));
@@ -122,6 +125,8 @@ public class NamespaceExplainQueryParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("include_attributes"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawBodyData.ContainsKey("limit"));
+        Assert.Null(parameters.MaxDistance);
+        Assert.False(parameters.RawBodyData.ContainsKey("max_distance"));
         Assert.Null(parameters.Offset);
         Assert.False(parameters.RawBodyData.ContainsKey("offset"));
         Assert.Null(parameters.RankBy);
@@ -149,6 +154,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
             GroupBy = null,
             IncludeAttributes = null,
             Limit = null,
+            MaxDistance = null,
             Offset = null,
             RankBy = null,
             TopK = null,
@@ -173,6 +179,8 @@ public class NamespaceExplainQueryParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("include_attributes"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawBodyData.ContainsKey("limit"));
+        Assert.Null(parameters.MaxDistance);
+        Assert.False(parameters.RawBodyData.ContainsKey("max_distance"));
         Assert.Null(parameters.Offset);
         Assert.False(parameters.RawBodyData.ContainsKey("offset"));
         Assert.Null(parameters.RankBy);
@@ -221,6 +229,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
             GroupBy = [JsonSerializer.Deserialize<JsonElement>("{}")],
             IncludeAttributes = true,
             Limit = 0,
+            MaxDistance = 0,
             Offset = 0,
             RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
