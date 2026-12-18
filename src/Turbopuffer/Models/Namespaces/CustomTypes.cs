@@ -13,7 +13,23 @@ public abstract class AggregateBy
 
     public static AggregateByCount Count() => new AggregateByCount();
 
-    public static AggregateBySum Sum(string attr) => new AggregateBySum(attr);
+    public static AggregateBySum Sum(AggregateExpr attr) => new AggregateBySum(attr);
+
+    public static AggregateByAvg Avg(AggregateExpr attr) => new AggregateByAvg(attr);
+
+    public static AggregateByMin Min(AggregateExpr attr) => new AggregateByMin(attr);
+
+    public static AggregateByMax Max(AggregateExpr attr) => new AggregateByMax(attr);
+
+    public static AggregateByApproxPercentile ApproxPercentile(
+        AggregateExpr attr,
+        double quantile
+    ) => new AggregateByApproxPercentile(attr, quantile);
+
+    public static AggregateByDistinct Distinct(AggregateExpr attr) => new AggregateByDistinct(attr);
+
+    public static AggregateByCountDistinct CountDistinct(AggregateExpr attr) =>
+        new AggregateByCountDistinct(attr);
 
     public static AggregateByCountDeprecated Count(string attr) =>
         new AggregateByCountDeprecated(attr);
@@ -47,6 +63,36 @@ internal sealed class AggregateByJsonConverter : JsonConverter<AggregateBy>
 }
 
 [JsonConverter(typeof(AggregateByJsonConverter))]
+public sealed class AggregateByApproxPercentile(AggregateExpr attr, double quantile) : AggregateBy
+{
+    public AggregateExpr Attr { get; } = attr;
+    public double Quantile { get; } = quantile;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("ApproxPercentile");
+        JsonSerializer.Serialize(writer, this.Attr, options);
+        JsonSerializer.Serialize(writer, this.Quantile, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateByJsonConverter))]
+public sealed class AggregateByAvg(AggregateExpr attr) : AggregateBy
+{
+    public AggregateExpr Attr { get; } = attr;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Avg");
+        JsonSerializer.Serialize(writer, this.Attr, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateByJsonConverter))]
 public sealed class AggregateByCount : AggregateBy
 {
     internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
@@ -72,9 +118,65 @@ public sealed class AggregateByCountDeprecated(string attr) : AggregateBy
 }
 
 [JsonConverter(typeof(AggregateByJsonConverter))]
-public sealed class AggregateBySum(string attr) : AggregateBy
+public sealed class AggregateByCountDistinct(AggregateExpr attr) : AggregateBy
 {
-    public string Attr { get; } = attr;
+    public AggregateExpr Attr { get; } = attr;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("CountDistinct");
+        JsonSerializer.Serialize(writer, this.Attr, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateByJsonConverter))]
+public sealed class AggregateByDistinct(AggregateExpr attr) : AggregateBy
+{
+    public AggregateExpr Attr { get; } = attr;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Distinct");
+        JsonSerializer.Serialize(writer, this.Attr, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateByJsonConverter))]
+public sealed class AggregateByMax(AggregateExpr attr) : AggregateBy
+{
+    public AggregateExpr Attr { get; } = attr;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Max");
+        JsonSerializer.Serialize(writer, this.Attr, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateByJsonConverter))]
+public sealed class AggregateByMin(AggregateExpr attr) : AggregateBy
+{
+    public AggregateExpr Attr { get; } = attr;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Min");
+        JsonSerializer.Serialize(writer, this.Attr, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateByJsonConverter))]
+public sealed class AggregateBySum(AggregateExpr attr) : AggregateBy
+{
+    public AggregateExpr Attr { get; } = attr;
 
     internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
     {
@@ -83,6 +185,326 @@ public sealed class AggregateBySum(string attr) : AggregateBy
         JsonSerializer.Serialize(writer, this.Attr, options);
         writer.WriteEndArray();
     }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public abstract class AggregateExpr : AggregateExprOperand
+{
+    public static AggregateExprAttr Attr(string value) => new AggregateExprAttr(value);
+
+    public static AggregateExprDateTrunc DateTrunc(DateUnit f1, AggregateExpr f2) =>
+        new AggregateExprDateTrunc(f1, f2);
+
+    public static AggregateExprDatePart DatePart(DateUnit f1, AggregateExpr f2) =>
+        new AggregateExprDatePart(f1, f2);
+
+    public static AggregateExprAdd Add(AggregateExprOperand f1, AggregateExprOperand f2) =>
+        new AggregateExprAdd(f1, f2);
+
+    public static AggregateExprSub Sub(AggregateExprOperand f1, AggregateExprOperand f2) =>
+        new AggregateExprSub(f1, f2);
+
+    public static AggregateExprMul Mul(AggregateExprOperand f1, AggregateExprOperand f2) =>
+        new AggregateExprMul(f1, f2);
+
+    public static AggregateExprDiv Div(AggregateExprOperand f1, AggregateExprOperand f2) =>
+        new AggregateExprDiv(f1, f2);
+
+    public static AggregateExprLeast Least(AggregateExprOperand f1, AggregateExprOperand f2) =>
+        new AggregateExprLeast(f1, f2);
+
+    public static AggregateExprGreatest Greatest(
+        AggregateExprOperand f1,
+        AggregateExprOperand f2
+    ) => new AggregateExprGreatest(f1, f2);
+
+    public static AggregateExprCast Cast(NumericType f1, AggregateExpr f2) =>
+        new AggregateExprCast(f1, f2);
+
+    public static implicit operator AggregateExpr(string value) => new AggregateExprAttr(value);
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprRaw(JsonElement value) : AggregateExpr
+{
+    public JsonElement Value { get; } = value;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this.Value.WriteTo(writer);
+}
+
+internal sealed class AggregateExprJsonConverter : JsonConverter<AggregateExpr>
+{
+    public override bool CanConvert(Type typeToConvert) =>
+        typeof(AggregateExpr).IsAssignableFrom(typeToConvert);
+
+    public override AggregateExpr Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    ) => new AggregateExprRaw(JsonElement.ParseValue(ref reader));
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        AggregateExpr value,
+        JsonSerializerOptions options
+    ) => value.WriteJson(writer, options);
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprAdd(AggregateExprOperand f1, AggregateExprOperand f2)
+    : AggregateExpr
+{
+    public AggregateExprOperand F1 { get; } = f1;
+    public AggregateExprOperand F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Add");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprAttr(string value) : AggregateExpr
+{
+    public string Value { get; } = value;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStringValue(this.Value);
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprCast(NumericType f1, AggregateExpr f2) : AggregateExpr
+{
+    public NumericType F1 { get; } = f1;
+    public AggregateExpr F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Cast");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprDatePart(DateUnit f1, AggregateExpr f2) : AggregateExpr
+{
+    public DateUnit F1 { get; } = f1;
+    public AggregateExpr F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("DatePart");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprDateTrunc(DateUnit f1, AggregateExpr f2) : AggregateExpr
+{
+    public DateUnit F1 { get; } = f1;
+    public AggregateExpr F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("DateTrunc");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprDiv(AggregateExprOperand f1, AggregateExprOperand f2)
+    : AggregateExpr
+{
+    public AggregateExprOperand F1 { get; } = f1;
+    public AggregateExprOperand F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Div");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprGreatest(AggregateExprOperand f1, AggregateExprOperand f2)
+    : AggregateExpr
+{
+    public AggregateExprOperand F1 { get; } = f1;
+    public AggregateExprOperand F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Greatest");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprLeast(AggregateExprOperand f1, AggregateExprOperand f2)
+    : AggregateExpr
+{
+    public AggregateExprOperand F1 { get; } = f1;
+    public AggregateExprOperand F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Least");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprMul(AggregateExprOperand f1, AggregateExprOperand f2)
+    : AggregateExpr
+{
+    public AggregateExprOperand F1 { get; } = f1;
+    public AggregateExprOperand F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Mul");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(AggregateExprOperandJsonConverter))]
+public abstract class AggregateExprOperand
+{
+    internal abstract void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options);
+
+    public static AggregateExprOperandLiteral Literal(double value) =>
+        new AggregateExprOperandLiteral(value);
+
+    public static implicit operator AggregateExprOperand(string value) =>
+        new AggregateExprAttr(value);
+
+    public static implicit operator AggregateExprOperand(double value) =>
+        new AggregateExprOperandLiteral(value);
+}
+
+[JsonConverter(typeof(AggregateExprOperandJsonConverter))]
+public sealed class AggregateExprOperandRaw(JsonElement value) : AggregateExprOperand
+{
+    public JsonElement Value { get; } = value;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this.Value.WriteTo(writer);
+}
+
+internal sealed class AggregateExprOperandJsonConverter : JsonConverter<AggregateExprOperand>
+{
+    public override bool CanConvert(Type typeToConvert) =>
+        typeof(AggregateExprOperand).IsAssignableFrom(typeToConvert);
+
+    public override AggregateExprOperand Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    ) => new AggregateExprOperandRaw(JsonElement.ParseValue(ref reader));
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        AggregateExprOperand value,
+        JsonSerializerOptions options
+    ) => value.WriteJson(writer, options);
+}
+
+[JsonConverter(typeof(AggregateExprOperandJsonConverter))]
+public sealed class AggregateExprOperandLiteral(double value) : AggregateExprOperand
+{
+    public double Value { get; } = value;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteNumberValue(this.Value);
+    }
+}
+
+[JsonConverter(typeof(AggregateExprJsonConverter))]
+public sealed class AggregateExprSub(AggregateExprOperand f1, AggregateExprOperand f2)
+    : AggregateExpr
+{
+    public AggregateExprOperand F1 { get; } = f1;
+    public AggregateExprOperand F2 { get; } = f2;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        writer.WriteStartArray();
+        writer.WriteStringValue("Sub");
+        JsonSerializer.Serialize(writer, this.F1, options);
+        JsonSerializer.Serialize(writer, this.F2, options);
+        writer.WriteEndArray();
+    }
+}
+
+[JsonConverter(typeof(DateUnitJsonConverter))]
+public enum DateUnit
+{
+    SECOND,
+    MINUTE,
+    HOUR,
+    DAY,
+}
+
+internal sealed class DateUnitJsonConverter : JsonConverter<DateUnit>
+{
+    public override DateUnit Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    ) =>
+        reader.GetString() switch
+        {
+            "second" => DateUnit.SECOND,
+            "minute" => DateUnit.MINUTE,
+            "hour" => DateUnit.HOUR,
+            "day" => DateUnit.DAY,
+            var s => throw new JsonException($"Unknown DateUnit value: {s}"),
+        };
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        DateUnit value,
+        JsonSerializerOptions options
+    ) =>
+        writer.WriteStringValue(
+            value switch
+            {
+                DateUnit.SECOND => "second",
+                DateUnit.MINUTE => "minute",
+                DateUnit.HOUR => "hour",
+                DateUnit.DAY => "day",
+                _ => throw new JsonException($"Unknown DateUnit value: {value}"),
+            }
+        );
 }
 
 [JsonConverter(typeof(ExprJsonConverter))]
@@ -965,6 +1387,8 @@ public abstract class GroupBy
 
     public static GroupByExpr Expr(string name, GroupByFunction value) =>
         new GroupByExpr(name, value);
+
+    public static implicit operator GroupBy(string value) => new GroupByAttr(value);
 }
 
 [JsonConverter(typeof(GroupByJsonConverter))]
@@ -1027,6 +1451,9 @@ public abstract class GroupByFunction
 
     public static GroupByFunctionForEachUnique ForEachUnique(string attr) =>
         new GroupByFunctionForEachUnique(attr);
+
+    public static GroupByFunctionAggregateExpr AggregateExpr(AggregateExpr value) =>
+        new GroupByFunctionAggregateExpr(value);
 }
 
 [JsonConverter(typeof(GroupByFunctionJsonConverter))]
@@ -1057,6 +1484,17 @@ internal sealed class GroupByFunctionJsonConverter : JsonConverter<GroupByFuncti
 }
 
 [JsonConverter(typeof(GroupByFunctionJsonConverter))]
+public sealed class GroupByFunctionAggregateExpr(AggregateExpr value) : GroupByFunction
+{
+    public AggregateExpr Value { get; } = value;
+
+    internal override void WriteJson(Utf8JsonWriter writer, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(writer, this.Value, options);
+    }
+}
+
+[JsonConverter(typeof(GroupByFunctionJsonConverter))]
 public sealed class GroupByFunctionForEachUnique(string attr) : GroupByFunction
 {
     public string Attr { get; } = attr;
@@ -1068,6 +1506,45 @@ public sealed class GroupByFunctionForEachUnique(string attr) : GroupByFunction
         JsonSerializer.Serialize(writer, this.Attr, options);
         writer.WriteEndArray();
     }
+}
+
+[JsonConverter(typeof(NumericTypeJsonConverter))]
+public enum NumericType
+{
+    INT,
+    UINT,
+    FLOAT,
+}
+
+internal sealed class NumericTypeJsonConverter : JsonConverter<NumericType>
+{
+    public override NumericType Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    ) =>
+        reader.GetString() switch
+        {
+            "int" => NumericType.INT,
+            "uint" => NumericType.UINT,
+            "float" => NumericType.FLOAT,
+            var s => throw new JsonException($"Unknown NumericType value: {s}"),
+        };
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        NumericType value,
+        JsonSerializerOptions options
+    ) =>
+        writer.WriteStringValue(
+            value switch
+            {
+                NumericType.INT => "int",
+                NumericType.UINT => "uint",
+                NumericType.FLOAT => "float",
+                _ => throw new JsonException($"Unknown NumericType value: {value}"),
+            }
+        );
 }
 
 [JsonConverter(typeof(RankByJsonConverter))]
