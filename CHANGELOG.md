@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.15.0...v0.16.0) (2026-12-18)
+
+
+### Features
+
+* docs: add an error responses page ([6334c87](https://github.com/turbopuffer/turbopuffer-csharp/commit/6334c87ec7ea9b3cf1b9555fb0464a011026ed42))
+* tpuf-engine: report percentage progress in `copy_from_namespace` ([7eb1fd7](https://github.com/turbopuffer/turbopuffer-csharp/commit/7eb1fd7a4bbe7fbbfd6f91cc809649762cfe4d0f))
+
 ## [0.15.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.14.0...v0.15.0) (2026-12-15)
 
 
