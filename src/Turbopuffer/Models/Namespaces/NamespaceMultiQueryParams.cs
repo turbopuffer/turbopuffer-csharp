@@ -492,6 +492,28 @@ public sealed record class Query : JsonModel
     }
 
     /// <summary>
+    /// Maximum vector distance for returned results (inclusive). Documents with a
+    /// distance greater than `max_distance` are excluded. Supported only in v2 vector queries.
+    /// </summary>
+    public double? MaxDistance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("max_distance");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("max_distance", value);
+        }
+    }
+
+    /// <summary>
     /// Number of documents to skip before returning results. Supported only in v2
     /// queries with an explicit `rank_by` and `top_k` or `limit`.
     /// </summary>
@@ -566,6 +588,7 @@ public sealed record class Query : JsonModel
         _ = this.GroupBy;
         this.IncludeAttributes?.Validate();
         this.Limit?.Validate();
+        _ = this.MaxDistance;
         _ = this.Offset;
         _ = this.RankBy;
         _ = this.TopK;
