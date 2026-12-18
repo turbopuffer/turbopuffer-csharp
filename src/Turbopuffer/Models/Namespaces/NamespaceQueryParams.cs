@@ -248,8 +248,7 @@ public record class NamespaceQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// Maximum vector distance for returned results (inclusive). Documents with a
-    /// distance greater than `max_distance` are excluded. Supported only in v2 vector queries.
+    /// Maximum vector distance for returned results (inclusive). Only for vector `rank_by`.
     /// </summary>
     public double? MaxDistance
     {
