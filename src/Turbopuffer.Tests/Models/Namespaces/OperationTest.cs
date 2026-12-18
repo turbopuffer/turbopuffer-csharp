@@ -19,6 +19,7 @@ public class OperationTest : TestBase
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
         };
 
@@ -28,6 +29,7 @@ public class OperationTest : TestBase
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedProgress = "progress";
+        double expectedProgressPercent = 0;
         OperationResult expectedResult = new OperationResultSuccess(
             JsonSerializer.Deserialize<JsonElement>("{}")
         );
@@ -38,6 +40,7 @@ public class OperationTest : TestBase
         Assert.Equal(expectedType, model.Type);
         Assert.Equal(expectedFinishTime, model.FinishTime);
         Assert.Equal(expectedProgress, model.Progress);
+        Assert.Equal(expectedProgressPercent, model.ProgressPercent);
         Assert.Equal(expectedResult, model.Result);
     }
 
@@ -52,6 +55,7 @@ public class OperationTest : TestBase
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
         };
 
@@ -72,6 +76,7 @@ public class OperationTest : TestBase
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
         };
 
@@ -88,6 +93,7 @@ public class OperationTest : TestBase
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedProgress = "progress";
+        double expectedProgressPercent = 0;
         OperationResult expectedResult = new OperationResultSuccess(
             JsonSerializer.Deserialize<JsonElement>("{}")
         );
@@ -98,6 +104,7 @@ public class OperationTest : TestBase
         Assert.Equal(expectedType, deserialized.Type);
         Assert.Equal(expectedFinishTime, deserialized.FinishTime);
         Assert.Equal(expectedProgress, deserialized.Progress);
+        Assert.Equal(expectedProgressPercent, deserialized.ProgressPercent);
         Assert.Equal(expectedResult, deserialized.Result);
     }
 
@@ -112,6 +119,7 @@ public class OperationTest : TestBase
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
         };
 
@@ -133,6 +141,8 @@ public class OperationTest : TestBase
         Assert.False(model.RawData.ContainsKey("finish_time"));
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
         Assert.Null(model.Result);
         Assert.False(model.RawData.ContainsKey("result"));
     }
@@ -164,6 +174,7 @@ public class OperationTest : TestBase
             // Null should be interpreted as omitted for these properties
             FinishTime = null,
             Progress = null,
+            ProgressPercent = null,
             Result = null,
         };
 
@@ -171,6 +182,8 @@ public class OperationTest : TestBase
         Assert.False(model.RawData.ContainsKey("finish_time"));
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
         Assert.Null(model.Result);
         Assert.False(model.RawData.ContainsKey("result"));
     }
@@ -188,6 +201,7 @@ public class OperationTest : TestBase
             // Null should be interpreted as omitted for these properties
             FinishTime = null,
             Progress = null,
+            ProgressPercent = null,
             Result = null,
         };
 
@@ -205,6 +219,7 @@ public class OperationTest : TestBase
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
+            ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
         };
 

@@ -15,6 +15,7 @@ public class CopyFromNamespaceOperationTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Token = "token",
             Progress = "progress",
+            ProgressPercent = 0,
             Type = "type",
         };
         value.Validate();
@@ -70,6 +71,7 @@ public class CopyFromNamespaceOperationTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Token = "token",
             Progress = "progress",
+            ProgressPercent = 0,
             Type = "type",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -140,6 +142,7 @@ public class RunningTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Token = "token",
             Progress = "progress",
+            ProgressPercent = 0,
             Type = "type",
         };
 
@@ -147,12 +150,14 @@ public class RunningTest : TestBase
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedToken = "token";
         string expectedProgress = "progress";
+        double expectedProgressPercent = 0;
         string expectedType = "type";
 
         Assert.Equal(expectedStartTime, model.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, model.Status));
         Assert.Equal(expectedToken, model.Token);
         Assert.Equal(expectedProgress, model.Progress);
+        Assert.Equal(expectedProgressPercent, model.ProgressPercent);
         Assert.Equal(expectedType, model.Type);
     }
 
@@ -164,6 +169,7 @@ public class RunningTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Token = "token",
             Progress = "progress",
+            ProgressPercent = 0,
             Type = "type",
         };
 
@@ -181,6 +187,7 @@ public class RunningTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Token = "token",
             Progress = "progress",
+            ProgressPercent = 0,
             Type = "type",
         };
 
@@ -195,12 +202,14 @@ public class RunningTest : TestBase
         JsonElement expectedStatus = JsonSerializer.SerializeToElement("running");
         string expectedToken = "token";
         string expectedProgress = "progress";
+        double expectedProgressPercent = 0;
         string expectedType = "type";
 
         Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.True(JsonElement.DeepEquals(expectedStatus, deserialized.Status));
         Assert.Equal(expectedToken, deserialized.Token);
         Assert.Equal(expectedProgress, deserialized.Progress);
+        Assert.Equal(expectedProgressPercent, deserialized.ProgressPercent);
         Assert.Equal(expectedType, deserialized.Type);
     }
 
@@ -212,6 +221,7 @@ public class RunningTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Token = "token",
             Progress = "progress",
+            ProgressPercent = 0,
             Type = "type",
         };
 
@@ -227,6 +237,8 @@ public class RunningTest : TestBase
         Assert.False(model.RawData.ContainsKey("token"));
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
         Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
     }
@@ -249,6 +261,7 @@ public class RunningTest : TestBase
             // Null should be interpreted as omitted for these properties
             Token = null,
             Progress = null,
+            ProgressPercent = null,
             Type = null,
         };
 
@@ -256,6 +269,8 @@ public class RunningTest : TestBase
         Assert.False(model.RawData.ContainsKey("token"));
         Assert.Null(model.Progress);
         Assert.False(model.RawData.ContainsKey("progress"));
+        Assert.Null(model.ProgressPercent);
+        Assert.False(model.RawData.ContainsKey("progress_percent"));
         Assert.Null(model.Type);
         Assert.False(model.RawData.ContainsKey("type"));
     }
@@ -270,6 +285,7 @@ public class RunningTest : TestBase
             // Null should be interpreted as omitted for these properties
             Token = null,
             Progress = null,
+            ProgressPercent = null,
             Type = null,
         };
 
@@ -284,6 +300,7 @@ public class RunningTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Token = "token",
             Progress = "progress",
+            ProgressPercent = 0,
             Type = "type",
         };
 

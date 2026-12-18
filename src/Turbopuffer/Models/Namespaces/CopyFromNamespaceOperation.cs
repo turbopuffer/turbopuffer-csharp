@@ -376,6 +376,28 @@ public sealed record class Running : JsonModel
     }
 
     /// <summary>
+    /// A best-effort estimation of the percentage of work completed, from 0 to 100.
+    /// May not be present.
+    /// </summary>
+    public double? ProgressPercent
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("progress_percent");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("progress_percent", value);
+        }
+    }
+
+    /// <summary>
     /// The kind of operation identified by the token.
     /// </summary>
     public string? Type
@@ -406,6 +428,7 @@ public sealed record class Running : JsonModel
         }
         _ = this.Token;
         _ = this.Progress;
+        _ = this.ProgressPercent;
         _ = this.Type;
     }
 

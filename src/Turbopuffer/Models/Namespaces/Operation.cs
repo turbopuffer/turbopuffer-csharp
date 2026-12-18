@@ -111,6 +111,29 @@ public sealed record class Operation : JsonModel
     }
 
     /// <summary>
+    /// An estimate of the percentage of work completed, from 0 to 100. Only some
+    /// running operations report this field. Check `status` to determine whether
+    /// the operation has finished.
+    /// </summary>
+    public double? ProgressPercent
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("progress_percent");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("progress_percent", value);
+        }
+    }
+
+    /// <summary>
     /// The result of the operation. Only included when polling a finished operation
     /// by token.
     /// </summary>
@@ -141,6 +164,7 @@ public sealed record class Operation : JsonModel
         _ = this.Type;
         _ = this.FinishTime;
         _ = this.Progress;
+        _ = this.ProgressPercent;
         this.Result?.Validate();
     }
 

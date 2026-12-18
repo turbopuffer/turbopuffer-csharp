@@ -24,6 +24,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    ProgressPercent = 0,
                     Result = new OperationResultSuccess(
                         JsonSerializer.Deserialize<JsonElement>("{}")
                     ),
@@ -42,6 +43,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 Type = "type",
                 FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Progress = "progress",
+                ProgressPercent = 0,
                 Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
             },
         ];
@@ -70,6 +72,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    ProgressPercent = 0,
                     Result = new OperationResultSuccess(
                         JsonSerializer.Deserialize<JsonElement>("{}")
                     ),
@@ -102,6 +105,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    ProgressPercent = 0,
                     Result = new OperationResultSuccess(
                         JsonSerializer.Deserialize<JsonElement>("{}")
                     ),
@@ -127,6 +131,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                 Type = "type",
                 FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Progress = "progress",
+                ProgressPercent = 0,
                 Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
             },
         ];
@@ -155,6 +160,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    ProgressPercent = 0,
                     Result = new OperationResultSuccess(
                         JsonSerializer.Deserialize<JsonElement>("{}")
                     ),
@@ -181,6 +187,7 @@ public class NamespaceOperationsPageResponseTest : TestBase
                     Type = "type",
                     FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Progress = "progress",
+                    ProgressPercent = 0,
                     Result = new OperationResultSuccess(
                         JsonSerializer.Deserialize<JsonElement>("{}")
                     ),

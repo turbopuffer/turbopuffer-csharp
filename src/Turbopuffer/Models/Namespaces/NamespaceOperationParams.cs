@@ -10,7 +10,7 @@ namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
 /// Retrieve the current status of an asynchronous operation and its result once
-/// it finishes. See https://turbopuffer.com/docs/operations.
+/// it finishes. Requires an API key with the `read` role. See https://turbopuffer.com/docs/operations.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
