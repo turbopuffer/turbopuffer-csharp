@@ -76,7 +76,7 @@ public interface ITurbopufferClient : IDisposable
     INamespaceService Namespace(string @namespace);
 
     /// <summary>
-    /// List namespaces.
+    /// List namespaces. See https://turbopuffer.com/docs/namespaces.
     /// </summary>
     Task<ClientNamespacesPage> Namespaces(
         ClientNamespacesParams? parameters = null,

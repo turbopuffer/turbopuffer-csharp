@@ -34,7 +34,7 @@ public sealed record class Columns : JsonModel
     }
 
     /// <summary>
-    /// The vector embeddings of the documents.
+    /// The vector embeddings of the documents, one per document.
     /// </summary>
     public Vector? Vector
     {
@@ -107,7 +107,7 @@ class ColumnsFromRaw : IFromRawJson<Columns>
 }
 
 /// <summary>
-/// The vector embeddings of the documents.
+/// The vector embeddings of the documents, one per document.
 /// </summary>
 [JsonConverter(typeof(VectorConverter))]
 public record class Vector : ModelBase

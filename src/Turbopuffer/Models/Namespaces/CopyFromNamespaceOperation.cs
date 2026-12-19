@@ -356,6 +356,28 @@ public sealed record class Running : JsonModel
         }
     }
 
+    /// <summary>
+    /// A best-effort estimation of the percentage of work completed, from 0 to 100.
+    /// May not be present.
+    /// </summary>
+    public double? ProgressPercent
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("progress_percent");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("progress_percent", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -365,6 +387,7 @@ public sealed record class Running : JsonModel
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
         _ = this.Progress;
+        _ = this.ProgressPercent;
     }
 
     public Running()

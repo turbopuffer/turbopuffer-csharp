@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using Turbopuffer.Exceptions;
 using Turbopuffer.Models.Namespaces;
@@ -29,6 +30,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Tokenizer>(),
             new ApiEnumConverter<string, VectorEncoding>(),
         },
+        // Bodies are sent as application/json over HTTP, never embedded in HTML, so
+        // HTML-sensitive characters (and `+`, which the default encoder escapes as
+        // `\u002B`) don't need escaping. Relaxed escaping still produces valid JSON.
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 
     internal static readonly JsonSerializerOptions ToStringSerializerOptions = new(

@@ -3,14 +3,16 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using Turbopuffer.Core;
 
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Evaluate recall.
+/// Evaluate recall. Runs a sample of approximate nearest neighbor (ANN) searches
+/// alongside exhaustive searches for the same query vectors, and reports how many
+/// of the true nearest neighbors the ANN searches found. See https://turbopuffer.com/docs/recall.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -69,7 +71,8 @@ public record class NamespaceRecallParams : ParamsBase
     }
 
     /// <summary>
-    /// The number of searches to run.
+    /// The number of searches to run. Defaults to 25 when `rank_by` is omitted. When
+    /// `rank_by` is set, omit `num` or set it to 1.
     /// </summary>
     public long? Num
     {
@@ -234,11 +237,15 @@ public record class NamespaceRecallParams : ParamsBase
 
     internal override HttpContent? BodyContent()
     {
-        return new StringContent(
-            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        );
+        return new ByteArrayContent(
+            JsonSerializer.SerializeToUtf8Bytes(this.RawBodyData, ModelBase.SerializerOptions)
+        )
+        {
+            Headers =
+            {
+                ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" },
+            },
+        };
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)

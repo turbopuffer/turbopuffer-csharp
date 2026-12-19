@@ -9,7 +9,7 @@ using Turbopuffer.Core;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// Get metadata about a namespace.
+/// Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
