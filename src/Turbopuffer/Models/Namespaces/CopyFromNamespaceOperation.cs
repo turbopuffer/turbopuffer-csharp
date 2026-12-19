@@ -40,6 +40,16 @@ public record class CopyFromNamespaceOperation : ModelBase
         get { return Match(running: (x) => x.Status, finished: (x) => x.Status); }
     }
 
+    public string? Token
+    {
+        get { return Match<string?>(running: (x) => x.Token, finished: (x) => x.Token); }
+    }
+
+    public string? Type
+    {
+        get { return Match<string?>(running: (x) => x.Type, finished: (x) => x.Type); }
+    }
+
     public CopyFromNamespaceOperation(Running value, JsonElement? element = null)
     {
         this.Value = value;
@@ -323,6 +333,27 @@ public sealed record class Running : JsonModel
     }
 
     /// <summary>
+    /// The token to use when polling the operation.
+    /// </summary>
+    public string? Token
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("token");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("token", value);
+        }
+    }
+
+    /// <summary>
     /// A freeform description of the operation's progress. May be absent, and its
     /// format may change.
     /// </summary>
@@ -366,6 +397,27 @@ public sealed record class Running : JsonModel
         }
     }
 
+    /// <summary>
+    /// The kind of operation. Always copy_from_namespace for copies.
+    /// </summary>
+    public string? Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("type");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("type", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -374,8 +426,10 @@ public sealed record class Running : JsonModel
         {
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
+        _ = this.Token;
         _ = this.Progress;
         _ = this.ProgressPercent;
+        _ = this.Type;
     }
 
     public Running()
@@ -480,6 +534,48 @@ public sealed record class Finished : JsonModel
         init { this._rawData.Set("status", value); }
     }
 
+    /// <summary>
+    /// The token to use when polling the operation.
+    /// </summary>
+    public string? Token
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("token");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("token", value);
+        }
+    }
+
+    /// <summary>
+    /// The kind of operation. Always copy_from_namespace for copies.
+    /// </summary>
+    public string? Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("type");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("type", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -490,6 +586,8 @@ public sealed record class Finished : JsonModel
         {
             throw new TurbopufferInvalidDataException("Invalid value given for constant");
         }
+        _ = this.Token;
+        _ = this.Type;
     }
 
     public Finished()
