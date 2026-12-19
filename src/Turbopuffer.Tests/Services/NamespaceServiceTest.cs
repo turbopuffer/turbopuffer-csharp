@@ -18,6 +18,28 @@ public class NamespaceServiceTest : TestBase
     }
 
     [Fact(Skip = "Mock server tests are disabled")]
+    public async Task CancelCopyFrom_Works()
+    {
+        var operationCancellation = await this.client.Namespaces1.CancelCopyFrom(
+            "token",
+            new() { Namespace = "namespace" },
+            TestContext.Current.CancellationToken
+        );
+        operationCancellation.Validate();
+    }
+
+    [Fact(Skip = "Mock server tests are disabled")]
+    public async Task CancelOperation_Works()
+    {
+        var operationCancellation = await this.client.Namespaces1.CancelOperation(
+            "token",
+            new() { Namespace = "namespace" },
+            TestContext.Current.CancellationToken
+        );
+        operationCancellation.Validate();
+    }
+
+    [Fact(Skip = "Mock server tests are disabled")]
     public async Task CopyFrom_Works()
     {
         var response = await this.client.Namespaces1.CopyFrom(
