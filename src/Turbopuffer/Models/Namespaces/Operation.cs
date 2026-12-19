@@ -29,19 +29,6 @@ public sealed record class Operation : JsonModel
     }
 
     /// <summary>
-    /// The time at which the operation started.
-    /// </summary>
-    public required DateTimeOffset StartTime
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<DateTimeOffset>("start_time");
-        }
-        init { this._rawData.Set("start_time", value); }
-    }
-
-    /// <summary>
     /// The last recorded status. Finished operations may have succeeded or failed.
     /// </summary>
     public required ApiEnum<string, OperationStatus> Status
@@ -55,7 +42,8 @@ public sealed record class Operation : JsonModel
     }
 
     /// <summary>
-    /// The kind of operation, such as copy_from_namespace or recall.
+    /// The kind of operation, such as copy_from_namespace or recall. New types may
+    /// be added in the future.
     /// </summary>
     public required string Type
     {
@@ -155,17 +143,38 @@ public sealed record class Operation : JsonModel
         }
     }
 
+    /// <summary>
+    /// The time at which the operation started.
+    /// </summary>
+    public DateTimeOffset? StartTime
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("start_time");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("start_time", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.Token;
-        _ = this.StartTime;
         this.Status.Validate();
         _ = this.Type;
         _ = this.FinishTime;
         _ = this.Progress;
         _ = this.ProgressPercent;
         this.Result?.Validate();
+        _ = this.StartTime;
     }
 
     public Operation() { }

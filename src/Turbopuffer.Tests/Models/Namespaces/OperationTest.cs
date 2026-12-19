@@ -14,17 +14,16 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
             ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string expectedToken = "token";
-        DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, OperationStatus> expectedStatus = OperationStatus.Running;
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -33,15 +32,16 @@ public class OperationTest : TestBase
         OperationResult expectedResult = new OperationResultSuccess(
             JsonSerializer.Deserialize<JsonElement>("{}")
         );
+        DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
         Assert.Equal(expectedToken, model.Token);
-        Assert.Equal(expectedStartTime, model.StartTime);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedType, model.Type);
         Assert.Equal(expectedFinishTime, model.FinishTime);
         Assert.Equal(expectedProgress, model.Progress);
         Assert.Equal(expectedProgressPercent, model.ProgressPercent);
         Assert.Equal(expectedResult, model.Result);
+        Assert.Equal(expectedStartTime, model.StartTime);
     }
 
     [Fact]
@@ -50,13 +50,13 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
             ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -71,13 +71,13 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
             ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -88,7 +88,6 @@ public class OperationTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedToken = "token";
-        DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, OperationStatus> expectedStatus = OperationStatus.Running;
         string expectedType = "type";
         DateTimeOffset expectedFinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -97,15 +96,16 @@ public class OperationTest : TestBase
         OperationResult expectedResult = new OperationResultSuccess(
             JsonSerializer.Deserialize<JsonElement>("{}")
         );
+        DateTimeOffset expectedStartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
         Assert.Equal(expectedToken, deserialized.Token);
-        Assert.Equal(expectedStartTime, deserialized.StartTime);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedType, deserialized.Type);
         Assert.Equal(expectedFinishTime, deserialized.FinishTime);
         Assert.Equal(expectedProgress, deserialized.Progress);
         Assert.Equal(expectedProgressPercent, deserialized.ProgressPercent);
         Assert.Equal(expectedResult, deserialized.Result);
+        Assert.Equal(expectedStartTime, deserialized.StartTime);
     }
 
     [Fact]
@@ -114,13 +114,13 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
             ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -132,7 +132,6 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
         };
@@ -145,6 +144,8 @@ public class OperationTest : TestBase
         Assert.False(model.RawData.ContainsKey("progress_percent"));
         Assert.Null(model.Result);
         Assert.False(model.RawData.ContainsKey("result"));
+        Assert.Null(model.StartTime);
+        Assert.False(model.RawData.ContainsKey("start_time"));
     }
 
     [Fact]
@@ -153,7 +154,6 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
         };
@@ -167,7 +167,6 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
 
@@ -176,6 +175,7 @@ public class OperationTest : TestBase
             Progress = null,
             ProgressPercent = null,
             Result = null,
+            StartTime = null,
         };
 
         Assert.Null(model.FinishTime);
@@ -186,6 +186,8 @@ public class OperationTest : TestBase
         Assert.False(model.RawData.ContainsKey("progress_percent"));
         Assert.Null(model.Result);
         Assert.False(model.RawData.ContainsKey("result"));
+        Assert.Null(model.StartTime);
+        Assert.False(model.RawData.ContainsKey("start_time"));
     }
 
     [Fact]
@@ -194,7 +196,6 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
 
@@ -203,6 +204,7 @@ public class OperationTest : TestBase
             Progress = null,
             ProgressPercent = null,
             Result = null,
+            StartTime = null,
         };
 
         model.Validate();
@@ -214,13 +216,13 @@ public class OperationTest : TestBase
         var model = new Operation
         {
             Token = "token",
-            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = OperationStatus.Running,
             Type = "type",
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Progress = "progress",
             ProgressPercent = 0,
             Result = new OperationResultSuccess(JsonSerializer.Deserialize<JsonElement>("{}")),
+            StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Operation copied = new(model);

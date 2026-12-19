@@ -30,7 +30,7 @@ public sealed record class NamespaceOperationsPageResponse : JsonModel
     }
 
     /// <summary>
-    /// The operations on this page, in ascending order of start time.
+    /// The operations on this page, in order of start time.
     /// </summary>
     public required IReadOnlyList<Operation> Operations
     {

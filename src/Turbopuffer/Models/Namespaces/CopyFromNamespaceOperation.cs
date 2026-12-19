@@ -398,7 +398,7 @@ public sealed record class Running : JsonModel
     }
 
     /// <summary>
-    /// The kind of operation identified by the token.
+    /// The kind of operation. Always copy_from_namespace for copies.
     /// </summary>
     public string? Type
     {
@@ -556,7 +556,7 @@ public sealed record class Finished : JsonModel
     }
 
     /// <summary>
-    /// The kind of operation identified by the token.
+    /// The kind of operation. Always copy_from_namespace for copies.
     /// </summary>
     public string? Type
     {
