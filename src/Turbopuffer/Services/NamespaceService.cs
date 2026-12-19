@@ -120,6 +120,42 @@ public sealed class NamespaceService : INamespaceService
     }
 
     /// <inheritdoc/>
+    public async Task<Operation> Operation(
+        NamespaceOperationParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Operation(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Operation> Operation(
+        string token,
+        NamespaceOperationParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Operation(parameters with { Token = token }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<NamespaceOperationsPage> Operations(
+        NamespaceOperationsParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Operations(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
     public async Task<CopyFromNamespaceOperation> PollCopyFrom(
         NamespacePollCopyFromParams parameters,
         CancellationToken cancellationToken = default
@@ -506,6 +542,96 @@ public sealed class NamespaceServiceWithRawResponse : INamespaceServiceWithRawRe
                     deserializedResponse.Validate();
                 }
                 return deserializedResponse;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Operation>> Operation(
+        NamespaceOperationParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters = parameters with
+        {
+            Namespace = parameters.Namespace ?? this._client.DefaultNamespace,
+        };
+
+        if (parameters.Namespace == null)
+        {
+            throw new TurbopufferInvalidDataException("'parameters.Namespace' cannot be null");
+        }
+        if (parameters.Token == null)
+        {
+            throw new TurbopufferInvalidDataException("'parameters.Token' cannot be null");
+        }
+
+        HttpRequest<NamespaceOperationParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var operation = await response.Deserialize<Operation>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    operation.Validate();
+                }
+                return operation;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Operation>> Operation(
+        string token,
+        NamespaceOperationParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Operation(parameters with { Token = token }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<NamespaceOperationsPage>> Operations(
+        NamespaceOperationsParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters = parameters with
+        {
+            Namespace = parameters.Namespace ?? this._client.DefaultNamespace,
+        };
+
+        if (parameters.Namespace == null)
+        {
+            throw new TurbopufferInvalidDataException("'parameters.Namespace' cannot be null");
+        }
+
+        HttpRequest<NamespaceOperationsParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var page = await response
+                    .Deserialize<NamespaceOperationsPageResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    page.Validate();
+                }
+                return new NamespaceOperationsPage(this, parameters, page);
             }
         );
     }
