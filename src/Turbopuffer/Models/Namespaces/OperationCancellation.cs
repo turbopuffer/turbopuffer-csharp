@@ -10,10 +10,10 @@ using Turbopuffer.Exceptions;
 namespace Turbopuffer.Models.Namespaces;
 
 /// <summary>
-/// The response to a request to cancel a copy.
+/// The response to a request to cancel an asynchronous operation.
 /// </summary>
-[JsonConverter(typeof(CopyFromNamespaceCancellationConverter))]
-public record class CopyFromNamespaceCancellation : ModelBase
+[JsonConverter(typeof(OperationCancellationConverter))]
+public record class OperationCancellation : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -30,19 +30,19 @@ public record class CopyFromNamespaceCancellation : ModelBase
         }
     }
 
-    public CopyFromNamespaceCancellation(Accepted value, JsonElement? element = null)
+    public OperationCancellation(Accepted value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public CopyFromNamespaceCancellation(Finished value, JsonElement? element = null)
+    public OperationCancellation(OperationCancellationFinished value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public CopyFromNamespaceCancellation(JsonElement element)
+    public OperationCancellation(JsonElement element)
     {
         this._element = element;
     }
@@ -70,22 +70,22 @@ public record class CopyFromNamespaceCancellation : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Finished"/>.
+    /// type <see cref="OperationCancellationFinished"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickFinished(out var value)) {
-    ///     // `value` is of type `Finished`
+    ///     // `value` is of type `OperationCancellationFinished`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickFinished([NotNullWhen(true)] out Finished? value)
+    public bool TryPickFinished([NotNullWhen(true)] out OperationCancellationFinished? value)
     {
-        value = this.Value as Finished;
+        value = this.Value as OperationCancellationFinished;
         return value != null;
     }
 
@@ -104,24 +104,24 @@ public record class CopyFromNamespaceCancellation : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (Accepted value) =&gt; {...},
-    ///     (Finished value) =&gt; {...}
+    ///     (OperationCancellationFinished value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
-    public void Switch(Action<Accepted> accepted, Action<Finished> finished)
+    public void Switch(Action<Accepted> accepted, Action<OperationCancellationFinished> finished)
     {
         switch (this.Value)
         {
             case Accepted value:
                 accepted(value);
                 break;
-            case Finished value:
+            case OperationCancellationFinished value:
                 finished(value);
                 break;
             default:
                 throw new TurbopufferInvalidDataException(
-                    "Data did not match any variant of CopyFromNamespaceCancellation"
+                    "Data did not match any variant of OperationCancellation"
                 );
         }
     }
@@ -142,26 +142,27 @@ public record class CopyFromNamespaceCancellation : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (Accepted value) =&gt; {...},
-    ///     (Finished value) =&gt; {...}
+    ///     (OperationCancellationFinished value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
-    public T Match<T>(Func<Accepted, T> accepted, Func<Finished, T> finished)
+    public T Match<T>(Func<Accepted, T> accepted, Func<OperationCancellationFinished, T> finished)
     {
         return this.Value switch
         {
             Accepted value => accepted(value),
-            Finished value => finished(value),
+            OperationCancellationFinished value => finished(value),
             _ => throw new TurbopufferInvalidDataException(
-                "Data did not match any variant of CopyFromNamespaceCancellation"
+                "Data did not match any variant of OperationCancellation"
             ),
         };
     }
 
-    public static implicit operator CopyFromNamespaceCancellation(Accepted value) => new(value);
+    public static implicit operator OperationCancellation(Accepted value) => new(value);
 
-    public static implicit operator CopyFromNamespaceCancellation(Finished value) => new(value);
+    public static implicit operator OperationCancellation(OperationCancellationFinished value) =>
+        new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -178,13 +179,13 @@ public record class CopyFromNamespaceCancellation : ModelBase
         if (this.Value == null)
         {
             throw new TurbopufferInvalidDataException(
-                "Data did not match any variant of CopyFromNamespaceCancellation"
+                "Data did not match any variant of OperationCancellation"
             );
         }
         this.Switch((accepted) => accepted.Validate(), (finished) => finished.Validate());
     }
 
-    public virtual bool Equals(CopyFromNamespaceCancellation? other) =>
+    public virtual bool Equals(OperationCancellation? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -205,15 +206,15 @@ public record class CopyFromNamespaceCancellation : ModelBase
         return this.Value switch
         {
             Accepted _ => 0,
-            Finished _ => 1,
+            OperationCancellationFinished _ => 1,
             _ => -1,
         };
     }
 }
 
-sealed class CopyFromNamespaceCancellationConverter : JsonConverter<CopyFromNamespaceCancellation>
+sealed class OperationCancellationConverter : JsonConverter<OperationCancellation>
 {
-    public override CopyFromNamespaceCancellation? Read(
+    public override OperationCancellation? Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
@@ -222,7 +223,10 @@ sealed class CopyFromNamespaceCancellationConverter : JsonConverter<CopyFromName
         var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
         try
         {
-            var deserialized = JsonSerializer.Deserialize<Finished>(element, options);
+            var deserialized = JsonSerializer.Deserialize<OperationCancellationFinished>(
+                element,
+                options
+            );
             if (deserialized != null)
             {
                 deserialized.Validate();
@@ -253,7 +257,7 @@ sealed class CopyFromNamespaceCancellationConverter : JsonConverter<CopyFromName
 
     public override void Write(
         Utf8JsonWriter writer,
-        CopyFromNamespaceCancellation value,
+        OperationCancellation value,
         JsonSerializerOptions options
     )
     {
@@ -268,7 +272,7 @@ sealed class CopyFromNamespaceCancellationConverter : JsonConverter<CopyFromName
 public sealed record class Accepted : JsonModel
 {
     /// <summary>
-    /// The original copy token. Use it to poll for the final result.
+    /// The original operation token. Use it to poll for the final result.
     /// </summary>
     public required string Token
     {
@@ -329,14 +333,14 @@ class AcceptedFromRaw : IFromRawJson<Accepted>
 }
 
 /// <summary>
-/// The copy had already finished (HTTP 200).
+/// The operation has already finished (HTTP 200).
 /// </summary>
-[JsonConverter(typeof(FinishedConverter))]
-public record class Finished
+[JsonConverter(typeof(OperationCancellationFinishedConverter))]
+public record class OperationCancellationFinished
 {
     public JsonElement Element { get; private init; }
 
-    public Finished()
+    public OperationCancellationFinished()
     {
         Element = JsonSerializer.Deserialize<JsonElement>(
             """
@@ -347,7 +351,7 @@ public record class Finished
         );
     }
 
-    internal Finished(JsonElement element)
+    internal OperationCancellationFinished(JsonElement element)
     {
         Element = element;
     }
@@ -363,9 +367,11 @@ public record class Finished
     /// </summary>
     public void Validate()
     {
-        if (this != new Finished())
+        if (this != new OperationCancellationFinished())
         {
-            throw new TurbopufferInvalidDataException("Invalid value given for 'Finished'");
+            throw new TurbopufferInvalidDataException(
+                "Invalid value given for 'OperationCancellationFinished'"
+            );
         }
     }
 
@@ -374,7 +380,7 @@ public record class Finished
         return 0;
     }
 
-    public virtual bool Equals(Finished? other)
+    public virtual bool Equals(OperationCancellationFinished? other)
     {
         if (other == null)
         {
@@ -385,9 +391,9 @@ public record class Finished
     }
 }
 
-class FinishedConverter : JsonConverter<Finished>
+class OperationCancellationFinishedConverter : JsonConverter<OperationCancellationFinished>
 {
-    public override Finished? Read(
+    public override OperationCancellationFinished? Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
@@ -396,7 +402,11 @@ class FinishedConverter : JsonConverter<Finished>
         return new(JsonSerializer.Deserialize<JsonElement>(ref reader, options));
     }
 
-    public override void Write(Utf8JsonWriter writer, Finished value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        OperationCancellationFinished value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(writer, value.Element, options);
     }

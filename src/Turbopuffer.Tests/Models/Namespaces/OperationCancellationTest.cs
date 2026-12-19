@@ -5,28 +5,28 @@ using Turbopuffer.Models.Namespaces;
 
 namespace Turbopuffer.Tests.Models.Namespaces;
 
-public class CopyFromNamespaceCancellationTest : TestBase
+public class OperationCancellationTest : TestBase
 {
     [Fact]
     public void AcceptedValidationWorks()
     {
-        CopyFromNamespaceCancellation value = new Accepted("token");
+        OperationCancellation value = new Accepted("token");
         value.Validate();
     }
 
     [Fact]
     public void FinishedValidationWorks()
     {
-        CopyFromNamespaceCancellation value = new Finished();
+        OperationCancellation value = new OperationCancellationFinished();
         value.Validate();
     }
 
     [Fact]
     public void AcceptedSerializationRoundtripWorks()
     {
-        CopyFromNamespaceCancellation value = new Accepted("token");
+        OperationCancellation value = new Accepted("token");
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceCancellation>(
+        var deserialized = JsonSerializer.Deserialize<OperationCancellation>(
             element,
             ModelBase.SerializerOptions
         );
@@ -37,9 +37,9 @@ public class CopyFromNamespaceCancellationTest : TestBase
     [Fact]
     public void FinishedSerializationRoundtripWorks()
     {
-        CopyFromNamespaceCancellation value = new Finished();
+        OperationCancellation value = new OperationCancellationFinished();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceCancellation>(
+        var deserialized = JsonSerializer.Deserialize<OperationCancellation>(
             element,
             ModelBase.SerializerOptions
         );
@@ -107,19 +107,19 @@ public class AcceptedTest : TestBase
     }
 }
 
-public class FinishedTest : TestBase
+public class OperationCancellationFinishedTest : TestBase
 {
     [Fact]
     public void DefaultValidation_Works()
     {
-        var constant = new Finished();
+        var constant = new OperationCancellationFinished();
         constant.Validate();
     }
 
     [Fact]
     public void ValidConstantValidation_Works()
     {
-        var constant = JsonSerializer.Deserialize<Finished>(
+        var constant = JsonSerializer.Deserialize<OperationCancellationFinished>(
             JsonSerializer.Deserialize<JsonElement>(
                 """
                 {
@@ -137,7 +137,7 @@ public class FinishedTest : TestBase
     [Fact]
     public void InvalidConstantValidationThrows_Works()
     {
-        var constant = JsonSerializer.Deserialize<Finished>(
+        var constant = JsonSerializer.Deserialize<OperationCancellationFinished>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
@@ -149,9 +149,9 @@ public class FinishedTest : TestBase
     [Fact]
     public void DefaultRoundtrip_Works()
     {
-        var constant = new Finished();
+        var constant = new OperationCancellationFinished();
         string element = JsonSerializer.Serialize(constant, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Finished>(
+        var deserialized = JsonSerializer.Deserialize<OperationCancellationFinished>(
             element,
             ModelBase.SerializerOptions
         );
@@ -162,7 +162,7 @@ public class FinishedTest : TestBase
     [Fact]
     public void ValidConstantRoundtrip_Works()
     {
-        var constant = JsonSerializer.Deserialize<Finished>(
+        var constant = JsonSerializer.Deserialize<OperationCancellationFinished>(
             JsonSerializer.Deserialize<JsonElement>(
                 """
                 {
@@ -173,7 +173,7 @@ public class FinishedTest : TestBase
             ModelBase.SerializerOptions
         );
         string element = JsonSerializer.Serialize(constant, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Finished>(
+        var deserialized = JsonSerializer.Deserialize<OperationCancellationFinished>(
             element,
             ModelBase.SerializerOptions
         );
@@ -184,12 +184,12 @@ public class FinishedTest : TestBase
     [Fact]
     public void InvalidConstantRoundtrip_Works()
     {
-        var constant = JsonSerializer.Deserialize<Finished>(
+        var constant = JsonSerializer.Deserialize<OperationCancellationFinished>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
         string element = JsonSerializer.Serialize(constant, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Finished>(
+        var deserialized = JsonSerializer.Deserialize<OperationCancellationFinished>(
             element,
             ModelBase.SerializerOptions
         );

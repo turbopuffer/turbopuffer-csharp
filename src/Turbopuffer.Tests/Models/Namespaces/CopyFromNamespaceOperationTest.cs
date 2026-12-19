@@ -22,7 +22,7 @@ public class CopyFromNamespaceOperationTest : TestBase
     [Fact]
     public void FinishedValidationWorks()
     {
-        CopyFromNamespaceOperation value = new CopyFromNamespaceOperationFinished()
+        CopyFromNamespaceOperation value = new Finished()
         {
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
@@ -80,7 +80,7 @@ public class CopyFromNamespaceOperationTest : TestBase
     [Fact]
     public void FinishedSerializationRoundtripWorks()
     {
-        CopyFromNamespaceOperation value = new CopyFromNamespaceOperationFinished()
+        CopyFromNamespaceOperation value = new Finished()
         {
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
@@ -272,12 +272,12 @@ public class RunningTest : TestBase
     }
 }
 
-public class CopyFromNamespaceOperationFinishedTest : TestBase
+public class FinishedTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new CopyFromNamespaceOperationFinished
+        var model = new Finished
         {
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
@@ -354,7 +354,7 @@ public class CopyFromNamespaceOperationFinishedTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new CopyFromNamespaceOperationFinished
+        var model = new Finished
         {
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
@@ -390,10 +390,7 @@ public class CopyFromNamespaceOperationFinishedTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceOperationFinished>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<Finished>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -401,7 +398,7 @@ public class CopyFromNamespaceOperationFinishedTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new CopyFromNamespaceOperationFinished
+        var model = new Finished
         {
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
@@ -437,7 +434,7 @@ public class CopyFromNamespaceOperationFinishedTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CopyFromNamespaceOperationFinished>(
+        var deserialized = JsonSerializer.Deserialize<Finished>(
             element,
             ModelBase.SerializerOptions
         );
@@ -485,7 +482,7 @@ public class CopyFromNamespaceOperationFinishedTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new CopyFromNamespaceOperationFinished
+        var model = new Finished
         {
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
@@ -526,7 +523,7 @@ public class CopyFromNamespaceOperationFinishedTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new CopyFromNamespaceOperationFinished
+        var model = new Finished
         {
             FinishTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Result = new Success(
@@ -561,7 +558,7 @@ public class CopyFromNamespaceOperationFinishedTest : TestBase
             StartTime = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
-        CopyFromNamespaceOperationFinished copied = new(model);
+        Finished copied = new(model);
 
         Assert.Equal(model, copied);
     }

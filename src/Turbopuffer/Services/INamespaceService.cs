@@ -38,21 +38,42 @@ public interface INamespaceService
 
     /// <summary>
     /// Request cancellation of an asynchronous copy. Only `copy_from_namespace`
-    /// supports cancellation. Requires write access to the destination namespace. Poll
-    /// with the same token to check the outcome. A cancelled copy has
+    /// supports cancellation currently. Requires write access to the destination
+    /// namespace. Poll with the same token to check the outcome. A cancelled copy has
     /// `result.error.status_code` set to 410. The copy can still succeed if it finishes
     /// before cancellation takes effect. Cancellation does not undo committed writes or
     /// their charges.
     /// </summary>
-    Task<CopyFromNamespaceCancellation> CancelCopyFrom(
+    Task<OperationCancellation> CancelCopyFrom(
         NamespaceCancelCopyFromParams parameters,
         CancellationToken cancellationToken = default
     );
 
     /// <inheritdoc cref="CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>
-    Task<CopyFromNamespaceCancellation> CancelCopyFrom(
+    Task<OperationCancellation> CancelCopyFrom(
         string token,
         NamespaceCancelCopyFromParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Request cancellation of an asynchronous operation. Requires write access to the
+    /// namespace. Currently, only `copy_from_namespace` supports cancellation. Other
+    /// operation types return HTTP 400. The operation can finish before cancellation
+    /// takes effect. Poll with the same token until `status` is `finished`. If the
+    /// operation was cancelled, `result.error.status_code` is 410. Cancellation does
+    /// not undo committed writes or their charges. See
+    /// https://turbopuffer.com/docs/api-overview#cancelling-an-operation.
+    /// </summary>
+    Task<OperationCancellation> CancelOperation(
+        NamespaceCancelOperationParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelOperation(NamespaceCancelOperationParams, CancellationToken)"/>
+    Task<OperationCancellation> CancelOperation(
+        string token,
+        NamespaceCancelOperationParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
@@ -217,15 +238,31 @@ public interface INamespaceServiceWithRawResponse
     /// Returns a raw HTTP response for <c>delete /v1/namespaces/{namespace}/operations/{token}?stainless_overload=cancelCopyFrom</c>, but is otherwise the
     /// same as <see cref="INamespaceService.CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<CopyFromNamespaceCancellation>> CancelCopyFrom(
+    Task<HttpResponse<OperationCancellation>> CancelCopyFrom(
         NamespaceCancelCopyFromParams parameters,
         CancellationToken cancellationToken = default
     );
 
     /// <inheritdoc cref="CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>
-    Task<HttpResponse<CopyFromNamespaceCancellation>> CancelCopyFrom(
+    Task<HttpResponse<OperationCancellation>> CancelCopyFrom(
         string token,
         NamespaceCancelCopyFromParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>delete /v1/namespaces/{namespace}/operations/{token}</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.CancelOperation(NamespaceCancelOperationParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<OperationCancellation>> CancelOperation(
+        NamespaceCancelOperationParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelOperation(NamespaceCancelOperationParams, CancellationToken)"/>
+    Task<HttpResponse<OperationCancellation>> CancelOperation(
+        string token,
+        NamespaceCancelOperationParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

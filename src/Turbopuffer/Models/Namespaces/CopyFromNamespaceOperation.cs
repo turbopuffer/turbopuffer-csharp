@@ -46,10 +46,7 @@ public record class CopyFromNamespaceOperation : ModelBase
         this._element = element;
     }
 
-    public CopyFromNamespaceOperation(
-        CopyFromNamespaceOperationFinished value,
-        JsonElement? element = null
-    )
+    public CopyFromNamespaceOperation(Finished value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -83,22 +80,22 @@ public record class CopyFromNamespaceOperation : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="CopyFromNamespaceOperationFinished"/>.
+    /// type <see cref="Finished"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickFinished(out var value)) {
-    ///     // `value` is of type `CopyFromNamespaceOperationFinished`
+    ///     // `value` is of type `Finished`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickFinished([NotNullWhen(true)] out CopyFromNamespaceOperationFinished? value)
+    public bool TryPickFinished([NotNullWhen(true)] out Finished? value)
     {
-        value = this.Value as CopyFromNamespaceOperationFinished;
+        value = this.Value as Finished;
         return value != null;
     }
 
@@ -117,19 +114,19 @@ public record class CopyFromNamespaceOperation : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (Running value) =&gt; {...},
-    ///     (CopyFromNamespaceOperationFinished value) =&gt; {...}
+    ///     (Finished value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
-    public void Switch(Action<Running> running, Action<CopyFromNamespaceOperationFinished> finished)
+    public void Switch(Action<Running> running, Action<Finished> finished)
     {
         switch (this.Value)
         {
             case Running value:
                 running(value);
                 break;
-            case CopyFromNamespaceOperationFinished value:
+            case Finished value:
                 finished(value);
                 break;
             default:
@@ -155,20 +152,17 @@ public record class CopyFromNamespaceOperation : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (Running value) =&gt; {...},
-    ///     (CopyFromNamespaceOperationFinished value) =&gt; {...}
+    ///     (Finished value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
-    public T Match<T>(
-        Func<Running, T> running,
-        Func<CopyFromNamespaceOperationFinished, T> finished
-    )
+    public T Match<T>(Func<Running, T> running, Func<Finished, T> finished)
     {
         return this.Value switch
         {
             Running value => running(value),
-            CopyFromNamespaceOperationFinished value => finished(value),
+            Finished value => finished(value),
             _ => throw new TurbopufferInvalidDataException(
                 "Data did not match any variant of CopyFromNamespaceOperation"
             ),
@@ -177,9 +171,7 @@ public record class CopyFromNamespaceOperation : ModelBase
 
     public static implicit operator CopyFromNamespaceOperation(Running value) => new(value);
 
-    public static implicit operator CopyFromNamespaceOperation(
-        CopyFromNamespaceOperationFinished value
-    ) => new(value);
+    public static implicit operator CopyFromNamespaceOperation(Finished value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -223,7 +215,7 @@ public record class CopyFromNamespaceOperation : ModelBase
         return this.Value switch
         {
             Running _ => 0,
-            CopyFromNamespaceOperationFinished _ => 1,
+            Finished _ => 1,
             _ => -1,
         };
     }
@@ -271,11 +263,7 @@ sealed class CopyFromNamespaceOperationConverter : JsonConverter<CopyFromNamespa
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<CopyFromNamespaceOperationFinished>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<Finished>(element, options);
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -440,13 +428,8 @@ class RunningFromRaw : IFromRawJson<Running>
 /// <summary>
 /// The copy has finished, successfully or not.
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<
-        CopyFromNamespaceOperationFinished,
-        CopyFromNamespaceOperationFinishedFromRaw
-    >)
-)]
-public sealed record class CopyFromNamespaceOperationFinished : JsonModel
+[JsonConverter(typeof(JsonModelConverter<Finished, FinishedFromRaw>))]
+public sealed record class Finished : JsonModel
 {
     /// <summary>
     /// The time at which the operation finished.
@@ -509,20 +492,18 @@ public sealed record class CopyFromNamespaceOperationFinished : JsonModel
         }
     }
 
-    public CopyFromNamespaceOperationFinished()
+    public Finished()
     {
         this.Status = JsonSerializer.SerializeToElement("finished");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CopyFromNamespaceOperationFinished(
-        CopyFromNamespaceOperationFinished copyFromNamespaceOperationFinished
-    )
-        : base(copyFromNamespaceOperationFinished) { }
+    public Finished(Finished finished)
+        : base(finished) { }
 #pragma warning restore CS8618
 
-    public CopyFromNamespaceOperationFinished(IReadOnlyDictionary<string, JsonElement> rawData)
+    public Finished(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -531,25 +512,22 @@ public sealed record class CopyFromNamespaceOperationFinished : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    CopyFromNamespaceOperationFinished(FrozenDictionary<string, JsonElement> rawData)
+    Finished(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="CopyFromNamespaceOperationFinishedFromRaw.FromRawUnchecked"/>
-    public static CopyFromNamespaceOperationFinished FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
+    /// <inheritdoc cref="FinishedFromRaw.FromRawUnchecked"/>
+    public static Finished FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class CopyFromNamespaceOperationFinishedFromRaw : IFromRawJson<CopyFromNamespaceOperationFinished>
+class FinishedFromRaw : IFromRawJson<Finished>
 {
     /// <inheritdoc/>
-    public CopyFromNamespaceOperationFinished FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    ) => CopyFromNamespaceOperationFinished.FromRawUnchecked(rawData);
+    public Finished FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Finished.FromRawUnchecked(rawData);
 }
