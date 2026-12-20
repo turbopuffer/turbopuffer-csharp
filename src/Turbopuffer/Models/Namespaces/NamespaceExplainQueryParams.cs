@@ -246,27 +246,6 @@ public record class NamespaceExplainQueryParams : ParamsBase
     }
 
     /// <summary>
-    /// Maximum vector distance for returned results (inclusive). Only for vector `rank_by`.
-    /// </summary>
-    public double? MaxDistance
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<double>("max_distance");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawBodyData.Set("max_distance", value);
-        }
-    }
-
-    /// <summary>
     /// Number of documents to skip before returning results. Supported only in v2
     /// queries with an explicit `rank_by` and `top_k` or `limit`.
     /// </summary>
