@@ -640,6 +640,7 @@ public class QueryLimitTest : TestBase
         QueryLimit value = new NamespaceLimit()
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
         value.Validate();
@@ -664,6 +665,7 @@ public class QueryLimitTest : TestBase
         QueryLimit value = new NamespaceLimit()
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);

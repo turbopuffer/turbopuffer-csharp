@@ -478,6 +478,7 @@ public class LimitTest : TestBase
         Limit value = new NamespaceLimit()
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
         value.Validate();
@@ -499,6 +500,7 @@ public class LimitTest : TestBase
         Limit value = new NamespaceLimit()
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
