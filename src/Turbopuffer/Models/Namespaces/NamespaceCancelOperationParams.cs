@@ -13,8 +13,8 @@ namespace Turbopuffer.Models.Namespaces;
 /// namespace. Currently, only `copy_from_namespace` supports cancellation. Other
 /// operation types return HTTP 400. The operation can finish before cancellation
 /// takes effect. Poll with the same token until `status` is `finished`. If the operation
-/// was cancelled, `result.error.status_code` is 410. Cancellation does not undo
-/// committed writes or their charges. See https://turbopuffer.com/docs/api-overview#cancelling-an-operation.
+/// was canceled, `result.error.status_code` is 410. Cancellation does not undo committed
+/// writes or their charges. See https://turbopuffer.com/docs/api-overview#canceling-an-operation.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
