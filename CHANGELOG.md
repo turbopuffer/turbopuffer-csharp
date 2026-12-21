@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.16.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.15.0...v0.16.0) (2026-12-21)
+
+
+### Features
+
+* docs: add an error responses page ([6334c87](https://github.com/turbopuffer/turbopuffer-csharp/commit/6334c87ec7ea9b3cf1b9555fb0464a011026ed42))
+* spec: add order_by as an alias of rank_by ([ba55fcc](https://github.com/turbopuffer/turbopuffer-csharp/commit/ba55fccc1a5180b4773f8e7eb08d9dff824f6f5f))
+* support aggregate expressions and all aggregate functions ([#69](https://github.com/turbopuffer/turbopuffer-csharp/issues/69)) ([0b5d753](https://github.com/turbopuffer/turbopuffer-csharp/commit/0b5d753b279f136aa0ef91d783619b5cf5f719d0))
+* tpuf-engine: report percentage progress in `copy_from_namespace` ([7eb1fd7](https://github.com/turbopuffer/turbopuffer-csharp/commit/7eb1fd7a4bbe7fbbfd6f91cc809649762cfe4d0f))
+* type `OrderBy` as `RankBy` ([#70](https://github.com/turbopuffer/turbopuffer-csharp/issues/70)) ([3aa726f](https://github.com/turbopuffer/turbopuffer-csharp/commit/3aa726f1632e04e25434e64fb4bc656fb2b005a6))
+
+
+### Chores
+
+* restore CRLF line endings in query params models ([c1ce6ca](https://github.com/turbopuffer/turbopuffer-csharp/commit/c1ce6caaff370686f5ad603a888acd63451f2647))
+
 ## [0.15.0](https://github.com/turbopuffer/turbopuffer-csharp/compare/v0.14.0...v0.15.0) (2026-12-15)
 
 
