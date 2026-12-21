@@ -37,6 +37,47 @@ public interface INamespaceService
     );
 
     /// <summary>
+    /// Request cancellation of an asynchronous copy. Only `copy_from_namespace`
+    /// supports cancellation currently. Requires write access to the destination
+    /// namespace. Poll with the same token to check the outcome. A canceled copy has
+    /// `result.error.status_code` set to 410. The copy can still succeed if it finishes
+    /// before cancellation takes effect. Cancellation does not undo committed writes or
+    /// their charges.
+    /// </summary>
+    Task<OperationCancellation> CancelCopyFrom(
+        NamespaceCancelCopyFromParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>
+    Task<OperationCancellation> CancelCopyFrom(
+        string token,
+        NamespaceCancelCopyFromParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Request cancellation of an asynchronous operation. Requires write access to the
+    /// namespace. Currently, only `copy_from_namespace` supports cancellation. Other
+    /// operation types return HTTP 400. The operation can finish before cancellation
+    /// takes effect. Poll with the same token until `status` is `finished`. If the
+    /// operation was canceled, `result.error.status_code` is 410. Cancellation does not
+    /// undo committed writes or their charges. See
+    /// https://turbopuffer.com/docs/api-overview#canceling-an-operation.
+    /// </summary>
+    Task<OperationCancellation> CancelOperation(
+        NamespaceCancelOperationParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelOperation(NamespaceCancelOperationParams, CancellationToken)"/>
+    Task<OperationCancellation> CancelOperation(
+        string token,
+        NamespaceCancelOperationParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Copy all documents from another namespace into this one. See
     /// https://turbopuffer.com/docs/write#param-copy_from_namespace.
     /// </summary>
@@ -136,7 +177,7 @@ public interface INamespaceService
     /// <summary>
     /// Start copying all documents from another namespace into this one. Returns an
     /// operation token without waiting for the copy to finish. Use the token to poll
-    /// for progress and the result. See
+    /// for progress and the result or to request cancellation. See
     /// https://turbopuffer.com/docs/api-overview#asynchronous-requests.
     /// </summary>
     Task<NamespaceStartCopyFromResponse> StartCopyFrom(
@@ -190,6 +231,38 @@ public interface INamespaceServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<NamespaceBranchFromResponse>> BranchFrom(
         NamespaceBranchFromParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>delete /v1/namespaces/{namespace}/operations/{token}?stainless_overload=cancelCopyFrom</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<OperationCancellation>> CancelCopyFrom(
+        NamespaceCancelCopyFromParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelCopyFrom(NamespaceCancelCopyFromParams, CancellationToken)"/>
+    Task<HttpResponse<OperationCancellation>> CancelCopyFrom(
+        string token,
+        NamespaceCancelCopyFromParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>delete /v1/namespaces/{namespace}/operations/{token}</c>, but is otherwise the
+    /// same as <see cref="INamespaceService.CancelOperation(NamespaceCancelOperationParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<OperationCancellation>> CancelOperation(
+        NamespaceCancelOperationParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CancelOperation(NamespaceCancelOperationParams, CancellationToken)"/>
+    Task<HttpResponse<OperationCancellation>> CancelOperation(
+        string token,
+        NamespaceCancelOperationParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
