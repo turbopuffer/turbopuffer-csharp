@@ -270,6 +270,27 @@ public record class NamespaceQueryParams : ParamsBase
     }
 
     /// <summary>
+    /// Alias of `rank_by`. Only one of the two can be set.
+    /// </summary>
+    public JsonElement? OrderBy
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<JsonElement>("order_by");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("order_by", value);
+        }
+    }
+
+    /// <summary>
     /// How to rank the documents in the namespace.
     /// </summary>
     public JsonElement? RankBy

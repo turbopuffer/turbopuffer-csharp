@@ -93,6 +93,7 @@ public class NamespaceServiceTest : TestBase
                         IncludeAttributes = true,
                         Limit = 0,
                         Offset = 0,
+                        OrderBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                         RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
                         TopK = 0,
                     },
