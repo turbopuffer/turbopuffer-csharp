@@ -28,6 +28,27 @@ public sealed record class NamespaceLimit : JsonModel
     }
 
     /// <summary>
+    /// Maximum vector distance for returned results (inclusive). Only for vector `rank_by`.
+    /// </summary>
+    public double? MaxDistance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("max_distance");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("max_distance", value);
+        }
+    }
+
+    /// <summary>
     /// Limits the number of documents with the same value for a set of attributes
     /// (the "limit key") that can appear in the results.
     /// </summary>
@@ -53,6 +74,7 @@ public sealed record class NamespaceLimit : JsonModel
     public override void Validate()
     {
         _ = this.Total;
+        _ = this.MaxDistance;
         this.Per?.Validate();
     }
 
