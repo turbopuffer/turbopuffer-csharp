@@ -516,12 +516,12 @@ public sealed record class Query : JsonModel
     /// <summary>
     /// Alias of `rank_by`. Only one of the two can be set.
     /// </summary>
-    public JsonElement? OrderBy
+    public RankBy? OrderBy
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<JsonElement>("order_by");
+            return this._rawData.GetNullableClass<RankBy>("order_by");
         }
         init
         {

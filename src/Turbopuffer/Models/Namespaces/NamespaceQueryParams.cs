@@ -272,12 +272,12 @@ public record class NamespaceQueryParams : ParamsBase
     /// <summary>
     /// Alias of `rank_by`. Only one of the two can be set.
     /// </summary>
-    public JsonElement? OrderBy
+    public RankBy? OrderBy
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<JsonElement>("order_by");
+            return this._rawBodyData.GetNullableClass<RankBy>("order_by");
         }
         init
         {
