@@ -13,13 +13,16 @@ public class NamespaceLimitTest : TestBase
         var model = new NamespaceLimit
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
 
         long expectedTotal = 0;
+        double expectedMaxDistance = 0;
         Per expectedPer = new() { Attributes = ["string"], Limit = 0 };
 
         Assert.Equal(expectedTotal, model.Total);
+        Assert.Equal(expectedMaxDistance, model.MaxDistance);
         Assert.Equal(expectedPer, model.Per);
     }
 
@@ -29,6 +32,7 @@ public class NamespaceLimitTest : TestBase
         var model = new NamespaceLimit
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
 
@@ -47,6 +51,7 @@ public class NamespaceLimitTest : TestBase
         var model = new NamespaceLimit
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
 
@@ -58,9 +63,11 @@ public class NamespaceLimitTest : TestBase
         Assert.NotNull(deserialized);
 
         long expectedTotal = 0;
+        double expectedMaxDistance = 0;
         Per expectedPer = new() { Attributes = ["string"], Limit = 0 };
 
         Assert.Equal(expectedTotal, deserialized.Total);
+        Assert.Equal(expectedMaxDistance, deserialized.MaxDistance);
         Assert.Equal(expectedPer, deserialized.Per);
     }
 
@@ -70,6 +77,7 @@ public class NamespaceLimitTest : TestBase
         var model = new NamespaceLimit
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
 
@@ -81,6 +89,8 @@ public class NamespaceLimitTest : TestBase
     {
         var model = new NamespaceLimit { Total = 0 };
 
+        Assert.Null(model.MaxDistance);
+        Assert.False(model.RawData.ContainsKey("max_distance"));
         Assert.Null(model.Per);
         Assert.False(model.RawData.ContainsKey("per"));
     }
@@ -101,9 +111,12 @@ public class NamespaceLimitTest : TestBase
             Total = 0,
 
             // Null should be interpreted as omitted for these properties
+            MaxDistance = null,
             Per = null,
         };
 
+        Assert.Null(model.MaxDistance);
+        Assert.False(model.RawData.ContainsKey("max_distance"));
         Assert.Null(model.Per);
         Assert.False(model.RawData.ContainsKey("per"));
     }
@@ -116,6 +129,7 @@ public class NamespaceLimitTest : TestBase
             Total = 0,
 
             // Null should be interpreted as omitted for these properties
+            MaxDistance = null,
             Per = null,
         };
 
@@ -128,6 +142,7 @@ public class NamespaceLimitTest : TestBase
         var model = new NamespaceLimit
         {
             Total = 0,
+            MaxDistance = 0,
             Per = new() { Attributes = ["string"], Limit = 0 },
         };
 
