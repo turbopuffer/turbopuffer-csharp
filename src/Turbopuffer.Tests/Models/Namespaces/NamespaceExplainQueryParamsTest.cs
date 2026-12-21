@@ -31,6 +31,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
             IncludeAttributes = true,
             Limit = 0,
             Offset = 0,
+            OrderBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
             VectorEncoding = VectorEncoding.Float,
@@ -53,6 +54,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
         IncludeAttributes expectedIncludeAttributes = true;
         Limit expectedLimit = 0;
         long expectedOffset = 0;
+        JsonElement expectedOrderBy = JsonSerializer.Deserialize<JsonElement>("{}");
         JsonElement expectedRankBy = JsonSerializer.Deserialize<JsonElement>("{}");
         long expectedTopK = 0;
         ApiEnum<string, VectorEncoding> expectedVectorEncoding = VectorEncoding.Float;
@@ -93,6 +95,8 @@ public class NamespaceExplainQueryParamsTest : TestBase
         Assert.Equal(expectedIncludeAttributes, parameters.IncludeAttributes);
         Assert.Equal(expectedLimit, parameters.Limit);
         Assert.Equal(expectedOffset, parameters.Offset);
+        Assert.NotNull(parameters.OrderBy);
+        Assert.True(JsonElement.DeepEquals(expectedOrderBy, parameters.OrderBy.Value));
         Assert.NotNull(parameters.RankBy);
         Assert.True(JsonElement.DeepEquals(expectedRankBy, parameters.RankBy.Value));
         Assert.Equal(expectedTopK, parameters.TopK);
@@ -124,6 +128,8 @@ public class NamespaceExplainQueryParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("limit"));
         Assert.Null(parameters.Offset);
         Assert.False(parameters.RawBodyData.ContainsKey("offset"));
+        Assert.Null(parameters.OrderBy);
+        Assert.False(parameters.RawBodyData.ContainsKey("order_by"));
         Assert.Null(parameters.RankBy);
         Assert.False(parameters.RawBodyData.ContainsKey("rank_by"));
         Assert.Null(parameters.TopK);
@@ -150,6 +156,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
             IncludeAttributes = null,
             Limit = null,
             Offset = null,
+            OrderBy = null,
             RankBy = null,
             TopK = null,
             VectorEncoding = null,
@@ -175,6 +182,8 @@ public class NamespaceExplainQueryParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("limit"));
         Assert.Null(parameters.Offset);
         Assert.False(parameters.RawBodyData.ContainsKey("offset"));
+        Assert.Null(parameters.OrderBy);
+        Assert.False(parameters.RawBodyData.ContainsKey("order_by"));
         Assert.Null(parameters.RankBy);
         Assert.False(parameters.RawBodyData.ContainsKey("rank_by"));
         Assert.Null(parameters.TopK);
@@ -222,6 +231,7 @@ public class NamespaceExplainQueryParamsTest : TestBase
             IncludeAttributes = true,
             Limit = 0,
             Offset = 0,
+            OrderBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             RankBy = JsonSerializer.Deserialize<JsonElement>("{}"),
             TopK = 0,
             VectorEncoding = VectorEncoding.Float,

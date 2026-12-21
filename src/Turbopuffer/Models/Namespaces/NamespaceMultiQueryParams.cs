@@ -514,6 +514,27 @@ public sealed record class Query : JsonModel
     }
 
     /// <summary>
+    /// Alias of `rank_by`. Only one of the two can be set.
+    /// </summary>
+    public JsonElement? OrderBy
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<JsonElement>("order_by");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("order_by", value);
+        }
+    }
+
+    /// <summary>
     /// How to rank the documents in the namespace.
     /// </summary>
     public RankBy? RankBy
@@ -567,6 +588,7 @@ public sealed record class Query : JsonModel
         this.IncludeAttributes?.Validate();
         this.Limit?.Validate();
         _ = this.Offset;
+        _ = this.OrderBy;
         _ = this.RankBy;
         _ = this.TopK;
     }
